@@ -357,8 +357,9 @@ GUIDES = {
                 _("¿Tengo que llevar mi propio chaleco salvavidas?"),
                 _(
                     "El guía con equipo ($75.000 por persona) y el Paquete Estadía + Guía incluyen "
-                    "chaleco salvavidas y flotador. [VERIFICAR] Si se puede alquilar el chaleco por "
-                    "separado."
+                    "chaleco salvavidas y flotador. También se pueden alquilar por separado con los "
+                    "locales que prestan el servicio, y cada uno maneja su precio, pero no es lo "
+                    "recomendado: lo mejor es ir con el guía con equipo."
                 ),
             ),
         ],
