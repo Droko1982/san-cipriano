@@ -1,0 +1,62 @@
+{% extends "guides/_guide_base.html" %}
+{% load static i18n %}
+
+{% comment %}Texts and FAQs: apps/content/guides.py. Items marked [VERIFICAR] must be confirmed with the community before merging.{% endcomment %}
+{% block guide_body %}
+<p class="text-lg mb-6">{% trans "San Cipriano es un destino de río y selva: vas a nadar, a caminar por senderos y a viajar en brujita. Empaca ligero y piensa en tres cosas: el agua, el sol y los insectos." %}</p>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Viaja con poco equipaje: el espacio en la brujita es reducido." %}</span></li>
+</ul>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Esencial" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Traje de baño" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Zapatos para agua" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Ropa cómoda y fresca" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Ropa manga larga (protección contra insectos y sol)" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Gorra o sombrero" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Toalla" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Careta de snorkel" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Efectivo o Nequi (no hay cajeros)" %}</span></li>
+</ul>
+<p class="mb-6">{% trans "Los zapatos para agua protegen tus pies en las piedras del río, y la ropa manga larga te cuida del sol y de los insectos sin necesidad de productos químicos. La careta de snorkel te deja ver el fondo de los ríos de agua cristalina." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Recomendado" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Linterna" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Cámara fotográfica" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Binoculares" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Botiquín básico" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Bolsas para basura" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Cargador portátil" %}</span></li>
+</ul>
+<p class="mb-6">{% trans "Los binoculares valen la pena: en la reserva habitan más de 200 especies de aves. La linterna es útil si te quedas a dormir, y el cargador portátil ayuda porque la señal de celular es limitada. Las bolsas sirven para sacar tu basura de la reserva." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Protector solar y repelente: mejor no" %}</h2>
+<p class="mb-6">{% trans "No uses protector solar ni repelente químico en el río: contaminan el agua." %}</p>
+<p class="mb-6">{% trans "Por eso la comunidad recomienda protegerte con ropa manga larga y gorra o sombrero. [VERIFICAR] Si hay alternativas aceptadas, como protector solar biodegradable, y si se consiguen en San Cipriano." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "No Llevar / Prohibido" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Armas de fuego" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Parlantes grandes" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Plástico de un solo uso" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Mascotas" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Ingresar al río bajo efectos de alcohol o drogas" %}</span></li>
+</ul>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Para el viaje en brujita" %}</h2>
+<p class="mb-6">{% trans "El último tramo hasta San Cipriano se hace en brujita, sobre rieles y en medio de la selva. Una mochila pequeña es más cómoda que una maleta grande." %}</p>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Guarda el celular y la cámara en un bolso seguro mientras la brujita avanza." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Si vas a dormir, llega antes de las 4pm para instalarte con luz de día." %}</span></li>
+</ul>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Cuida la reserva" %}</h2>
+<p class="mb-6">{% trans "San Cipriano es una reserva natural que la comunidad protege. Saca tu basura en las bolsas que llevas, evita el plástico de un solo uso y respeta la fauna: observa las ranas y los demás animales sin tocarlos." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Dinero y pagos" %}</h2>
+<p class="mb-6">{% trans "Lleva efectivo suficiente o Nequi. En San Cipriano no hay cajeros y la señal de celular es limitada. Al llegar pagas la entrada a la reserva ($10.000 por persona) y la brujita ($12.500 por trayecto, con seguro)." %}</p>
+<p class="mb-6">{% trans "Si reservaste un paquete, el anticipo ya lo pagaste por Nequi y el resto lo pagas al llegar." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Si vas con niños" %}</h2>
+<p class="mb-6">{% trans "Además de lo anterior, lleva ropa de cambio para ellos. Los niños deben usar chaleco salvavidas en todo momento cerca del agua y estar siempre supervisados por un adulto." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "¿Necesitas más información?" %}</h2>
+<ul class="space-y-2">
+    <li>→ <a href="{% url 'guides:with_kids' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "San Cipriano con niños" %}</a></li>
+    <li>→ <a href="{% url 'guides:things_to_do' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Qué hacer en San Cipriano" %}</a></li>
+    <li>→ <a href="{% url 'guides:prices' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Precios 2026" %}</a></li>
+</ul>
+{% endblock %}
