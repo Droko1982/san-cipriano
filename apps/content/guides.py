@@ -442,8 +442,9 @@ GUIDES = {
             (
                 _("¿Con cuánta anticipación debo reservar?"),
                 _(
-                    "Escríbenos por WhatsApp con tus fechas lo antes posible: tu reserva queda confirmada "
-                    "al pagar el anticipo. [VERIFICAR] Anticipación recomendada en temporada alta."
+                    "Te sugerimos reservar con una semana de anticipación para aprovechar los descuentos; "
+                    "pregunta por ellos en WhatsApp. Tu reserva queda confirmada al pagar el anticipo. "
+                    "Aun en temporada alta siempre hay un hogar que te recibe."
                 ),
             ),
         ],
