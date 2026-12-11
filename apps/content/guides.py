@@ -478,8 +478,8 @@ GUIDES = {
             (
                 _("¿Hay chalecos salvavidas para niños?"),
                 _(
-                    "El guía con equipo y el Paquete Estadía + Guía incluyen chaleco salvavidas y "
-                    "flotador. [VERIFICAR] Si hay chalecos en tallas para niños."
+                    "Sí, hay chalecos salvavidas en tallas para niños. El guía con equipo y el Paquete "
+                    "Estadía + Guía incluyen chaleco salvavidas y flotador."
                 ),
             ),
             (
