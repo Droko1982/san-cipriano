@@ -34,15 +34,31 @@
     <meta name="msvalidate.01" content="302923EC95C786683432ED786D51C3FF" />
 
     <!-- Resource hints -->
-    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0LX57FWQ"></script>
+    <!-- Google Analytics (GA4), deferred: the queue and the page_view are set up now (with the
+         real start time); the ~180 KB gtag.js library is fetched once the page has loaded and
+         the browser is idle, so it no longer competes with the first paint. Queued hits are
+         sent as soon as it arrives. -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-FF0LX57FWQ');
+        (function () {
+            function loadGA() {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FF0LX57FWQ';
+                document.head.appendChild(s);
+            }
+            function schedule() {
+                if ('requestIdleCallback' in window) requestIdleCallback(loadGA, { timeout: 2000 });
+                else setTimeout(loadGA, 1);
+            }
+            if (document.readyState === 'complete') schedule();
+            else window.addEventListener('load', schedule);
+        })();
     </script>
 
     <!-- Open Graph / Facebook -->
