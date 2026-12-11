@@ -642,6 +642,41 @@
   },
   "width": 1200
  },
+ "seguro-brujitas.jpg": {
+  "fallback": "images/gallery/seguro-brujitas.jpg",
+  "height": 1600,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/seguro-brujitas-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/seguro-brujitas-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/seguro-brujitas-1200.avif",
+     1200
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/seguro-brujitas-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/seguro-brujitas-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/seguro-brujitas-1200.webp",
+     1200
+    ]
+   ]
+  },
+  "width": 1200
+ },
  "visitantes.jpeg": {
   "fallback": "images/gallery/visitantes.jpeg",
   "height": 960,
