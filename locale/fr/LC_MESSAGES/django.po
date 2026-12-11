@@ -3612,3 +3612,6 @@ msgstr "Les forfaits incluent-ils l'entrée et la brujita ?"
 
 msgid "¿Qué pasa si no puedo viajar en la fecha reservada?"
 msgstr "Que se passe-t-il si je ne peux pas voyager à la date réservée ?"
+
+msgid "Sitio hecho por"
+msgstr "Site réalisé par"

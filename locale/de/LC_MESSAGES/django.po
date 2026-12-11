@@ -3627,3 +3627,6 @@ msgstr "Sind Eintritt und Brujita in den Paketen enthalten?"
 
 msgid "¿Qué pasa si no puedo viajar en la fecha reservada?"
 msgstr "Was passiert, wenn ich am gebuchten Datum nicht reisen kann?"
+
+msgid "Sitio hecho por"
+msgstr "Website von"

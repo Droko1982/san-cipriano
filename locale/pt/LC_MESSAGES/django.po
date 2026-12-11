@@ -3529,3 +3529,6 @@ msgstr "Os pacotes incluem a entrada e a brujita?"
 
 msgid "¿Qué pasa si no puedo viajar en la fecha reservada?"
 msgstr "E se eu não puder viajar na data reservada?"
+
+msgid "Sitio hecho por"
+msgstr "Site feito por"
