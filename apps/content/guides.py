@@ -337,8 +337,9 @@ GUIDES = {
             (
                 _("¿Se puede usar protector solar en San Cipriano?"),
                 _(
-                    "La comunidad recomienda no usar protector solar ni repelente químico en el río, "
-                    "porque contaminan el agua. Protégete con ropa manga larga y gorra o sombrero."
+                    "No se permite ningún protector solar en el río, ni siquiera biodegradable: es para "
+                    "proteger el río y a las personas. Tampoco uses repelente químico en el río, porque "
+                    "contamina el agua. Protégete con ropa manga larga y gorra o sombrero."
                 ),
             ),
             (
