@@ -3555,3 +3555,6 @@ msgstr "Cosa succede se non posso partire nella data prenotata?"
 
 msgid "Sitio hecho por"
 msgstr "Sito realizzato da"
+
+msgid "Legal"
+msgstr "Note legali"

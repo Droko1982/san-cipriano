@@ -3630,3 +3630,6 @@ msgstr "Was passiert, wenn ich am gebuchten Datum nicht reisen kann?"
 
 msgid "Sitio hecho por"
 msgstr "Website von"
+
+msgid "Legal"
+msgstr "Rechtliches"

@@ -3615,3 +3615,6 @@ msgstr "Que se passe-t-il si je ne peux pas voyager à la date réservée ?"
 
 msgid "Sitio hecho por"
 msgstr "Site réalisé par"
+
+msgid "Legal"
+msgstr "Mentions légales"

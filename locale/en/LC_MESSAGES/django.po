@@ -3497,3 +3497,6 @@ msgstr "What if I can't travel on the booked date?"
 
 msgid "Sitio hecho por"
 msgstr "Website by"
+
+msgid "Legal"
+msgstr "Legal"
