@@ -308,8 +308,9 @@ GUIDES = {
             (
                 _("¿Cuánto tiempo hay de Buenaventura a San Cipriano?"),
                 _(
-                    "[VERIFICAR] Tiempo de viaje de Buenaventura a Córdoba. A eso se suman 15-20 minutos "
-                    "en brujita desde Córdoba hasta San Cipriano."
+                    "De Buenaventura a Córdoba son unos 20 km por la vía a Cali: alrededor de 30 minutos "
+                    "en carro, o más si hay tráfico de camiones. A eso se suman 15-20 minutos en brujita "
+                    "desde Córdoba hasta San Cipriano."
                 ),
             ),
         ],
