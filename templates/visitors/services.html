@@ -18,7 +18,7 @@
     "name": "Servicios y precios San Cipriano 2026",
     "provider": {"@id": "{{ request.scheme }}://{{ request.get_host }}/#attraction"},
     "itemListElement": [
-        {"@type": "Offer", "name": "Entrada a la reserva", "price": 10000, "priceCurrency": "COP", "description": "Por persona"},
+        {"@type": "Offer", "name": "Entrada a la reserva", "price": 10000, "priceCurrency": "COP", "description": "Por persona. Menores de 5 años no pagan"},
         {"@type": "Offer", "name": "Brujita (por trayecto)", "price": 12500, "priceCurrency": "COP", "description": "Por persona, incluye seguro. Ida y vuelta: $25.000"},
         {"@type": "Offer", "name": "Paquete Estadía (hospedaje + 3 comidas)", "price": 140000, "priceCurrency": "COP", "description": "Por persona, por noche. Reservas con $20.000 por persona; el resto se paga al llegar"},
         {"@type": "Offer", "name": "Paquete Estadía + Guía (hospedaje, 3 comidas, guía, chaleco y flotador)", "price": 215000, "priceCurrency": "COP", "description": "Por persona, 1 noche. Reservas con $25.000 por persona; el resto se paga al llegar"},
@@ -145,10 +145,10 @@
                 <div class="p-6">
                     <div class="flex justify-between items-start mb-2">
                         <h2 class="font-display text-xl font-bold text-gray-900">{% trans "Parqueadero" %}</h2>
-                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold">$15.000 - $20.000</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold">$15.000</span>
                     </div>
                     <p class="text-gray-600 text-sm">{% trans "Estacionamiento seguro y vigilado para tu vehículo en la entrada de la reserva, cerca de la estación de brujitas. Día y noche se cobran por separado." %}</p>
-                    <p class="text-xs text-gray-500 mt-2">{% trans "Por día o noche" %}</p>
+                    <p class="text-xs text-gray-500 mt-2">{% trans "Promedio por día o por noche" %}</p>
                 </div>
             </div>
 

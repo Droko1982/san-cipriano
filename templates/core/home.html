@@ -509,6 +509,16 @@
                     {% trans "Conocer nuestra historia y cultura" %} →
                 </a>
             </article>
+            <article class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-selva-100">
+                <h3 class="font-display text-2xl font-bold text-selva-900 mb-3">{% trans "Más guías para planear tu viaje" %}</h3>
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                    <li><a href="{% url 'guides:from_buenaventura' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "San Cipriano desde Buenaventura" %}</a></li>
+                    <li><a href="{% url 'guides:what_to_bring' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "Qué llevar a San Cipriano" %}</a></li>
+                    <li><a href="{% url 'guides:is_safe' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "¿Es seguro visitar San Cipriano?" %}</a></li>
+                    <li><a href="{% url 'guides:best_time' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "Mejor época para visitar San Cipriano" %}</a></li>
+                    <li><a href="{% url 'guides:with_kids' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "San Cipriano con niños" %}</a></li>
+                </ul>
+            </article>
         </div>
     </div>
 </section>

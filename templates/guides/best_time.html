@@ -1,0 +1,25 @@
+{% extends "guides/_guide_base.html" %}
+{% load static i18n %}
+
+{% comment %}Texts and FAQs: apps/content/guides.py.{% endcomment %}
+{% block guide_body %}
+<p class="text-lg mb-6">{% trans "San Cipriano es un destino de río y selva cerca de Cali. Mientras confirmamos con la comunidad la información de clima y temporadas, aquí tienes lo que sí está confirmado para planear tu viaje." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Lo confirmado" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Las brujitas operan de 6am a 6pm." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Se recomienda llegar antes de las 4pm para instalarse" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Desde Cali son unas 2,5 horas hasta Córdoba y luego 15-20 minutos en brujita." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Para dormir en San Cipriano, reserva tu paquete por WhatsApp con un anticipo de $20.000 o $25.000 por persona, según el paquete." %}</span></li>
+</ul>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Clima y lluvias" %}</h2>
+<p class="mb-6">{% trans "En San Cipriano llueve casi todo el año. Según el IDEAM (estación del aeropuerto de Buenaventura, la más cercana con registros), los meses menos lluviosos son enero, febrero y marzo, y los más lluviosos son septiembre, octubre y noviembre. Aun en los meses más secos llueve más de la mitad de los días, así que lleva ropa que seque rápido y una bolsa impermeable para el celular." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Temporada alta y fines de semana" %}</h2>
+<p class="mb-6">{% trans "Los días con más visitantes son los fines de semana, los puentes festivos, Semana Santa, las vacaciones de mitad de año (junio y julio) y las de fin de año (diciembre y enero). Entre semana hay más tranquilidad. Aun en las fechas más concurridas, siempre hay un hogar de la comunidad que te recibe: reserva con nosotros por WhatsApp." %}</p>
+<p class="mb-6">{% trans "Los precios pueden variar en temporada alta: confirma tu cotización por WhatsApp." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "¿Necesitas más información?" %}</h2>
+<ul class="space-y-2">
+    <li>→ <a href="{% url 'guides:how_to_get' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Cómo llegar a San Cipriano" %}</a></li>
+    <li>→ <a href="{% url 'guides:what_to_bring' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Qué llevar a San Cipriano" %}</a></li>
+    <li>→ <a href="{% url 'guides:prices' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Precios 2026" %}</a></li>
+</ul>
+{% endblock %}

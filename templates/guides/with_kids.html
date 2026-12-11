@@ -1,0 +1,53 @@
+{% extends "guides/_guide_base.html" %}
+{% load static i18n %}
+
+{% comment %}Texts and FAQs: apps/content/guides.py.{% endcomment %}
+{% block guide_body %}
+<p class="text-lg mb-6">{% trans "San Cipriano es apto para familias. Los niños disfrutan el viaje en brujita, los ríos de agua transparente y la fauna de la selva. Para que la visita sea tranquila, la comunidad tiene normas especiales para los menores de edad." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Normas para los menores" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Los menores NO pueden estar sin supervisión adulta en NINGÚN momento." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Los menores deben usar chaleco salvavidas en TODO momento cerca del agua." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "La responsabilidad de los menores de edad es TOTAL de sus padres o acudientes." %}</span></li>
+</ul>
+<p class="mb-6">{% trans "Los ríos de San Cipriano tienen corrientes naturales y profundidades variables. El riesgo de ahogamiento es REAL si no se siguen las instrucciones de seguridad." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "El viaje en brujita con niños" %}</h2>
+<p class="mb-6">{% trans "La brujita es parte de la aventura: son 15-20 minutos sobre rieles en medio de la selva. Cada trayecto cuesta $12.500 por persona con seguro incluido. Las brujitas las opera una empresa independiente: la tarifa para niños se consulta directamente con ellos en la estación de Córdoba." %}</p>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Sujétate bien y sigue las indicaciones del operador durante todo el trayecto." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Viaja con poco equipaje: el espacio en la brujita es reducido." %}</span></li>
+</ul>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Qué pueden hacer los niños" %}</h2>
+<p class="mb-6">{% trans "Bañarse en los charcos y pozos naturales con chaleco salvavidas, observar aves (en la reserva habitan más de 200 especies) y descubrir ranas de colores sin tocarlas. Los senderos se recorren solo con guías de la comunidad." %}</p>
+<p class="mb-6">{% trans "También pueden probar la cocina del Pacífico preparada por la comunidad: pescado fresco, arroz con coco y patacón. El Paquete Estadía incluye desayuno, almuerzo y cena." %}</p>
+<p class="mb-6 bg-amber-50 border-l-4 border-amber-400 rounded-r-lg px-4 py-3">{% trans "No hay una edad mínima para el recorrido con guía ni para bajar el río en flotador, pero sugerimos que los niños tengan al menos 10 años. Los menores van siempre bajo la responsabilidad del adulto que los acompaña." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Qué llevar para los niños" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Traje de baño" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Zapatos para agua" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Ropa manga larga (protección contra insectos y sol)" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Gorra o sombrero" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Toalla" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Botiquín básico" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Ropa de cambio" %}</span></li>
+</ul>
+<p class="mb-6">{% trans "No uses protector solar ni repelente químico en el río: contaminan el agua." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Consejos para el día" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Lleguen temprano: las brujitas operan de 6am a 6pm y, si van a dormir, se recomienda llegar antes de las 4pm." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Respeta los límites de las áreas de baño" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "No nades en áreas no autorizadas" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "En los senderos, mantén a los niños dentro del grupo y cerca del guía." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Lleva efectivo o Nequi: en San Cipriano no hay cajeros." %}</span></li>
+</ul>
+<p class="mb-6">{% trans "La señal de celular es limitada en San Cipriano, así que conviene acordar con la familia los planes del día antes de llegar y tener a mano los datos de tu reserva." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Paquetes para la familia" %}</h2>
+<p class="mb-6">{% trans "Si se quedan a dormir, el Paquete Estadía cuesta $140.000 por persona por noche e incluye hospedaje y 3 comidas. El Paquete Estadía + Guía cuesta $215.000 por persona e incluye además guía con chaleco salvavidas y flotador. Los niños menores de 5 años no pagan el hospedaje; pregunta por WhatsApp el valor de sus comidas y el precio para niños mayores." %}</p>
+<p class="mb-6">{% trans "Para reservar, escríbenos por WhatsApp con tus fechas y cuántos adultos y menores viajan. La entrada ($10.000 por persona) y la brujita se pagan aparte." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "¿Necesitas más información?" %}</h2>
+<ul class="space-y-2">
+    <li>→ <a href="{% url 'guides:what_to_bring' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Qué llevar a San Cipriano" %}</a></li>
+    <li>→ <a href="{% url 'guides:is_safe' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "¿Es seguro visitar San Cipriano?" %}</a></li>
+    <li>→ <a href="{% url 'guides:prices' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Precios 2026" %}</a></li>
+</ul>
+{% endblock %}

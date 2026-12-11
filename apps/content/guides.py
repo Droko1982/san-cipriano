@@ -271,15 +271,241 @@ GUIDES = {
             ),
         ],
     },
+    "from_buenaventura": {
+        "url_name": "guides:from_buenaventura",
+        "image": "images/gallery/estacion-brujita.jpg",
+        "emoji": "🧭",
+        "published": date(2026, 12, 10),
+        "title": _("San Cipriano desde Buenaventura: cómo llegar (2026)"),
+        "meta_description": _(
+            "Cómo llegar a San Cipriano desde Buenaventura: la brujita se toma en Córdoba, sobre "
+            "la vía Cali–Buenaventura. Viaje de 15-20 minutos, horario de 6am a 6pm y precios "
+            "oficiales."
+        ),
+        "h1": _("Cómo llegar a San Cipriano desde Buenaventura"),
+        "lead": _(
+            "San Cipriano pertenece al municipio de Buenaventura. Si estás en el puerto o vienes "
+            "del Pacífico, el camino también pasa por Córdoba, donde se toma la brujita."
+        ),
+        "card_title": _("Desde Buenaventura"),
+        "card_desc": _("Cómo llegar a Córdoba y a la brujita si vienes del puerto."),
+        "faqs": [
+            (
+                _("¿San Cipriano queda en Buenaventura?"),
+                _(
+                    "Sí. San Cipriano está en zona rural del municipio de Buenaventura, Valle del Cauca. "
+                    "Se llega desde el corregimiento de Córdoba, sobre la vía Cali–Buenaventura, tomando "
+                    "la brujita."
+                ),
+            ),
+            (
+                _("¿Dónde se toma la brujita si vengo de Buenaventura?"),
+                _(
+                    "En la estación de brujitas de Córdoba, sobre la vía Cali–Buenaventura. Desde allí el "
+                    "viaje hasta San Cipriano dura entre 15 y 20 minutos."
+                ),
+            ),
+            (
+                _("¿Cuánto tiempo hay de Buenaventura a San Cipriano?"),
+                _(
+                    "De Buenaventura a Córdoba son unos 20 km por la vía a Cali: alrededor de 30 minutos "
+                    "en carro, o más si hay tráfico de camiones. A eso se suman 15-20 minutos en brujita "
+                    "desde Córdoba hasta San Cipriano."
+                ),
+            ),
+        ],
+    },
+    "what_to_bring": {
+        "url_name": "guides:what_to_bring",
+        "image": "images/gallery/flotadores.jpg",
+        "emoji": "🎒",
+        "published": date(2026, 12, 10),
+        "title": _("Qué llevar a San Cipriano: lista completa para tu viaje"),
+        "meta_description": _(
+            "Qué llevar a San Cipriano: traje de baño, zapatos para agua, ropa manga larga, "
+            "efectivo o Nequi y más. Lo que está prohibido y por qué no usar protector solar en "
+            "el río."
+        ),
+        "h1": _("Qué llevar a San Cipriano"),
+        "lead": _(
+            "Una lista práctica, basada en las recomendaciones de la comunidad, para que no te "
+            "falte nada en el río ni en la selva."
+        ),
+        "card_title": _("Qué llevar"),
+        "card_desc": _("Lista de equipaje, qué está prohibido y cómo pagar."),
+        "faqs": [
+            (
+                _("¿Se puede usar protector solar en San Cipriano?"),
+                _(
+                    "No se permite ningún protector solar en el río, ni siquiera biodegradable: es para "
+                    "proteger el río y a las personas. Tampoco uses repelente químico en el río, porque "
+                    "contamina el agua. Protégete con ropa manga larga y gorra o sombrero."
+                ),
+            ),
+            (
+                _("¿Qué zapatos llevar a San Cipriano?"),
+                _("Zapatos para agua: protegen tus pies en las piedras del río."),
+            ),
+            (
+                _("¿Qué está prohibido llevar a San Cipriano?"),
+                _(
+                    "Armas de fuego, parlantes grandes, plástico de un solo uso y mascotas. Tampoco se "
+                    "permite ingresar al río bajo efectos de alcohol o drogas."
+                ),
+            ),
+            (
+                _("¿Tengo que llevar mi propio chaleco salvavidas?"),
+                _(
+                    "El guía con equipo ($75.000 por persona) y el Paquete Estadía + Guía incluyen "
+                    "chaleco salvavidas y flotador. También se pueden alquilar por separado con los "
+                    "locales que prestan el servicio, y cada uno maneja su precio, pero no es lo "
+                    "recomendado: lo mejor es ir con el guía con equipo."
+                ),
+            ),
+        ],
+    },
+    "is_safe": {
+        "url_name": "guides:is_safe",
+        "image": "images/gallery/seguro-brujitas.jpg",
+        "emoji": "🛡️",
+        "published": date(2026, 12, 10),
+        "title": _("¿Es seguro visitar San Cipriano? Normas y recomendaciones"),
+        "meta_description": _(
+            "Normas de seguridad para visitar San Cipriano: chaleco salvavidas obligatorio, "
+            "senderos solo con guías de la comunidad, niños siempre supervisados, brujita con "
+            "seguro y parqueadero vigilado."
+        ),
+        "h1": _("Seguridad en San Cipriano: normas para tu visita"),
+        "lead": _(
+            "Estas son las normas que la comunidad pide cumplir para disfrutar el río y la selva "
+            "con tranquilidad."
+        ),
+        "card_title": _("¿Es seguro visitar San Cipriano?"),
+        "card_desc": _("Normas del río, guías, niños, brujita y parqueadero."),
+        "faqs": [
+            (
+                _("¿Es obligatorio el chaleco salvavidas en San Cipriano?"),
+                _(
+                    "Sí. El chaleco salvavidas es obligatorio en todas las actividades acuáticas, y los "
+                    "niños deben usarlo en todo momento cerca del agua."
+                ),
+            ),
+            (
+                _("¿Puedo recorrer los senderos sin guía?"),
+                _(
+                    "No. El recorrido por la reserva solo se realiza con guías autorizados de la "
+                    "comunidad. El guía con equipo cuesta $75.000 por persona."
+                ),
+            ),
+            (
+                _("¿La brujita tiene seguro?"),
+                _(
+                    "Sí. El pasaje de la brujita incluye seguro: $12.500 por trayecto ($25.000 ida y "
+                    "vuelta)."
+                ),
+            ),
+            (
+                _("¿Dónde dejo el carro para ir a San Cipriano?"),
+                _("En el parqueadero vigilado de Córdoba, junto a la estación de brujitas."),
+            ),
+        ],
+    },
+    "best_time": {
+        "url_name": "guides:best_time",
+        "image": "images/gallery/cascada.jpg",
+        "emoji": "🗓️",
+        "published": date(2026, 12, 10),
+        "title": _("Mejor época para visitar San Cipriano"),
+        "meta_description": _(
+            "¿Cuándo ir a San Cipriano? Horario de las brujitas, a qué hora llegar y cómo "
+            "reservar, más lo que hay que saber sobre temporadas, lluvias y fines de semana."
+        ),
+        "h1": _("Mejor época para visitar San Cipriano"),
+        "lead": _(
+            "Lo que está confirmado para planear tus fechas, y lo que todavía estamos confirmando "
+            "con la comunidad."
+        ),
+        "card_title": _("Mejor época"),
+        "card_desc": _("Temporadas, días de la semana y horarios para planear tu viaje."),
+        "faqs": [
+            (
+                _("¿A qué hora conviene llegar a San Cipriano?"),
+                _(
+                    "Las brujitas operan de 6am a 6pm. Si vas a dormir, se recomienda llegar antes de las "
+                    "4pm para instalarte."
+                ),
+            ),
+            (
+                _("¿Cuándo llueve en San Cipriano?"),
+                _("Llueve casi todo el año. Los meses menos lluviosos son enero, febrero y marzo, y los más lluviosos, septiembre, octubre y noviembre (datos del IDEAM)."),
+            ),
+            (
+                _("¿Con cuánta anticipación debo reservar?"),
+                _(
+                    "Te sugerimos reservar con una semana de anticipación para aprovechar los descuentos; "
+                    "pregunta por ellos en WhatsApp. Tu reserva queda confirmada al pagar el anticipo. "
+                    "Aun en temporada alta siempre hay un hogar que te recibe."
+                ),
+            ),
+        ],
+    },
+    "with_kids": {
+        "url_name": "guides:with_kids",
+        "image": "images/gallery/visitantes.jpeg",
+        "emoji": "👨‍👩‍👧",
+        "published": date(2026, 12, 10),
+        "title": _("San Cipriano con niños: guía para familias"),
+        "meta_description": _(
+            "San Cipriano con niños: normas de seguridad en el río, chaleco salvavidas, qué "
+            "llevar, el viaje en brujita y los paquetes para la familia. Lo que necesitas saber "
+            "antes de ir."
+        ),
+        "h1": _("San Cipriano con niños"),
+        "lead": _(
+            "Ríos cristalinos, selva y un viaje en brujita: un plan de naturaleza para toda la "
+            "familia, siempre con las normas de seguridad de la comunidad."
+        ),
+        "card_title": _("Con niños"),
+        "card_desc": _("Normas para menores, qué llevar y cómo planear el viaje en familia."),
+        "faqs": [
+            (
+                _("¿Los niños pagan entrada en San Cipriano?"),
+                _(
+                    "Los niños menores de 5 años no pagan entrada. Desde los 5 años pagan la tarifa "
+                    "normal: $10.000 por persona. La brujita la opera una empresa independiente, así que "
+                    "su tarifa para niños se consulta en la estación de Córdoba."
+                ),
+            ),
+            (
+                _("¿Hay chalecos salvavidas para niños?"),
+                _(
+                    "Sí, hay chalecos salvavidas en tallas para niños. El guía con equipo y el Paquete "
+                    "Estadía + Guía incluyen chaleco salvavidas y flotador."
+                ),
+            ),
+            (
+                _("¿Desde qué edad se puede ir a San Cipriano?"),
+                _(
+                    "No hay una edad mínima: los niños pueden ir siempre bajo la responsabilidad del "
+                    "adulto que los acompaña. Para el recorrido con guía y para bajar el río en flotador "
+                    "sugerimos que tengan al menos 10 años. Los menores deben estar siempre supervisados "
+                    "y usar chaleco salvavidas cerca del agua."
+                ),
+            ),
+        ],
+    },
 }
 
 # Order used for the "related guides" block and the footer.
-GUIDE_ORDER = ["help", "how_to_get", "prices", "brujitas", "things_to_do"]
+GUIDE_ORDER = [
+    "help", "how_to_get", "prices", "brujitas", "things_to_do",
+    "from_buenaventura", "what_to_bring", "is_safe", "best_time", "with_kids",
+]
 
 # Price list used on the prices guide and in its Offer schema (COP, per person unless noted).
 PRICE_LIST = [
     {"name": _("Entrada a la reserva"), "price": "$10.000", "low": 10000, "high": None,
-     "note": _("Por persona")},
+     "note": _("Por persona. Menores de 5 años no pagan")},
     {"name": _("Brujita (por trayecto)"), "price": "$12.500", "low": 12500, "high": None,
      "note": _("Por persona, incluye seguro. Ida y vuelta: $25.000")},
     {"name": _("Paquete Estadía (hospedaje + 3 comidas)"), "price": "$140.000", "low": 140000,
@@ -292,6 +518,6 @@ PRICE_LIST = [
      "low": 75000, "high": None, "note": _("Por persona")},
     {"name": _("Comida"), "price": "$25.000 - $45.000", "low": 25000, "high": 45000,
      "note": _("Por comida")},
-    {"name": _("Parqueadero"), "price": "$15.000 - $20.000", "low": 15000, "high": 20000,
-     "note": _("Por vehículo, por día o noche")},
+    {"name": _("Parqueadero"), "price": "$15.000", "low": 15000, "high": None,
+     "note": _("Promedio por vehículo; día y noche se cobran por separado")},
 ]

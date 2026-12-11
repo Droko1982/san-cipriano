@@ -1,0 +1,55 @@
+{% extends "guides/_guide_base.html" %}
+{% load static i18n %}
+
+{% comment %}Texts and FAQs: apps/content/guides.py.{% endcomment %}
+{% block guide_body %}
+<p class="text-lg mb-6">{% trans "San Cipriano es una reserva natural gestionada por su comunidad. La mayoría de los cuidados tienen que ver con el río y la selva, por eso hay normas claras que todos los visitantes deben seguir." %}</p>
+<p class="mb-6 bg-amber-50 border-l-4 border-amber-400 rounded-r-lg px-4 py-3">{% trans "Antes de viajar, revisa el estado de la vía Cali–Buenaventura y las recomendaciones de las autoridades en fuentes oficiales, como INVÍAS o la línea #767 de la Policía de Tránsito. Si tienes dudas, escríbenos por WhatsApp." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "En el río" %}</h2>
+<p class="mb-6">{% trans "Los ríos de San Cipriano tienen corrientes naturales y profundidades variables. El riesgo de ahogamiento es REAL si no se siguen las instrucciones de seguridad." %}</p>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "El uso de chaleco salvavidas y flotadores es OBLIGATORIO en todas las actividades acuáticas." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "No nades en áreas no autorizadas" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "No saltes de rocas al agua sin autorización" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "No ingreses al agua bajo efectos de alcohol" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Respeta los límites de las áreas de baño" %}</span></li>
+</ul>
+<p class="mb-6">{% trans "Báñate solo en las áreas autorizadas y con chaleco salvavidas. Si tienes dudas sobre dónde nadar, pregunta al guía de la comunidad antes de entrar al agua." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "En los senderos" %}</h2>
+<p class="mb-6">{% trans "El recorrido por la reserva SOLO se realiza con guías autorizados de la comunidad. No está permitido adentrarse solo en los senderos o áreas naturales." %}</p>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Las indicaciones del guía son obligatorias. Ellos conocen los riesgos y las rutas seguras." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "No te separes del grupo ni del guía en ningún momento durante el recorrido." %}</span></li>
+</ul>
+<p class="mb-6">{% trans "Si no tienes guía, puedes contratar uno con equipo (chaleco salvavidas y flotador) por $75.000 por persona, o reservar el Paquete Estadía + Guía." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Menores de Edad" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Los menores NO pueden estar sin supervisión adulta en NINGÚN momento." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Los menores deben usar chaleco salvavidas en TODO momento cerca del agua." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "La responsabilidad de los menores de edad es TOTAL de sus padres o acudientes." %}</span></li>
+</ul>
+<p class="mb-6">{% trans "Si viajas con niños, revisa también nuestra guía para familias: qué llevar para ellos, cómo es el viaje en brujita y qué pueden hacer en la reserva." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "En la brujita" %}</h2>
+<p class="mb-6">{% trans "Las brujitas operan de 6am a 6pm y el pasaje incluye seguro: $12.500 por trayecto. Son 15-20 minutos sobre rieles entre Córdoba y San Cipriano." %}</p>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Sujétate bien y sigue las indicaciones del operador durante todo el trayecto." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Viaja con poco equipaje: el espacio en la brujita es reducido." %}</span></li>
+</ul>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Tu vehículo y tus pagos" %}</h2>
+<p class="mb-6">{% trans "En Córdoba hay un parqueadero vigilado junto a la estación de brujitas. Lleva efectivo o Nequi, porque en San Cipriano no hay cajeros y la señal de celular es limitada." %}</p>
+<p class="mb-6">{% trans "Paga solo a los datos de Nequi que te enviamos desde nuestro WhatsApp oficial:" %} <a href="https://wa.me/{{ community_whatsapp|slice:'1:' }}" target="_blank" rel="noopener" class="font-semibold text-green-700 underline whitespace-nowrap">{{ community_whatsapp }}</a></p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Antes de viajar: lista rápida" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Reserva tu paquete por WhatsApp y paga el anticipo solo a los datos que te enviamos desde el número oficial." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Si vas a dormir, llega antes de las 4pm para instalarte con luz de día." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Guarda el celular y la cámara en un bolso seguro mientras la brujita avanza." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Sigue siempre las indicaciones de los guías en el río y en los senderos." %}</span></li>
+</ul>
+<p class="mb-6">{% trans "Al planificar tu visita, confirmas que has leído y aceptas estas normas de seguridad." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "¿Necesitas más información?" %}</h2>
+<ul class="space-y-2">
+    <li>→ <a href="{% url 'core:safety' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Seguridad y Normas" %}</a></li>
+    <li>→ <a href="{% url 'guides:with_kids' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "San Cipriano con niños" %}</a></li>
+    <li>→ <a href="{% url 'guides:help' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Ayuda" %}</a></li>
+</ul>
+{% endblock %}

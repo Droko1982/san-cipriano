@@ -106,7 +106,7 @@ class GuideView(TemplateView):
         base_url = f"{self.request.scheme}://{self.request.get_host()}"
 
         context["guide"] = guide
-        context["guide_published"] = self.GUIDE_PUBLISHED
+        context["guide_published"] = guide.get("published", self.GUIDE_PUBLISHED)
         context["guide_updated"] = self.GUIDE_UPDATED
         context["related_guides"] = [
             {**GUIDES[key], "url": reverse(GUIDES[key]["url_name"])}
@@ -129,7 +129,7 @@ class GuideView(TemplateView):
                 "description": str(guide["meta_description"]),
                 "image": image_url,
                 "inLanguage": get_language(),
-                "datePublished": self.GUIDE_PUBLISHED.isoformat(),
+                "datePublished": guide.get("published", self.GUIDE_PUBLISHED).isoformat(),
                 "dateModified": self.GUIDE_UPDATED.isoformat(),
                 "mainEntityOfPage": page_url,
                 "author": {"@id": f"{base_url}/#organization"},

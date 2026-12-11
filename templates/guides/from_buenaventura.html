@@ -1,0 +1,28 @@
+{% extends "guides/_guide_base.html" %}
+{% load static i18n %}
+
+{% comment %}Texts and FAQs: apps/content/guides.py.{% endcomment %}
+{% block guide_body %}
+<p class="text-lg mb-6">{% trans "San Cipriano queda en zona rural del municipio de Buenaventura, Valle del Cauca. No hay carretera hasta el pueblo: el último tramo se hace en brujita desde el corregimiento de Córdoba, que está sobre la vía Cali–Buenaventura, antes de llegar al casco urbano de Buenaventura." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Paso 1: de Buenaventura a Córdoba" %}</h2>
+<p class="mb-6">{% trans "Desde Buenaventura hay que tomar la vía Cali–Buenaventura en dirección a Cali y desviarse hacia Córdoba, donde está la estación de brujitas." %}</p>
+<p class="mb-6">{% trans "Desde Buenaventura son unos 20 km por la vía a Cali: alrededor de 30 minutos en carro, o más si hay tráfico de camiones." %}</p>
+<p class="mb-6">{% trans "Desde la Terminal de Transportes de Buenaventura puedes tomar cualquier bus o colectivo que vaya hacia Cali y pedirle al conductor que te deje en Córdoba. El pasaje se paga al conductor. Si tienes dudas, escríbenos por WhatsApp antes de salir." %}</p>
+<p class="mb-6">{% trans "Si viajas en carro, puedes dejarlo en uno de los parqueaderos vigilados de Córdoba, junto a la estación de brujitas. Cuestan en promedio $15.000 por día y $15.000 por noche; hay varios y en algunos puedes negociar un precio más económico." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Paso 2: la brujita de Córdoba a San Cipriano" %}</h2>
+<p class="mb-6">{% trans "En Córdoba tomas la brujita, el transporte sobre rieles impulsado por moto. El recorrido dura entre 15 y 20 minutos y las brujitas operan de 6am a 6pm. Cada trayecto cuesta $12.500 por persona con seguro incluido ($25.000 ida y vuelta)." %}</p>
+<p class="mb-6">{% trans "Al llegar a San Cipriano pagas la entrada a la reserva: $10.000 por persona." %}</p>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Consejos para el viaje" %}</h2>
+<ul class="space-y-3 mb-6">
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Las brujitas operan solo de 6am a 6pm: organiza tu viaje para llegar a Córdoba con tiempo." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Se recomienda llegar antes de las 4pm para instalarse" %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Lleva efectivo o Nequi: en San Cipriano no hay cajeros y la señal de celular es limitada." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Si vas a dormir, reserva tu paquete por WhatsApp antes de salir." %}</span></li>
+</ul>
+<h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "¿Necesitas más información?" %}</h2>
+<ul class="space-y-2">
+    <li>→ <a href="{% url 'guides:how_to_get' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Cómo llegar a San Cipriano" %}</a></li>
+    <li>→ <a href="{% url 'guides:brujitas' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Las brujitas de San Cipriano" %}</a></li>
+    <li>→ <a href="{% url 'guides:prices' %}" class="text-selva-700 hover:text-selva-900 font-semibold underline">{% trans "Precios 2026" %}</a></li>
+</ul>
+{% endblock %}
