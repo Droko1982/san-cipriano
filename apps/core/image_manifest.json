@@ -1,0 +1,688 @@
+{
+ "alimentacion.jpg": {
+  "fallback": "images/gallery/alimentacion.jpg",
+  "height": 470,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/alimentacion-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/alimentacion-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/alimentacion-1007.avif",
+     1007
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/alimentacion-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/alimentacion-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/alimentacion-1007.webp",
+     1007
+    ]
+   ]
+  },
+  "width": 1007
+ },
+ "brujita-operador.jpg": {
+  "fallback": "images/gallery/brujita-operador.jpg",
+  "height": 1200,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/brujita-operador-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/brujita-operador-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/brujita-operador-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/brujita-operador-1600.avif",
+     1600
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/brujita-operador-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/brujita-operador-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/brujita-operador-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/brujita-operador-1600.webp",
+     1600
+    ]
+   ]
+  },
+  "width": 1600
+ },
+ "cascada.jpg": {
+  "fallback": "images/gallery/cascada.jpg",
+  "height": 1437,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/cascada-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/cascada-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/cascada-1078.avif",
+     1078
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/cascada-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/cascada-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/cascada-1078.webp",
+     1078
+    ]
+   ]
+  },
+  "width": 1078
+ },
+ "entrada-bienvenidos.jpg": {
+  "fallback": "images/gallery/entrada-bienvenidos.jpg",
+  "height": 1200,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/entrada-bienvenidos-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/entrada-bienvenidos-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/entrada-bienvenidos-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/entrada-bienvenidos-1600.avif",
+     1600
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/entrada-bienvenidos-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/entrada-bienvenidos-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/entrada-bienvenidos-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/entrada-bienvenidos-1600.webp",
+     1600
+    ]
+   ]
+  },
+  "width": 1600
+ },
+ "estacion-brujita.jpg": {
+  "fallback": "images/gallery/estacion-brujita.jpg",
+  "height": 1200,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/estacion-brujita-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/estacion-brujita-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/estacion-brujita-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/estacion-brujita-1600.avif",
+     1600
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/estacion-brujita-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/estacion-brujita-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/estacion-brujita-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/estacion-brujita-1600.webp",
+     1600
+    ]
+   ]
+  },
+  "width": 1600
+ },
+ "estacion-nueva.jpg": {
+  "fallback": "images/gallery/estacion-nueva.jpg",
+  "height": 1200,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/estacion-nueva-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/estacion-nueva-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/estacion-nueva-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/estacion-nueva-1600.avif",
+     1600
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/estacion-nueva-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/estacion-nueva-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/estacion-nueva-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/estacion-nueva-1600.webp",
+     1600
+    ]
+   ]
+  },
+  "width": 1600
+ },
+ "fauna.jpeg": {
+  "fallback": "images/gallery/fauna.jpeg",
+  "height": 1600,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/fauna-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/fauna-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/fauna-1200.avif",
+     1200
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/fauna-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/fauna-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/fauna-1200.webp",
+     1200
+    ]
+   ]
+  },
+  "width": 1200
+ },
+ "flotadores.jpg": {
+  "fallback": "images/gallery/flotadores.jpg",
+  "height": 899,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/flotadores-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/flotadores-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/flotadores-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/flotadores-1599.avif",
+     1599
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/flotadores-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/flotadores-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/flotadores-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/flotadores-1599.webp",
+     1599
+    ]
+   ]
+  },
+  "width": 1599
+ },
+ "hotel-restaurante.jpg": {
+  "fallback": "images/gallery/hotel-restaurante.jpg",
+  "height": 720,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/hotel-restaurante-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/hotel-restaurante-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/hotel-restaurante-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/hotel-restaurante-1280.avif",
+     1280
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/hotel-restaurante-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/hotel-restaurante-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/hotel-restaurante-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/hotel-restaurante-1280.webp",
+     1280
+    ]
+   ]
+  },
+  "width": 1280
+ },
+ "info-avistamiento.jpg": {
+  "fallback": "images/gallery/info-avistamiento.jpg",
+  "height": 1200,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/info-avistamiento-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/info-avistamiento-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/info-avistamiento-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/info-avistamiento-1600.avif",
+     1600
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/info-avistamiento-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/info-avistamiento-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/info-avistamiento-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/info-avistamiento-1600.webp",
+     1600
+    ]
+   ]
+  },
+  "width": 1600
+ },
+ "parqueadero.jpg": {
+  "fallback": "images/gallery/parqueadero.jpg",
+  "height": 1200,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/parqueadero-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/parqueadero-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/parqueadero-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/parqueadero-1600.avif",
+     1600
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/parqueadero-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/parqueadero-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/parqueadero-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/parqueadero-1600.webp",
+     1600
+    ]
+   ]
+  },
+  "width": 1600
+ },
+ "piedras-rio.jpg": {
+  "fallback": "images/gallery/piedras-rio.jpg",
+  "height": 452,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/piedras-rio-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/piedras-rio-679.avif",
+     679
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/piedras-rio-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/piedras-rio-679.webp",
+     679
+    ]
+   ]
+  },
+  "width": 679
+ },
+ "pozos-naturales.jpg": {
+  "fallback": "images/gallery/pozos-naturales.jpg",
+  "height": 1280,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/pozos-naturales-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/pozos-naturales-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/pozos-naturales-960.avif",
+     960
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/pozos-naturales-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/pozos-naturales-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/pozos-naturales-960.webp",
+     960
+    ]
+   ]
+  },
+  "width": 960
+ },
+ "rana-tropical.jpg": {
+  "fallback": "images/gallery/rana-tropical.jpg",
+  "height": 533,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/rana-tropical-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/rana-tropical-800.avif",
+     800
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/rana-tropical-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/rana-tropical-800.webp",
+     800
+    ]
+   ]
+  },
+  "width": 800
+ },
+ "rana.jpg": {
+  "fallback": "images/gallery/rana.jpg",
+  "height": 960,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/rana-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/rana-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/rana-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/rana-1280.avif",
+     1280
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/rana-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/rana-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/rana-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/rana-1280.webp",
+     1280
+    ]
+   ]
+  },
+  "width": 1280
+ },
+ "rio-cristalino.jpg": {
+  "fallback": "images/gallery/rio-cristalino.jpg",
+  "height": 480,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/rio-cristalino-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/rio-cristalino-720.avif",
+     720
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/rio-cristalino-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/rio-cristalino-720.webp",
+     720
+    ]
+   ]
+  },
+  "width": 720
+ },
+ "rio-selva.jpg": {
+  "fallback": "images/gallery/rio-selva.jpg",
+  "height": 800,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/rio-selva-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/rio-selva-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/rio-selva-1200.avif",
+     1200
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/rio-selva-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/rio-selva-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/rio-selva-1200.webp",
+     1200
+    ]
+   ]
+  },
+  "width": 1200
+ },
+ "visitantes.jpeg": {
+  "fallback": "images/gallery/visitantes.jpeg",
+  "height": 960,
+  "srcset": {
+   "avif": [
+    [
+     "images/gallery/opt/visitantes-480.avif",
+     480
+    ],
+    [
+     "images/gallery/opt/visitantes-800.avif",
+     800
+    ],
+    [
+     "images/gallery/opt/visitantes-1200.avif",
+     1200
+    ],
+    [
+     "images/gallery/opt/visitantes-1280.avif",
+     1280
+    ]
+   ],
+   "webp": [
+    [
+     "images/gallery/opt/visitantes-480.webp",
+     480
+    ],
+    [
+     "images/gallery/opt/visitantes-800.webp",
+     800
+    ],
+    [
+     "images/gallery/opt/visitantes-1200.webp",
+     1200
+    ],
+    [
+     "images/gallery/opt/visitantes-1280.webp",
+     1280
+    ]
+   ]
+  },
+  "width": 1280
+ }
+}

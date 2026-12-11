@@ -1,4 +1,4 @@
-{% load static i18n %}
+{% load static i18n pictures %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}" class="scroll-smooth">
 <head>
@@ -493,7 +493,7 @@
 
     <!-- Main Content -->
     <main id="main-content">
-        {% block content %}{% endblock %}
+        {% picture %}{% block content %}{% endblock %}{% endpicture %}
     </main>
 
     <!-- WhatsApp Button - Floating -->
@@ -602,6 +602,20 @@
                 dropdown.classList.add('hidden');
             }
         });
+
+        // Videos marked data-autoplay-visible: download and play only while on screen
+        (function () {
+            var vids = document.querySelectorAll('video[data-autoplay-visible]');
+            if (!vids.length) return;
+            if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); }); return; }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.preload = 'auto'; e.target.play().catch(function () {}); }
+                    else { e.target.pause(); }
+                });
+            }, { rootMargin: '200px' });
+            vids.forEach(function (v) { io.observe(v); });
+        })();
 
         // Prevent language form submissions from bubbling to other forms
         document.querySelectorAll('#lang-dropdown form').forEach(function(form) {
