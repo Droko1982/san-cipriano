@@ -437,7 +437,7 @@ GUIDES = {
             ),
             (
                 _("¿Cuándo llueve en San Cipriano?"),
-                _("[VERIFICAR] Meses de lluvias y meses más secos en San Cipriano."),
+                _("Llueve casi todo el año. Los meses menos lluviosos son enero, febrero y marzo, y los más lluviosos, septiembre, octubre y noviembre (datos del IDEAM)."),
             ),
             (
                 _("¿Con cuánta anticipación debo reservar?"),
