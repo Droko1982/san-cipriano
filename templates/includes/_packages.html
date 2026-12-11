@@ -1,0 +1,93 @@
+{% load i18n %}
+{% comment %}
+Official packages + how to book (deposit, balance, date change, anti-fraud).
+Single source for home, services, prices guide and help page.
+Prices confirmed by the community 2026-12-10 — keep in sync with apps/content/guides.py PRICE_LIST.
+{% endcomment %}
+<div id="paquetes" class="scroll-mt-24">
+    <div class="text-center mb-8">
+        <p class="text-sm font-bold text-selva-700 uppercase tracking-wide mb-2">{% trans "Paquetes oficiales de la comunidad" %}</p>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-3">{% trans "Reserva tu paquete y llega sin preocupaciones" %}</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">{% trans "Tu hospedaje y tus comidas quedan listos antes de llegar. Reservas directamente con la comunidad, al precio oficial y sin intermediarios." %}</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- Paquete Estadía -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-selva-300 shadow-lg flex flex-col">
+            <p class="text-xs font-bold text-selva-700 uppercase tracking-wide mb-1">{% trans "Paquete 1" %}</p>
+            <h3 class="font-display text-2xl font-bold text-gray-900 mb-1">🏠 {% trans "Paquete Estadía" %}</h3>
+            <p class="text-4xl font-bold text-selva-700">$140.000 <span class="text-base font-normal text-gray-500">COP</span></p>
+            <p class="text-sm text-gray-500 mb-4">{% trans "por persona por noche" %}</p>
+            <ul class="space-y-2 text-gray-700 mb-5">
+                <li class="flex gap-2"><span class="text-selva-600">✓</span><span>{% trans "Hospedaje en San Cipriano" %}</span></li>
+                <li class="flex gap-2"><span class="text-selva-600">✓</span><span>{% trans "3 comidas: desayuno, almuerzo y cena" %}</span></li>
+            </ul>
+            <div class="bg-selva-50 rounded-xl p-4 mb-5 mt-auto">
+                <p class="font-bold text-selva-900">{% trans "Reservas con $20.000 por persona" %}</p>
+                <p class="text-sm text-gray-600">{% trans "El resto ($120.000 por persona) lo pagas al llegar a la reserva." %}</p>
+            </div>
+            <a href="{{ whatsapp_package_stay_url }}" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-colors">
+                {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %}
+                {% trans "Reservar Paquete Estadía" %}
+            </a>
+        </div>
+
+        <!-- Paquete Estadía + Guía -->
+        <div class="bg-white rounded-2xl p-6 border-4 border-amber-400 shadow-xl flex flex-col relative">
+            <span class="absolute -top-3 right-6 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full">⭐ {% trans "Recomendado" %}</span>
+            <p class="text-xs font-bold text-amber-700 uppercase tracking-wide mb-1">{% trans "Paquete 2" %}</p>
+            <h3 class="font-display text-2xl font-bold text-gray-900 mb-1">🧭 {% trans "Paquete Estadía + Guía" %}</h3>
+            <p class="text-4xl font-bold text-amber-600">$215.000 <span class="text-base font-normal text-gray-500">COP</span></p>
+            <p class="text-sm text-gray-500 mb-4">{% trans "por persona, 1 noche" %}</p>
+            <ul class="space-y-2 text-gray-700 mb-5">
+                <li class="flex gap-2"><span class="text-selva-600">✓</span><span>{% trans "Hospedaje en San Cipriano" %}</span></li>
+                <li class="flex gap-2"><span class="text-selva-600">✓</span><span>{% trans "3 comidas: desayuno, almuerzo y cena" %}</span></li>
+                <li class="flex gap-2"><span class="text-selva-600">✓</span><span>{% trans "Recorrido con guía de la comunidad" %}</span></li>
+                <li class="flex gap-2"><span class="text-selva-600">✓</span><span>{% trans "Chaleco salvavidas y flotador" %}</span></li>
+            </ul>
+            <div class="bg-amber-50 rounded-xl p-4 mb-5 mt-auto">
+                <p class="font-bold text-amber-900">{% trans "Reservas con $25.000 por persona" %}</p>
+                <p class="text-sm text-gray-600">{% trans "El resto ($190.000 por persona) lo pagas al llegar a la reserva." %}</p>
+            </div>
+            <a href="{{ whatsapp_package_guide_url }}" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-colors">
+                {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %}
+                {% trans "Reservar Paquete Estadía + Guía" %}
+            </a>
+        </div>
+    </div>
+
+    <!-- How booking works -->
+    <div class="bg-white rounded-2xl p-6 md:p-8 border border-gray-200 shadow-sm">
+        <h3 class="font-display text-xl md:text-2xl font-bold text-gray-900 mb-5">{% trans "Así funciona la reserva" %}</h3>
+        <ol class="space-y-4 mb-6">
+            <li class="flex gap-3">
+                <span class="bg-green-100 text-green-700 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</span>
+                <span class="text-gray-700">{% trans "Escríbenos por WhatsApp con tus fechas, el número de personas y el paquete que quieres." %}</span>
+            </li>
+            <li class="flex gap-3">
+                <span class="bg-green-100 text-green-700 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
+                <span class="text-gray-700">{% trans "Te enviamos los datos de Nequi y pagas el anticipo: $20.000 por persona (Paquete Estadía) o $25.000 por persona (Paquete Estadía + Guía)." %}</span>
+            </li>
+            <li class="flex gap-3">
+                <span class="bg-green-100 text-green-700 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</span>
+                <span class="text-gray-700">{% trans "Al llegar a San Cipriano pagas el resto del paquete, la entrada a la reserva y la brujita." %}</span>
+            </li>
+        </ol>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-rio-50 rounded-xl p-4">
+                <p class="font-semibold text-gray-900 mb-1">🎫 {% trans "No incluido en los paquetes" %}</p>
+                <p class="text-gray-600">{% trans "La entrada a la reserva ($10.000 por persona) y la brujita ($12.500 por trayecto, con seguro) se pagan aparte." %}</p>
+            </div>
+            <div class="bg-rio-50 rounded-xl p-4">
+                <p class="font-semibold text-gray-900 mb-1">📅 {% trans "¿Cambio de planes?" %}</p>
+                <p class="text-gray-600">{% trans "El anticipo no se devuelve, pero puedes usarlo en otra fecha si nos avisas con anticipación." %}</p>
+            </div>
+            <div class="bg-red-50 rounded-xl p-4">
+                <p class="font-semibold text-gray-900 mb-1">🛡️ {% trans "Evita estafas" %}</p>
+                <p class="text-gray-600">{% trans "Paga solo a los datos de Nequi que te enviamos desde nuestro WhatsApp oficial:" %} <a href="https://wa.me/{{ community_whatsapp|slice:'1:' }}" target="_blank" rel="noopener" class="font-semibold text-green-700 underline whitespace-nowrap">{{ community_whatsapp }}</a></p>
+            </div>
+        </div>
+    </div>
+</div>

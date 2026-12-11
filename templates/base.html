@@ -55,18 +55,12 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="800">
     <meta property="og:image:alt" content="{% trans 'Río de agua cristalina en la selva de San Cipriano, Colombia' %}">
-    <meta property="og:locale" content="{{ LANGUAGE_CODE }}">
-    <meta property="og:locale:alternate" content="es">
-    <meta property="og:locale:alternate" content="en">
-    <meta property="og:locale:alternate" content="fr">
-    <meta property="og:locale:alternate" content="de">
-    <meta property="og:locale:alternate" content="it">
-    <meta property="og:locale:alternate" content="pt">
+    <meta property="og:locale" content="{{ og_locale }}">
+    {% for loc in og_locale_alternates %}<meta property="og:locale:alternate" content="{{ loc }}">
+    {% endfor %}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ site_name }} - {{ site_tagline }}">
-    <meta name="twitter:description" content="Reserva natural comunitaria en el Pacífico colombiano. Turismo responsable y las famosas brujitas.">
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/gallery/rio-selva.jpg' %}">
     <meta name="twitter:image:alt" content="{% trans 'Río de agua cristalina en la selva de San Cipriano, Colombia' %}">
 
@@ -167,7 +161,7 @@
         },
         "hasMap": "https://www.google.com/maps?q=3.8167,-76.8833",
         "openingHours": "Mo-Su 06:00-18:00",
-        "priceRange": "$$ - $$$",
+        "priceRange": "$10.000 - $140.000 COP",
         "paymentAccepted": ["Cash", "Bank Transfer"],
         "currenciesAccepted": "COP",
         "publicAccess": true,
@@ -212,18 +206,52 @@
             "itemListElement": [
                 {
                     "@type": "Offer",
+                    "price": 10000,
+                    "priceCurrency": "COP",
                     "itemOffered": {
                         "@type": "TouristTrip",
-                        "name": "Paseo en Brujita",
-                        "description": "Transporte tradicional sobre rieles impulsado por motocicleta"
+                        "name": "Entrada a la Reserva Natural San Cipriano",
+                        "description": "Entrada por persona a los ríos, charcos y senderos de la reserva"
                     }
                 },
                 {
                     "@type": "Offer",
+                    "price": 12500,
+                    "priceCurrency": "COP",
+                    "itemOffered": {
+                        "@type": "TouristTrip",
+                        "name": "Paseo en Brujita (por trayecto)",
+                        "description": "Transporte tradicional sobre rieles impulsado por motocicleta, Córdoba - San Cipriano, 15-20 minutos, seguro incluido. Ida y vuelta: $25.000 COP"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "price": 140000,
+                    "priceCurrency": "COP",
                     "itemOffered": {
                         "@type": "LodgingBusiness",
-                        "name": "Hospedaje Comunitario",
-                        "description": "Alojamiento con familias locales de la comunidad"
+                        "name": "Paquete Estadía: hospedaje + 3 comidas",
+                        "description": "Hospedaje por persona por noche con desayuno, almuerzo y cena, reservando por WhatsApp"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "price": 215000,
+                    "priceCurrency": "COP",
+                    "itemOffered": {
+                        "@type": "TouristTrip",
+                        "name": "Paquete Estadía + Guía",
+                        "description": "Hospedaje 1 noche, 3 comidas y recorrido con guía de la comunidad con chaleco salvavidas y flotador, por persona"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "price": 75000,
+                    "priceCurrency": "COP",
+                    "itemOffered": {
+                        "@type": "TouristTrip",
+                        "name": "Recorrido con guía de la comunidad",
+                        "description": "Guía local por persona, incluye chaleco salvavidas y flotador"
                     }
                 }
             ]
@@ -349,6 +377,9 @@
                     <a href="{% url 'visitors:services' %}" class="px-3 py-1.5 text-sm rounded-md hover:bg-selva-800 transition-colors">
                         {% trans "Servicios" %}
                     </a>
+                    <a href="{% url 'guides:help' %}" class="px-3 py-1.5 text-sm rounded-md hover:bg-selva-800 transition-colors">
+                        {% trans "Ayuda" %}
+                    </a>
                     <a href="{% url 'visitors:inquiry_form' %}" class="ml-3 px-4 py-1.5 text-sm bg-rio-500 hover:bg-rio-600 rounded-md font-medium transition-colors whitespace-nowrap">
                         {% trans "Planifica tu Visita" %}
                     </a>
@@ -416,6 +447,9 @@
                 </a>
                 <a href="{% url 'visitors:services' %}" class="block px-4 py-2 rounded-lg hover:bg-selva-800 transition-colors">
                     {% trans "Servicios" %}
+                </a>
+                <a href="{% url 'guides:help' %}" class="block px-4 py-2 rounded-lg hover:bg-selva-800 transition-colors">
+                    {% trans "Ayuda" %}
                 </a>
                 <a href="{% url 'visitors:inquiry_form' %}" class="block px-4 py-3 bg-rio-500 hover:bg-rio-600 rounded-lg font-medium text-center transition-colors">
                     {% trans "Planifica tu Visita" %}
@@ -505,6 +539,7 @@
                         <li><a href="{% url 'core:safety' %}" class="hover:text-white transition-colors">{% trans "Seguridad y Normas" %}</a></li>
                         <li><a href="{% url 'content:biodiversity' %}" class="hover:text-white transition-colors">{% trans "Biodiversidad" %}</a></li>
                         <li><a href="{% url 'content:faq' %}" class="hover:text-white transition-colors">{% trans "Preguntas Frecuentes" %}</a></li>
+                        <li><a href="{% url 'guides:help' %}" class="hover:text-white transition-colors">{% trans "Ayuda y atención al cliente" %}</a></li>
                     </ul>
                 </div>
 

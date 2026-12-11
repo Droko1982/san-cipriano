@@ -4,6 +4,8 @@
 {% block title %}{% trans "Ríos Cristalinos, Cascadas y Naturaleza" %}{% endblock %}
 
 {% block meta_description %}{% trans "San Cipriano: Reserva natural con ríos de agua cristalina, cascadas y las famosas brujitas. El mejor destino de ecoturismo en Colombia. Turismo comunitario en el Pacífico colombiano, cerca de Cali y Buenaventura." %}{% endblock %}
+{% block og_title %}{% trans "Ríos Cristalinos, Cascadas y Naturaleza" %} | San Cipriano Colombia{% endblock %}
+{% block og_description %}{% trans "San Cipriano: Reserva natural con ríos de agua cristalina, cascadas y las famosas brujitas. El mejor destino de ecoturismo en Colombia. Turismo comunitario en el Pacífico colombiano, cerca de Cali y Buenaventura." %}{% endblock %}
 
 {% block extra_head %}
 <!-- Preload hero image for faster LCP -->
@@ -36,9 +38,9 @@
 
         <!-- Price anchor -->
         <div class="mb-6">
-            <span class="inline-block bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium border border-white/30">
+            <a href="#paquetes" class="inline-block bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium border border-white/30 transition-colors">
                 {% trans "Desde" %} <span class="text-lg font-bold">$140.000 COP</span> {% trans "por persona" %}
-            </span>
+            </a>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -161,6 +163,13 @@
                 </a>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Official packages -->
+<section class="py-16 px-4 bg-gradient-to-br from-selva-50 to-rio-50">
+    <div class="max-w-5xl mx-auto">
+        {% include "includes/_packages.html" %}
     </div>
 </section>
 
@@ -456,7 +465,7 @@
                     {% trans "¿Cuánto cuesta visitar San Cipriano?" %}
                 </h3>
                 <p class="text-gray-700 leading-relaxed">
-                    {% trans "Hay planes para todos los presupuestos: la entrada a la reserva cuesta $10.000 COP y la brujita $24.000 COP ida y vuelta con seguro incluido. El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona reservando por WhatsApp desde esta página, y la experiencia completa con tours guiados, flotadores y chalecos, $220.000 COP. Reservando directamente con la comunidad obtienes los precios oficiales, sin intermediarios." %}
+                    {% trans "Hay planes para todos los presupuestos: la entrada a la reserva cuesta $10.000 COP y la brujita $12.500 COP por trayecto con seguro incluido. El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche reservando por WhatsApp desde esta página, y el guía con equipo (chaleco salvavidas y flotador), $75.000 COP por persona. Reservando directamente con la comunidad obtienes los precios oficiales, sin intermediarios." %}
                 </p>
                 <a href="{% url 'guides:prices' %}" class="inline-flex items-center gap-1 mt-3 text-selva-700 hover:text-selva-900 font-medium text-sm">
                     {% trans "Ver precios y paquetes completos" %} →

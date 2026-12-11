@@ -30,4 +30,9 @@ urlpatterns = [
         GuideView.as_view(template_name="guides/things_to_do.html", guide_key="things_to_do"),
         name="things_to_do",
     ),
+    path(
+        "ayuda/",
+        GuideView.as_view(template_name="guides/help.html", guide_key="help"),
+        name="help",
+    ),
 ]

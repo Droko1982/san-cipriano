@@ -3,14 +3,31 @@ Travel guide metadata: SEO title/description, hero, FAQ and related-guide cards.
 
 Facts used here (confirmed by the community, Nov 2026):
 - Cali -> Córdoba: ~2.5 h by road (Cali–Buenaventura road; Córdoba is BEFORE Buenaventura)
-- Brujita Córdoba -> San Cipriano: 15-20 min, $24.000 round trip incl. insurance, 6am-6pm
+- Brujita Córdoba -> San Cipriano: 15-20 min, $12.500 per one-way trip incl. insurance
+  ($25.000 round trip), 6am-6pm
 - Reserve entry: $10.000 per person
 - Lodging + 3 meals: $140.000 per person/night when booked via WhatsApp from the site
-- Complete experience (lodging, 3 meals, guided tour): $220.000 per person
+- Community guide with equipment (life jacket + float tube): $75.000 per person
+- Packages: "Paquete Estadía" $140.000 (lodging + 3 meals, per person/night, deposit $20.000 pp)
+  and "Paquete Estadía + Guía" $215.000 (per person, 1 night, deposit $25.000 pp).
+  Deposit paid by Nequi (details sent on WhatsApp), balance paid on arrival. Deposit is not
+  refunded but can be moved to another date with notice. Entry and brujita NOT included.
+  Package cards live in templates/includes/_packages.html.
+(Prices confirmed by the community on 2026-12-10.)
 Keep prices here, in templates/guides/prices.html and templates/visitors/services.html in sync.
 """
 
 from django.utils.translation import gettext_lazy as _
+
+# Shared by the help and prices guides.
+DEPOSIT_FAQ = (
+    _("¿Cuánto es el anticipo para reservar?"),
+    _(
+        "$20.000 por persona para el Paquete Estadía y $25.000 por persona para el Paquete "
+        "Estadía + Guía. Lo pagas por Nequi con los datos que te enviamos desde nuestro WhatsApp "
+        "oficial, y el resto lo pagas al llegar a la reserva."
+    ),
+)
 
 GUIDES = {
     "how_to_get": {
@@ -48,8 +65,8 @@ GUIDES = {
             (
                 _("¿A qué hora funcionan las brujitas?"),
                 _(
-                    "Las brujitas operan de 6am a 6pm. El paseo ida y vuelta cuesta $24.000 COP por "
-                    "persona e incluye el seguro."
+                    "Las brujitas operan de 6am a 6pm. Cada trayecto cuesta $12.500 COP por persona "
+                    "($25.000 ida y vuelta) e incluye el seguro."
                 ),
             ),
         ],
@@ -60,9 +77,9 @@ GUIDES = {
         "emoji": "💰",
         "title": _("Precios San Cipriano 2026: cuánto cuesta ir"),
         "meta_description": _(
-            "¿Cuánto cuesta ir a San Cipriano en 2026? Entrada $10.000, brujita $24.000 ida y vuelta "
-            "con seguro y hospedaje con 3 comidas desde $140.000 por persona. Presupuesto para "
-            "pasadía y fin de semana."
+            "¿Cuánto cuesta ir a San Cipriano en 2026? Entrada $10.000, brujita $12.500 por trayecto "
+            "con seguro, hospedaje con 3 comidas $140.000 por noche y guía con equipo $75.000 "
+            "por persona."
         ),
         "h1": _("Precios de San Cipriano 2026"),
         "lead": _(
@@ -76,25 +93,33 @@ GUIDES = {
                 _("¿Cuánto cuesta la entrada a San Cipriano?"),
                 _(
                     "La entrada a la reserva cuesta $10.000 COP por persona. La brujita se paga "
-                    "aparte: $24.000 COP ida y vuelta, con seguro incluido."
+                    "aparte: $12.500 COP por trayecto ($25.000 ida y vuelta), con seguro incluido."
                 ),
             ),
             (
                 _("¿Cuánto cuesta un pasadía en San Cipriano?"),
                 _(
-                    "Entrada y brujita suman $34.000 COP por persona. Con almuerzo (desde $25.000 "
-                    "COP), un pasadía queda desde unos $59.000 COP por persona, sin contar el "
-                    "transporte hasta Córdoba."
+                    "Entrada y brujita ida y vuelta suman $35.000 COP por persona. Con almuerzo (desde "
+                    "$25.000 COP), un pasadía queda desde unos $60.000 COP por persona, sin contar "
+                    "el transporte hasta Córdoba."
                 ),
             ),
             (
                 _("¿Cuánto cuesta dormir en San Cipriano?"),
                 _(
                     "El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche "
-                    "reservando por WhatsApp desde esta página. Con tour guiado incluido, la "
-                    "experiencia completa cuesta $220.000 COP por persona."
+                    "reservando por WhatsApp desde esta página. Si quieres guía con equipo "
+                    "(chaleco salvavidas y flotador), se suman $75.000 COP por persona."
                 ),
             ),
+            (
+                _("¿Cuánto cuesta el guía en San Cipriano?"),
+                _(
+                    "El recorrido con guía de la comunidad cuesta $75.000 COP por persona e "
+                    "incluye el equipo: chaleco salvavidas y flotador."
+                ),
+            ),
+            DEPOSIT_FAQ,
         ],
     },
     "brujitas": {
@@ -104,7 +129,7 @@ GUIDES = {
         "title": _("Brujitas de San Cipriano: precio y horario"),
         "meta_description": _(
             "Todo sobre las brujitas de San Cipriano: el transporte sobre rieles impulsado por moto "
-            "que cruza la selva en 15-20 minutos. Precio $24.000 ida y vuelta con seguro, horario "
+            "que cruza la selva en 15-20 minutos. Precio $12.500 por trayecto con seguro, horario "
             "6am-6pm y consejos."
         ),
         "h1": _("Las brujitas de San Cipriano"),
@@ -117,7 +142,7 @@ GUIDES = {
         "faqs": [
             (
                 _("¿Cuánto cuesta la brujita en San Cipriano?"),
-                _("$24.000 COP por persona, ida y vuelta, con seguro incluido."),
+                _("$12.500 COP por persona por trayecto ($25.000 ida y vuelta), con seguro incluido."),
             ),
             (
                 _("¿Cuánto dura el viaje en brujita?"),
@@ -169,7 +194,73 @@ GUIDES = {
                 _("¿Se necesita guía en San Cipriano?"),
                 _(
                     "Para los senderos y las cascadas recomendamos ir con guías de la comunidad: "
-                    "conocen la selva y las normas de seguridad del río."
+                    "conocen la selva y las normas de seguridad del río. El guía con equipo "
+                    "(chaleco salvavidas y flotador) cuesta $75.000 COP por persona."
+                ),
+            ),
+        ],
+    },
+    "help": {
+        "url_name": "guides:help",
+        "image": "images/gallery/entrada-bienvenidos.jpg",
+        "emoji": "🤝",
+        "title": _("Atención al cliente San Cipriano: precios, reservas y ayuda"),
+        "meta_description": _(
+            "Centro de ayuda para visitar San Cipriano: precios oficiales 2026, cómo reservar por "
+            "WhatsApp, qué incluye cada plan, formas de pago y horarios. Te atiende directamente "
+            "la comunidad."
+        ),
+        "h1": _("Centro de ayuda al visitante"),
+        "lead": _(
+            "Resolvemos tus dudas antes y durante tu visita. Aquí tienes los precios oficiales, "
+            "cómo reservar y cómo contactar directamente a la comunidad."
+        ),
+        "card_title": _("Ayuda y reservas"),
+        "card_desc": _("Precios oficiales, cómo reservar y contacto directo."),
+        "faqs": [
+            (
+                _("¿Cómo reservo mi visita a San Cipriano?"),
+                _(
+                    "Escríbenos por WhatsApp con tus fechas, el número de personas y el paquete que "
+                    "quieres. Te enviamos los datos de Nequi, pagas el anticipo y tu reserva queda "
+                    "confirmada. El resto lo pagas al llegar a la reserva."
+                ),
+            ),
+            DEPOSIT_FAQ,
+            (
+                _("¿Qué pasa si no puedo viajar en la fecha reservada?"),
+                _(
+                    "El anticipo no se devuelve, pero puedes usarlo en otra fecha si nos avisas con "
+                    "anticipación por WhatsApp."
+                ),
+            ),
+            (
+                _("¿Los paquetes incluyen la entrada y la brujita?"),
+                _(
+                    "No. La entrada a la reserva ($10.000 por persona) y la brujita ($12.500 por "
+                    "trayecto, con seguro) se pagan aparte."
+                ),
+            ),
+            (
+                _("¿Qué incluye el plan de $140.000?"),
+                _(
+                    "Hospedaje por una noche y 3 comidas (desayuno, almuerzo y cena), por persona. "
+                    "La entrada a la reserva ($10.000) y la brujita ($12.500 por trayecto) se pagan "
+                    "aparte."
+                ),
+            ),
+            (
+                _("¿Qué incluye el guía de $75.000?"),
+                _(
+                    "Un recorrido con guía de la comunidad y el equipo: chaleco salvavidas y "
+                    "flotador. El precio es por persona."
+                ),
+            ),
+            (
+                _("¿Cómo se paga en San Cipriano?"),
+                _(
+                    "En efectivo o por Nequi. En San Cipriano no hay cajeros y la señal de celular "
+                    "es limitada, así que lleva efectivo suficiente."
                 ),
             ),
         ],
@@ -177,20 +268,22 @@ GUIDES = {
 }
 
 # Order used for the "related guides" block and the footer.
-GUIDE_ORDER = ["how_to_get", "prices", "brujitas", "things_to_do"]
+GUIDE_ORDER = ["help", "how_to_get", "prices", "brujitas", "things_to_do"]
 
 # Price list used on the prices guide and in its Offer schema (COP, per person unless noted).
 PRICE_LIST = [
     {"name": _("Entrada a la reserva"), "price": "$10.000", "low": 10000, "high": None,
      "note": _("Por persona")},
-    {"name": _("Brujita ida y vuelta"), "price": "$24.000", "low": 24000, "high": None,
-     "note": _("Por persona, incluye seguro")},
-    {"name": _("Plan hospedaje + 3 comidas"), "price": "$140.000", "low": 140000, "high": None,
-     "note": _("Por persona, 1 noche, reservando por WhatsApp"), "highlight": True},
-    {"name": _("Experiencia completa (hospedaje, 3 comidas y tour)"), "price": "$220.000",
-     "low": 220000, "high": None, "note": _("Por persona, 1 noche")},
-    {"name": _("Tour guiado (flotadores, chalecos, cascadas y pozos)"),
-     "price": "$80.000 - $100.000", "low": 80000, "high": 100000, "note": _("Por persona")},
+    {"name": _("Brujita (por trayecto)"), "price": "$12.500", "low": 12500, "high": None,
+     "note": _("Por persona, incluye seguro. Ida y vuelta: $25.000")},
+    {"name": _("Paquete Estadía (hospedaje + 3 comidas)"), "price": "$140.000", "low": 140000,
+     "high": None, "note": _("Por persona, por noche. Reservas con $20.000 por persona"),
+     "highlight": True},
+    {"name": _("Paquete Estadía + Guía (hospedaje, 3 comidas, guía, chaleco y flotador)"),
+     "price": "$215.000", "low": 215000, "high": None,
+     "note": _("Por persona, 1 noche. Reservas con $25.000 por persona"), "highlight": True},
+    {"name": _("Guía con equipo (chaleco salvavidas y flotador)"), "price": "$75.000",
+     "low": 75000, "high": None, "note": _("Por persona")},
     {"name": _("Comida"), "price": "$25.000 - $45.000", "low": 25000, "high": 45000,
      "note": _("Por comida")},
     {"name": _("Parqueadero"), "price": "$15.000 - $20.000", "low": 15000, "high": 20000,

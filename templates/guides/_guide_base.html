@@ -85,7 +85,7 @@ apps/content/guides.py (context var "guide"); each guide fills {% block guide_bo
 <section class="py-14 px-4">
     <div class="max-w-5xl mx-auto">
         <h2 class="font-display text-2xl font-bold text-gray-900 mb-6 text-center">{% trans "Más guías para planear tu viaje" %}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {% for related in related_guides %}
             <a href="{{ related.url }}" class="block bg-white rounded-2xl p-6 shadow-sm border border-selva-100 hover:shadow-lg transition-shadow">
                 <span class="text-3xl">{{ related.emoji }}</span>

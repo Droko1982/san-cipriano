@@ -64,18 +64,44 @@ def site_settings(request):
         "Hola San Cipriano 🌿 Quiero una cotización para mi visita.\n\n"
         "📅 Fechas (llegada y salida): \n"
         "👥 Número de personas (y menores): \n"
-        "🎯 Servicios que me interesan (hospedaje, alimentación, brujitas, guía, tours, entrada): \n\n"
+        "🎯 Paquete o servicios que me interesan (Paquete Estadía, Paquete Estadía + Guía, otros): \n\n"
         "¡Gracias!"
     )
     _wa_number = community_whatsapp.lstrip("+").replace(" ", "")
     whatsapp_quote_url = f"https://wa.me/{_wa_number}?text={quote(quote_msg)}"
 
+    # One prefilled message per package, so the community knows the package and
+    # the deposit to ask for (prices confirmed 2026-12-10, see apps/content/guides.py).
+    def _package_msg(package, deposit):
+        return (
+            f"Hola San Cipriano 🌿 Quiero reservar el {package}.\n\n"
+            "📅 Fechas (llegada y salida): \n"
+            "👥 Número de personas (y menores): \n\n"
+            f"Por favor envíenme los datos de Nequi para pagar el anticipo de {deposit} por persona. ¡Gracias!"
+        )
+
+    whatsapp_package_stay_url = f"https://wa.me/{_wa_number}?text=" + quote(_package_msg(
+        "Paquete Estadía ($140.000 por persona por noche: hospedaje + 3 comidas)", "$20.000"))
+    whatsapp_package_guide_url = f"https://wa.me/{_wa_number}?text=" + quote(_package_msg(
+        "Paquete Estadía + Guía ($215.000 por persona: hospedaje, 3 comidas y guía con chaleco y flotador)",
+        "$25.000"))
+
+    # Open Graph locales (language_TERRITORY): current page + the other site languages.
+    og_map = {"es": "es_CO", "en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
+    current_lang = (get_language() or "es")[:2]
+    og_locale = og_map.get(current_lang, "es_CO")
+    og_locale_alternates = [v for k, v in og_map.items() if v != og_locale]
+
     return {
+        "og_locale": og_locale,
+        "og_locale_alternates": og_locale_alternates,
         "site_config": config,
         "site_name": getattr(config, "site_name", None) or getattr(settings, "SITE_NAME", "San Cipriano"),
         "site_tagline": getattr(config, "tagline", None) or getattr(settings, "SITE_TAGLINE", "Reserva Natural Comunitaria"),
         "community_whatsapp": community_whatsapp,
         "whatsapp_quote_url": whatsapp_quote_url,
+        "whatsapp_package_stay_url": whatsapp_package_stay_url,
+        "whatsapp_package_guide_url": whatsapp_package_guide_url,
         "available_languages": getattr(settings, "LANGUAGES", [("es", "Español")]),
         "languages_with_urls": languages_with_urls,
         "visitor_count": visitor_count,

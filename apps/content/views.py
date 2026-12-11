@@ -98,7 +98,7 @@ class GuideView(TemplateView):
     # Bump GUIDE_UPDATED when the guides' content (prices, routes) is reviewed.
     # Shown on the page and used as dateModified in the Article schema.
     GUIDE_PUBLISHED = date(2026, 11, 18)
-    GUIDE_UPDATED = date(2026, 11, 18)
+    GUIDE_UPDATED = date(2026, 12, 10)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -113,7 +113,7 @@ class GuideView(TemplateView):
             for key in GUIDE_ORDER
             if key != self.guide_key
         ]
-        if self.guide_key == "prices":
+        if self.guide_key in ("prices", "help"):
             context["price_list"] = PRICE_LIST
         context["guide_schema"] = self._build_schema(guide, base_url)
         return context
@@ -149,7 +149,7 @@ class GuideView(TemplateView):
                 ],
             },
         ]
-        if self.guide_key == "prices":
+        if self.guide_key in ("prices", "help"):
             offers = []
             for item in PRICE_LIST:
                 offer = {"@type": "Offer", "name": str(item["name"]), "priceCurrency": "COP"}

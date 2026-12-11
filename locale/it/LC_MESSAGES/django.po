@@ -3080,3 +3080,475 @@ msgstr "Si può arrivare in auto fino a San Cipriano?"
 
 msgid "¿Ya sabes cómo llegar? Revisa cuánto cuesta tu viaje:"
 msgstr "Sai già come arrivare? Scopri quanto costa il tuo viaggio:"
+
+# Price update and help page (2026-12-10)
+msgid ""
+"$12.500 COP por persona por trayecto ($25.000 ida y vuelta), con seguro "
+"incluido."
+msgstr ""
+"$12.500 COP a persona per tratta ($25.000 andata e ritorno), assicurazione "
+"inclusa."
+
+msgid "Antes de viajar"
+msgstr "Prima di partire"
+
+msgid "Atención al cliente San Cipriano: precios, reservas y ayuda"
+msgstr "Assistenza clienti San Cipriano: prezzi, prenotazioni e aiuto"
+
+msgid "Atención directa de la comunidad"
+msgstr "Assistenza diretta della comunità"
+
+msgid "Ayuda"
+msgstr "Aiuto"
+
+msgid "Ayuda y atención al cliente"
+msgstr "Aiuto e assistenza clienti"
+
+msgid "Ayuda y reservas"
+msgstr "Aiuto e prenotazioni"
+
+msgid "Brujita (por trayecto)"
+msgstr "Brujita (per tratta)"
+
+msgid "Brujita por trayecto, con seguro"
+msgstr "Brujita per tratta, con assicurazione"
+
+msgid ""
+"Cada trayecto cuesta $12.500 COP por persona ($25.000 ida y vuelta) e "
+"incluye un seguro de Colasistencia. La entrada a la reserva se paga aparte "
+"($10.000 por persona). Lleva efectivo o Nequi, porque en San Cipriano no hay"
+" cajeros."
+msgstr ""
+"Ogni tratta costa $12.500 COP a persona ($25.000 andata e ritorno) e include"
+" un'assicurazione Colasistencia. L'ingresso alla riserva si paga a parte "
+"($10.000 a persona). Porta contanti o Nequi, perché a San Cipriano non ci "
+"sono bancomat."
+
+msgid "Centro de ayuda al visitante"
+msgstr "Centro assistenza visitatori"
+
+msgid ""
+"Centro de ayuda para visitar San Cipriano: precios oficiales 2026, cómo "
+"reservar por WhatsApp, qué incluye cada plan, formas de pago y horarios. Te "
+"atiende directamente la comunidad."
+msgstr ""
+"Centro assistenza per visitare San Cipriano: prezzi ufficiali 2026, come "
+"prenotare su WhatsApp, cosa include ogni pacchetto, metodi di pagamento e "
+"orari. Ti risponde direttamente la comunità."
+
+msgid "Cómo reservar en 3 pasos"
+msgstr "Come prenotare in 3 passi"
+
+msgid ""
+"El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche"
+" reservando por WhatsApp desde esta página. Si quieres guía con equipo "
+"(chaleco salvavidas y flotador), se suman $75.000 COP por persona."
+msgstr ""
+"Il pacchetto alloggio con 3 pasti costa $140.000 COP a persona a notte "
+"prenotando su WhatsApp da questa pagina. Se vuoi una guida con attrezzatura "
+"(giubbotto salvagente e ciambella), si aggiungono $75.000 COP a persona."
+
+msgid ""
+"El recorrido con guía de la comunidad cuesta $75.000 COP por persona e "
+"incluye el equipo: chaleco salvavidas y flotador."
+msgstr ""
+"Il percorso con una guida della comunità costa $75.000 COP a persona e "
+"include l'attrezzatura: giubbotto salvagente e ciambella."
+
+msgid ""
+"En efectivo o por Nequi. En San Cipriano no hay cajeros y la señal de "
+"celular es limitada, así que lleva efectivo suficiente."
+msgstr ""
+"In contanti o con Nequi. A San Cipriano non ci sono bancomat e il segnale "
+"del cellulare è limitato, quindi porta abbastanza contanti."
+
+msgid ""
+"Entrada y brujita ida y vuelta ($35.000) más un almuerzo (desde $25.000)."
+msgstr ""
+"Ingresso e brujita andata e ritorno ($35.000) più un pranzo (da $25.000)."
+
+msgid ""
+"Entrada y brujita ida y vuelta suman $35.000 COP por persona. Con almuerzo "
+"(desde $25.000 COP), un pasadía queda desde unos $60.000 COP por persona, "
+"sin contar el transporte hasta Córdoba."
+msgstr ""
+"Ingresso e brujita andata e ritorno fanno $35.000 COP a persona. Con il "
+"pranzo (da $25.000 COP), una gita di un giorno parte da circa $60.000 COP a "
+"persona, senza contare il trasporto fino a Córdoba."
+
+msgid ""
+"Escríbenos por WhatsApp con tus fechas, el número de personas y los "
+"servicios que quieres."
+msgstr ""
+"Scrivici su WhatsApp con le tue date, il numero di persone e i servizi che "
+"desideri."
+
+msgid ""
+"Escríbenos por WhatsApp con tus fechas, el número de personas y los "
+"servicios que quieres. La comunidad te confirma la disponibilidad y el valor"
+" total."
+msgstr ""
+"Scrivici su WhatsApp con le tue date, il numero di persone e i servizi che "
+"desideri. La comunità ti conferma disponibilità e prezzo totale."
+
+msgid "Guía con equipo"
+msgstr "Guida con attrezzatura"
+
+msgid "Guía con equipo ($75.000):"
+msgstr "Guida con attrezzatura ($75.000):"
+
+msgid "Guía con equipo (chaleco salvavidas y flotador)"
+msgstr "Guida con attrezzatura (giubbotto salvagente e ciambella)"
+
+msgid ""
+"Hay planes para todos los presupuestos: la entrada a la reserva cuesta "
+"$10.000 COP y la brujita $12.500 COP por trayecto con seguro incluido. El "
+"plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche "
+"reservando por WhatsApp desde esta página, y el guía con equipo (chaleco "
+"salvavidas y flotador), $75.000 COP por persona. Reservando directamente con"
+" la comunidad obtienes los precios oficiales, sin intermediarios."
+msgstr ""
+"Ci sono pacchetti per tutte le tasche: l'ingresso alla riserva costa $10.000"
+" COP e la brujita $12.500 COP per tratta, assicurazione inclusa. Il "
+"pacchetto alloggio con 3 pasti costa $140.000 COP a persona a notte "
+"prenotando su WhatsApp da questa pagina, e la guida con attrezzatura "
+"(giubbotto salvagente e ciambella) $75.000 COP a persona. Prenotando "
+"direttamente con la comunità ottieni i prezzi ufficiali, senza intermediari."
+
+msgid "Hospedaje + Guía"
+msgstr "Alloggio + Guida"
+
+msgid ""
+"Hospedaje por una noche y 3 comidas (desayuno, almuerzo y cena), por "
+"persona. La entrada a la reserva ($10.000) y la brujita ($12.500 por "
+"trayecto) se pagan aparte."
+msgstr ""
+"Una notte di alloggio e 3 pasti (colazione, pranzo e cena), a persona. "
+"L'ingresso alla riserva ($10.000) e la brujita ($12.500 per tratta) si "
+"pagano a parte."
+
+msgid ""
+"Hospedaje y 3 comidas ($140.000) más entrada y brujita ida y vuelta "
+"($35.000)."
+msgstr ""
+"Alloggio e 3 pasti ($140.000) più ingresso e brujita andata e ritorno "
+"($35.000)."
+
+msgid ""
+"Hospedaje y 3 comidas ($140.000), guía con equipo ($75.000), entrada y "
+"brujita ida y vuelta ($35.000)."
+msgstr ""
+"Alloggio e 3 pasti ($140.000), guida con attrezzatura ($75.000), ingresso e "
+"brujita andata e ritorno ($35.000)."
+
+msgid ""
+"La comunidad te confirma la disponibilidad y el valor total de tu plan."
+msgstr ""
+"La comunità ti conferma disponibilità e prezzo totale del tuo pacchetto."
+
+msgid ""
+"La entrada a la reserva cuesta $10.000 COP por persona y la brujita $12.500 "
+"COP por trayecto ($25.000 ida y vuelta), con seguro incluido. Si te quedas a"
+" dormir, el plan de hospedaje con 3 comidas cuesta $140.000 COP por persona "
+"por noche reservando por WhatsApp desde esta página. El guía con equipo "
+"(chaleco salvavidas y flotador) cuesta $75.000 COP por persona."
+msgstr ""
+"L'ingresso alla riserva costa $10.000 COP a persona e la brujita $12.500 COP"
+" per tratta ($25.000 andata e ritorno), assicurazione inclusa. Se ti fermi a"
+" dormire, il pacchetto alloggio con 3 pasti costa $140.000 COP a persona a "
+"notte prenotando su WhatsApp da questa pagina. La guida con attrezzatura "
+"(giubbotto salvagente e ciambella) costa $75.000 COP a persona."
+
+msgid ""
+"La entrada a la reserva cuesta $10.000 COP por persona. La brujita se paga "
+"aparte: $12.500 COP por trayecto ($25.000 ida y vuelta), con seguro "
+"incluido."
+msgstr ""
+"L'ingresso alla riserva costa $10.000 COP a persona. La brujita si paga a "
+"parte: $12.500 COP per tratta ($25.000 andata e ritorno), assicurazione "
+"inclusa."
+
+msgid ""
+"Las brujitas operan de 6am a 6pm. Cada trayecto cuesta $12.500 COP por "
+"persona ($25.000 ida y vuelta) e incluye el seguro."
+msgstr ""
+"Le brujitas funzionano dalle 6 alle 18. Ogni tratta costa $12.500 COP a "
+"persona ($25.000 andata e ritorno) e include l'assicurazione."
+
+msgid "Llega a Córdoba, toma la brujita y disfruta San Cipriano."
+msgstr "Arriva a Córdoba, prendi la brujita e goditi San Cipriano."
+
+msgid ""
+"Para los senderos y las cascadas recomendamos ir con guías de la comunidad: "
+"conocen la selva y las normas de seguridad del río. El guía con equipo "
+"(chaleco salvavidas y flotador) cuesta $75.000 COP por persona."
+msgstr ""
+"Per i sentieri e le cascate consigliamo di andare con le guide della "
+"comunità: conoscono la foresta e le regole di sicurezza del fiume. La guida "
+"con attrezzatura (giubbotto salvagente e ciambella) costa $75.000 COP a "
+"persona."
+
+msgid "Por persona, incluye seguro. Ida y vuelta: $25.000"
+msgstr "A persona, assicurazione inclusa. Andata e ritorno: $25.000"
+
+msgid "Por persona, por noche"
+msgstr "A persona, a notte"
+
+msgid "Por persona, por noche, reservando por WhatsApp"
+msgstr "A persona, a notte, prenotando su WhatsApp"
+
+msgid "Por trayecto, por persona"
+msgstr "Per tratta, a persona"
+
+msgid "Por trayecto, por persona (ida y vuelta: $25.000)"
+msgstr "Per tratta, a persona (andata e ritorno: $25.000)"
+
+msgid ""
+"Precios San Cipriano 2026: entrada $10.000, brujita $12.500 por trayecto con"
+" seguro, hospedaje con 3 comidas $140.000 por noche y guía con equipo "
+"$75.000 por persona. Reserva por WhatsApp."
+msgstr ""
+"Prezzi San Cipriano 2026: ingresso $10.000, brujita $12.500 per tratta con "
+"assicurazione, alloggio con 3 pasti $140.000 a notte e guida con "
+"attrezzatura $75.000 a persona. Prenota su WhatsApp."
+
+msgid "Precios oficiales, cómo reservar y contacto directo."
+msgstr "Prezzi ufficiali, come prenotare e contatto diretto."
+
+msgid ""
+"Recorrido con guía de la comunidad. Incluye chaleco salvavidas y flotador."
+msgstr ""
+"Percorso con una guida della comunità. Include giubbotto salvagente e "
+"ciambella."
+
+msgid ""
+"Resolvemos tus dudas antes y durante tu visita. Aquí tienes los precios "
+"oficiales, cómo reservar y cómo contactar directamente a la comunidad."
+msgstr ""
+"Rispondiamo ai tuoi dubbi prima e durante la visita. Qui trovi i prezzi "
+"ufficiali, come prenotare e come contattare direttamente la comunità."
+
+msgid "Tarifas oficiales 2026"
+msgstr "Tariffe ufficiali 2026"
+
+msgid ""
+"Todo sobre las brujitas de San Cipriano: el transporte sobre rieles "
+"impulsado por moto que cruza la selva en 15-20 minutos. Precio $12.500 por "
+"trayecto con seguro, horario 6am-6pm y consejos."
+msgstr ""
+"Tutto sulle brujitas di San Cipriano: il trasporto su rotaie spinto da una "
+"moto che attraversa la foresta in 15-20 minuti. Prezzo $12.500 per tratta "
+"con assicurazione, orario 6-18 e consigli."
+
+msgid ""
+"Un recorrido con guía de la comunidad y el equipo: chaleco salvavidas y "
+"flotador. El precio es por persona."
+msgstr ""
+"Un percorso con una guida della comunità e l'attrezzatura: giubbotto "
+"salvagente e ciambella. Il prezzo è a persona."
+
+msgid "por persona por noche"
+msgstr "a persona a notte"
+
+msgid "¿Cuánto cuesta el guía en San Cipriano?"
+msgstr "Quanto costa la guida a San Cipriano?"
+
+msgid ""
+"¿Cuánto cuesta ir a San Cipriano en 2026? Entrada $10.000, brujita $12.500 "
+"por trayecto con seguro, hospedaje con 3 comidas $140.000 por noche y guía "
+"con equipo $75.000 por persona."
+msgstr ""
+"Quanto costa andare a San Cipriano nel 2026? Ingresso $10.000, brujita "
+"$12.500 per tratta con assicurazione, alloggio con 3 pasti $140.000 a notte "
+"e guida con attrezzatura $75.000 a persona."
+
+msgid "¿Cómo reservo mi visita a San Cipriano?"
+msgstr "Come prenoto la mia visita a San Cipriano?"
+
+msgid "¿Cómo se paga en San Cipriano?"
+msgstr "Come si paga a San Cipriano?"
+
+msgid "¿Necesitas más información?"
+msgstr "Ti servono altre informazioni?"
+
+msgid "¿Qué incluye el guía de $75.000?"
+msgstr "Cosa include la guida da $75.000?"
+
+msgid "¿Qué incluye el plan de $140.000?"
+msgstr "Cosa include il pacchetto da $140.000?"
+
+# Packages, deposit and booking (2026-12-10)
+msgid ""
+"$20.000 por persona para el Paquete Estadía y $25.000 por persona para el "
+"Paquete Estadía + Guía. Lo pagas por Nequi con los datos que te enviamos "
+"desde nuestro WhatsApp oficial, y el resto lo pagas al llegar a la reserva."
+msgstr ""
+"$20.000 a persona per il Pacchetto Soggiorno e $25.000 a persona per il "
+"Pacchetto Soggiorno + Guida. Lo paghi con Nequi usando i dati che ti inviamo"
+" dal nostro WhatsApp ufficiale, e il resto lo paghi all'arrivo alla riserva."
+
+msgid "3 comidas: desayuno, almuerzo y cena"
+msgstr "3 pasti: colazione, pranzo e cena"
+
+msgid ""
+"Al llegar a San Cipriano pagas el resto del paquete, la entrada a la reserva"
+" y la brujita."
+msgstr ""
+"All'arrivo a San Cipriano paghi il resto del pacchetto, l'ingresso alla "
+"riserva e la brujita."
+
+msgid "Así funciona la reserva"
+msgstr "Come funziona la prenotazione"
+
+msgid "Chaleco salvavidas y flotador"
+msgstr "Giubbotto salvagente e ciambella"
+
+msgid ""
+"El anticipo no se devuelve, pero puedes usarlo en otra fecha si nos avisas "
+"con anticipación por WhatsApp."
+msgstr ""
+"L'acconto non viene restituito, ma puoi usarlo per un'altra data se ci "
+"avvisi in anticipo su WhatsApp."
+
+msgid ""
+"El anticipo no se devuelve, pero puedes usarlo en otra fecha si nos avisas "
+"con anticipación."
+msgstr ""
+"L'acconto non viene restituito, ma puoi usarlo per un'altra data se ci "
+"avvisi in anticipo."
+
+msgid "El resto ($120.000 por persona) lo pagas al llegar a la reserva."
+msgstr "Il resto ($120.000 a persona) lo paghi all'arrivo alla riserva."
+
+msgid "El resto ($190.000 por persona) lo pagas al llegar a la reserva."
+msgstr "Il resto ($190.000 a persona) lo paghi all'arrivo alla riserva."
+
+msgid ""
+"Escríbenos por WhatsApp con tus fechas, el número de personas y el paquete "
+"que quieres."
+msgstr ""
+"Scrivici su WhatsApp con le tue date, il numero di persone e il pacchetto "
+"che desideri."
+
+msgid ""
+"Escríbenos por WhatsApp con tus fechas, el número de personas y el paquete "
+"que quieres. Te enviamos los datos de Nequi, pagas el anticipo y tu reserva "
+"queda confirmada. El resto lo pagas al llegar a la reserva."
+msgstr ""
+"Scrivici su WhatsApp con le tue date, il numero di persone e il pacchetto "
+"che desideri. Ti inviamo i dati Nequi, paghi l'acconto e la tua prenotazione"
+" è confermata. Il resto lo paghi all'arrivo alla riserva."
+
+msgid "Evita estafas"
+msgstr "Evita le truffe"
+
+msgid "Hospedaje en San Cipriano"
+msgstr "Alloggio a San Cipriano"
+
+msgid ""
+"La entrada a la reserva ($10.000 por persona) y la brujita ($12.500 por "
+"trayecto, con seguro) se pagan aparte."
+msgstr ""
+"L'ingresso alla riserva ($10.000 a persona) e la brujita ($12.500 per "
+"tratta, con assicurazione) si pagano a parte."
+
+msgid "No incluido en los paquetes"
+msgstr "Non incluso nei pacchetti"
+
+msgid ""
+"No. La entrada a la reserva ($10.000 por persona) y la brujita ($12.500 por "
+"trayecto, con seguro) se pagan aparte."
+msgstr ""
+"No. L'ingresso alla riserva ($10.000 a persona) e la brujita ($12.500 per "
+"tratta, con assicurazione) si pagano a parte."
+
+msgid ""
+"Paga solo a los datos de Nequi que te enviamos desde nuestro WhatsApp "
+"oficial:"
+msgstr "Paga solo ai dati Nequi che ti inviamo dal nostro WhatsApp ufficiale:"
+
+msgid "Paquete 1"
+msgstr "Pacchetto 1"
+
+msgid "Paquete 2"
+msgstr "Pacchetto 2"
+
+msgid "Paquete Estadía"
+msgstr "Pacchetto Soggiorno"
+
+msgid "Paquete Estadía (hospedaje + 3 comidas)"
+msgstr "Pacchetto Soggiorno (alloggio + 3 pasti)"
+
+msgid "Paquete Estadía + Guía"
+msgstr "Pacchetto Soggiorno + Guida"
+
+msgid ""
+"Paquete Estadía + Guía (hospedaje, 3 comidas, guía, chaleco y flotador)"
+msgstr ""
+"Pacchetto Soggiorno + Guida (alloggio, 3 pasti, guida, giubbotto salvagente "
+"e ciambella)"
+
+msgid "Paquetes oficiales de la comunidad"
+msgstr "Pacchetti ufficiali della comunità"
+
+msgid ""
+"Para confirmar tu reserva pagas un anticipo por Nequi: $20.000 por persona "
+"(Paquete Estadía) o $25.000 por persona (Paquete Estadía + Guía). El resto "
+"se paga al llegar a la reserva."
+msgstr ""
+"Per confermare la prenotazione paghi un acconto con Nequi: $20.000 a persona"
+" (Pacchetto Soggiorno) o $25.000 a persona (Pacchetto Soggiorno + Guida). Il"
+" resto si paga all'arrivo alla riserva."
+
+msgid "Por persona, 1 noche. Reservas con $25.000 por persona"
+msgstr "A persona, 1 notte. Prenoti con $25.000 a persona"
+
+msgid "Por persona, por noche. Reservas con $20.000 por persona"
+msgstr "A persona, a notte. Prenoti con $20.000 a persona"
+
+msgid "Recorrido con guía de la comunidad"
+msgstr "Percorso con una guida della comunità"
+
+msgid "Reserva tu paquete y llega sin preocupaciones"
+msgstr "Prenota il tuo pacchetto e arriva senza pensieri"
+
+msgid "Reservar Paquete Estadía"
+msgstr "Prenota Pacchetto Soggiorno"
+
+msgid "Reservar Paquete Estadía + Guía"
+msgstr "Prenota Pacchetto Soggiorno + Guida"
+
+msgid "Reservas con $20.000 por persona"
+msgstr "Prenoti con $20.000 a persona"
+
+msgid "Reservas con $25.000 por persona"
+msgstr "Prenoti con $25.000 a persona"
+
+msgid ""
+"Te enviamos los datos de Nequi y pagas el anticipo: $20.000 por persona "
+"(Paquete Estadía) o $25.000 por persona (Paquete Estadía + Guía)."
+msgstr ""
+"Ti inviamo i dati Nequi e paghi l'acconto: $20.000 a persona (Pacchetto "
+"Soggiorno) o $25.000 a persona (Pacchetto Soggiorno + Guida)."
+
+msgid ""
+"Tu hospedaje y tus comidas quedan listos antes de llegar. Reservas "
+"directamente con la comunidad, al precio oficial y sin intermediarios."
+msgstr ""
+"Alloggio e pasti sono pronti prima del tuo arrivo. Prenoti direttamente con "
+"la comunità, al prezzo ufficiale e senza intermediari."
+
+msgid "por persona, 1 noche"
+msgstr "a persona, 1 notte"
+
+msgid "¿Cambio de planes?"
+msgstr "Cambio di programma?"
+
+msgid "¿Cuánto es el anticipo para reservar?"
+msgstr "Quanto è l'acconto per prenotare?"
+
+msgid "¿Los paquetes incluyen la entrada y la brujita?"
+msgstr "I pacchetti includono l'ingresso e la brujita?"
+
+msgid "¿Qué pasa si no puedo viajar en la fecha reservada?"
+msgstr "Cosa succede se non posso partire nella data prenotata?"

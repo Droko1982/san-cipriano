@@ -125,18 +125,22 @@ class BingSiteAuthView(View):
         return HttpResponse(content, content_type="application/xml")
 
 
+SITE_CONTENT_UPDATED = "2026-12-10"
+
+
 class SitemapView(View):
     """
     XML Sitemap for SEO - lists all public pages.
     """
 
     def get(self, request):
-        from datetime import date
         # Build base URL
         protocol = "https" if request.is_secure() else "http"
         host = request.get_host()
         base_url = f"{protocol}://{host}"
-        today = date.today().isoformat()
+        # Date of the last real content review. Bump it when page content changes:
+        # a lastmod that changes on every request is ignored by Google.
+        today = SITE_CONTENT_UPDATED
 
         # Define all pages with their priorities and change frequencies.
         # URLs must match the real routes in apps/*/urls.py (Spanish/default,
@@ -155,6 +159,7 @@ class SitemapView(View):
             {"url": "/precios-san-cipriano/", "priority": "0.9", "changefreq": "monthly", "lastmod": today},
             {"url": "/brujitas-san-cipriano/", "priority": "0.8", "changefreq": "monthly", "lastmod": today},
             {"url": "/que-hacer-en-san-cipriano/", "priority": "0.8", "changefreq": "monthly", "lastmod": today},
+            {"url": "/ayuda/", "priority": "0.8", "changefreq": "monthly", "lastmod": today},
             {"url": "/contenido/contacto/", "priority": "0.7", "changefreq": "monthly", "lastmod": today},
             {"url": "/terminos/", "priority": "0.5", "changefreq": "yearly", "lastmod": "2026-01-01"},
             {"url": "/privacidad/", "priority": "0.5", "changefreq": "yearly", "lastmod": "2026-01-01"},
