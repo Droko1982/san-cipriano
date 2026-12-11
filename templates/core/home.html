@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n pictures %}
 
 {% block title %}{% trans "Ríos Cristalinos, Cascadas y Naturaleza" %}{% endblock %}
 
@@ -22,7 +22,7 @@
 }
 </script>
 <!-- Preload hero image for faster LCP -->
-<link rel="preload" as="image" href="{% static 'images/gallery/rio-selva.jpg' %}" fetchpriority="high">
+{% hero_preload 'images/gallery/rio-selva.jpg' %}
 {% endblock %}
 
 {% block content %}
@@ -30,7 +30,7 @@
 <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
     <!-- Background Image - Real San Cipriano Photo -->
     <div class="absolute inset-0 bg-gradient-to-br from-selva-900 via-selva-800 to-rio-900">
-        <div class="absolute inset-0 opacity-60" style="background-image: url('{% static 'images/gallery/rio-selva.jpg' %}'); background-size: cover; background-position: center;"></div>
+        <img src="{% static 'images/gallery/rio-selva.jpg' %}" alt="" sizes="100vw" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover opacity-60">
         <div class="absolute inset-0 hero-gradient"></div>
     </div>
 

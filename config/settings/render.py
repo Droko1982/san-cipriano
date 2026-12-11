@@ -124,10 +124,17 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
-# WhiteNoise configuration for serving static files
-# Using basic storage - WhiteNoise middleware will serve files from STATIC_ROOT
-WHITENOISE_USE_FINDERS = True
-WHITENOISE_AUTOREFRESH = True
+# WhiteNoise: serve the files collected by `collectstatic` (build.sh) with hashed names
+# (tailwind.3f2a….css) and pre-compressed .br/.gz copies. Hashed files get
+# "Cache-Control: max-age=31536000, immutable", so returning visitors don't re-download
+# CSS/images; a changed file gets a new name, so updates are never stale.
+# (AUTOREFRESH/USE_FINDERS are development options: they disabled long caching.)
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
+WHITENOISE_USE_FINDERS = False
+WHITENOISE_AUTOREFRESH = False
 
 # Media files
 MEDIA_URL = "/media/"

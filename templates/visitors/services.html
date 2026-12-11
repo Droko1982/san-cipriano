@@ -114,7 +114,7 @@
             <!-- Transporte Brujitas -->
             <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
                 <div class="h-32 relative overflow-hidden">
-                    <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                    <video data-autoplay-visible muted loop playsinline preload="none" poster="{% static 'images/gallery/opt/brujita-operador-480.webp' %}" class="w-full h-full object-cover">
                         <source src="{% static 'videos/brujitas.mp4' %}" type="video/mp4">
                     </video>
                     <div class="absolute inset-0 bg-gradient-to-t from-rio-900/60 to-transparent flex items-end p-3">
