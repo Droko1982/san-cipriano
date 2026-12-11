@@ -174,21 +174,25 @@ class SitemapView(View):
         xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n'
         xml_content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 
+        def lang_url(lang, path):
+            return f"{base_url}{path}" if lang == "es" else f"{base_url}/{lang}{path}"
+
+        # One <url> per page AND per language (Google needs every language version
+        # listed as its own <loc>), each carrying the full set of hreflang alternates.
         for page in pages:
-            xml_content += "  <url>\n"
-            xml_content += f"    <loc>{base_url}{page['url']}</loc>\n"
-            xml_content += f"    <lastmod>{page['lastmod']}</lastmod>\n"
-            xml_content += f"    <changefreq>{page['changefreq']}</changefreq>\n"
-            xml_content += f"    <priority>{page['priority']}</priority>\n"
-            # Add hreflang alternates for each page
+            alternates = "".join(
+                f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{lang_url(lang, page["url"])}"/>\n'
+                for lang in languages
+            )
+            alternates += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{lang_url("es", page["url"])}"/>\n'
             for lang in languages:
-                if lang == "es":
-                    lang_url = f"{base_url}{page['url']}"
-                else:
-                    lang_url = f"{base_url}/{lang}{page['url']}"
-                xml_content += f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{lang_url}"/>\n'
-            xml_content += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base_url}{page["url"]}"/>\n'
-            xml_content += "  </url>\n"
+                xml_content += "  <url>\n"
+                xml_content += f"    <loc>{lang_url(lang, page['url'])}</loc>\n"
+                xml_content += f"    <lastmod>{page['lastmod']}</lastmod>\n"
+                xml_content += f"    <changefreq>{page['changefreq']}</changefreq>\n"
+                xml_content += f"    <priority>{page['priority']}</priority>\n"
+                xml_content += alternates
+                xml_content += "  </url>\n"
 
         xml_content += "</urlset>"
 

@@ -9,6 +9,7 @@ Prices confirmed by the community 2026-12-10 — keep in sync with apps/content/
         <p class="text-sm font-bold text-selva-700 uppercase tracking-wide mb-2">{% trans "Paquetes oficiales de la comunidad" %}</p>
         <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-3">{% trans "Reserva tu paquete y llega sin preocupaciones" %}</h2>
         <p class="text-gray-600 max-w-2xl mx-auto">{% trans "Tu hospedaje y tus comidas quedan listos antes de llegar. Reservas directamente con la comunidad, al precio oficial y sin intermediarios." %}</p>
+        <p class="text-sm text-gray-500 mt-2">🗓️ {% trans "Precios actualizados" %}: <time datetime="{{ prices_updated|date:'Y-m-d' }}">{{ prices_updated|date:"F Y" }}</time></p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 mb-8">

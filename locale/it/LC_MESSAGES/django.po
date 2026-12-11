@@ -3558,3 +3558,6 @@ msgstr "Sito realizzato da"
 
 msgid "Legal"
 msgstr "Note legali"
+
+msgid "Precios actualizados"
+msgstr "Prezzi aggiornati"

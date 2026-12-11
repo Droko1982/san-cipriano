@@ -3500,3 +3500,6 @@ msgstr "Website by"
 
 msgid "Legal"
 msgstr "Legal"
+
+msgid "Precios actualizados"
+msgstr "Prices updated"

@@ -8,6 +8,19 @@
 {% block og_description %}{% trans "San Cipriano: Reserva natural con ríos de agua cristalina, cascadas y las famosas brujitas. El mejor destino de ecoturismo en Colombia. Turismo comunitario en el Pacífico colombiano, cerca de Cali y Buenaventura." %}{% endblock %}
 
 {% block extra_head %}
+<!-- FAQPage: same Q&A as the visible "Guía rápida" section below -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}#faq",
+    "mainEntity": [
+        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Cómo llegar a San Cipriano desde Cali?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "San Cipriano queda en el municipio de Buenaventura, Valle del Cauca, a unas 2,5 horas de Cali por la vía Cali–Buenaventura. Antes de llegar a Buenaventura se toma el desvío al corregimiento de Córdoba y desde allí se sube a la brujita, el famoso transporte sobre rieles impulsado por motocicleta que en 15-20 minutos te lleva por la selva hasta la reserva. Es una experiencia única en Colombia y parte esencial de la aventura." %}{% endfilter %}"}},
+        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Cuánto cuesta visitar San Cipriano?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "Hay planes para todos los presupuestos: la entrada a la reserva cuesta $10.000 COP y la brujita $12.500 COP por trayecto con seguro incluido. El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche reservando por WhatsApp desde esta página, y el guía con equipo (chaleco salvavidas y flotador), $75.000 COP por persona. Reservando directamente con la comunidad obtienes los precios oficiales, sin intermediarios." %}{% endfilter %}"}},
+        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Qué hacer en San Cipriano?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "Nadar en ríos de agua cristalina y charcos naturales, bajar el río en flotador (tubing), caminar senderos ecológicos hasta cascadas escondidas, avistar más de 200 especies de aves, descubrir ranas de colores del Chocó biogeográfico y disfrutar la gastronomía del Pacífico preparada por la comunidad. Todo acompañado por guías locales que conocen la selva como nadie." %}{% endfilter %}"}}
+    ]
+}
+</script>
 <!-- Preload hero image for faster LCP -->
 <link rel="preload" as="image" href="{% static 'images/gallery/rio-selva.jpg' %}" fetchpriority="high">
 {% endblock %}
@@ -41,6 +54,7 @@
             <a href="#paquetes" class="inline-block bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium border border-white/30 transition-colors">
                 {% trans "Desde" %} <span class="text-lg font-bold">$140.000 COP</span> {% trans "por persona" %}
             </a>
+            <p class="text-xs text-white/80 mt-2">{% trans "Precios actualizados" %}: <time datetime="{{ prices_updated|date:'Y-m-d' }}">{{ prices_updated|date:"F Y" }}</time></p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -84,9 +98,9 @@
                          height="160">
                 </div>
                 <div class="p-6">
-                    <h3 class="font-display text-xl font-bold text-selva-900 mb-2">
+                    <h2 class="font-display text-xl font-bold text-selva-900 mb-2">
                         {% trans "Reserva Natural" %}
-                    </h3>
+                    </h2>
                     <p class="text-gray-600">
                         {% trans "Un santuario de biodiversidad en el Pacífico colombiano, hogar de cientos de especies de aves, anfibios y flora única." %}
                     </p>
@@ -104,9 +118,9 @@
                          height="160">
                 </div>
                 <div class="p-6">
-                    <h3 class="font-display text-xl font-bold text-tierra-900 mb-2">
+                    <h2 class="font-display text-xl font-bold text-tierra-900 mb-2">
                         {% trans "Turismo Comunitario" %}
-                    </h3>
+                    </h2>
                     <p class="text-gray-600">
                         {% trans "Cada visita apoya directamente a las familias locales. El turismo es gestionado por y para la comunidad." %}
                     </p>
@@ -124,9 +138,9 @@
                          height="160">
                 </div>
                 <div class="p-6">
-                    <h3 class="font-display text-xl font-bold text-rio-900 mb-2">
+                    <h2 class="font-display text-xl font-bold text-rio-900 mb-2">
                         {% trans "Las Brujitas" %}
-                    </h3>
+                    </h2>
                     <p class="text-gray-600">
                         {% trans "Vive la experiencia única de viajar en los tradicionales carros sobre rieles, una aventura que solo encontrarás aquí." %}
                     </p>
@@ -428,7 +442,7 @@
     <div class="flex flex-col items-center justify-center h-full px-16 py-12">
         <img id="lightbox-img" alt="" class="max-h-[75vh] max-w-full object-contain rounded-lg shadow-2xl">
         <div class="text-center mt-4">
-            <h3 id="lightbox-title" class="text-white text-xl font-semibold"></h3>
+            <p id="lightbox-title" class="text-white text-xl font-semibold"></p>
             <p id="lightbox-desc" class="text-white/70 text-sm mt-1"></p>
         </div>
     </div>

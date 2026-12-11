@@ -7,7 +7,8 @@ from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.generic import RedirectView
 
 from apps.core.views import BingSiteAuthView, GoogleVerificationView, RobotsTxtView, SitemapView
 
@@ -25,6 +26,9 @@ urlpatterns = [
 
     # Google Search Console verification (dynamic URL)
     path("<str:verification_code>.html", GoogleVerificationView.as_view(), name="google_verification"),
+
+    # /blog/ never existed on this site but gets external hits: send them home (301).
+    re_path(r"^(?:(?:en|fr|de|it|pt)/)?blog(?:/.*)?$", RedirectView.as_view(url="/", permanent=True)),
 
     # Language switcher
     path("i18n/", include("django.conf.urls.i18n")),

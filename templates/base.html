@@ -259,7 +259,14 @@
         "sameAs": [
             "https://www.instagram.com/sanciprianoreserva",
             "https://www.facebook.com/sanciprianoreserva"
+            {# TODO sameAs: add the real profile URLs here, each preceded by a comma: #}
+            {#   , "https://maps.google.com/?cid=XXXXXXXX"            (Google Maps / Perfil de Empresa) #}
+            {#   , "https://www.tripadvisor.com/Attraction_Review-..."  (TripAdvisor) #}
+            {#   , "https://www.tiktok.com/@..."                         (TikTok) #}
+            {#   , "https://www.youtube.com/@..."                        (YouTube) #}
         ],
+        {# TODO aggregateRating: add ONLY with real reviews shown on this site (never invented), e.g. #}
+        {#   "aggregateRating": {"@type": "AggregateRating", "ratingValue": "X.X", "reviewCount": "N"}, #}
         "keywords": "San Cipriano, cascadas Colombia, ríos cristalinos, ecoturismo, reserva natural, brujitas, Pacífico colombiano, turismo comunitario, palenque, Chocó biogeográfico"
     }
     </script>
@@ -515,7 +522,7 @@
 
                 <!-- Quick Links -->
                 <div>
-                    <h3 class="font-semibold mb-4">{% trans "Enlaces" %}</h3>
+                    <h2 class="font-semibold mb-4">{% trans "Enlaces" %}</h2>
                     <ul class="space-y-2 text-selva-300">
                         <li><a href="{% url 'content:about' %}" class="hover:text-white transition-colors">{% trans "Sobre Nosotros" %}</a></li>
                         <li><a href="{% url 'core:protection' %}" class="hover:text-white transition-colors">{% trans "Protección de la Reserva" %}</a></li>
@@ -528,7 +535,7 @@
 
                 <!-- Travel guides -->
                 <div>
-                    <h3 class="font-semibold mb-4">{% trans "Guías de viaje" %}</h3>
+                    <h2 class="font-semibold mb-4">{% trans "Guías de viaje" %}</h2>
                     <ul class="space-y-2 text-selva-300">
                         <li><a href="{% url 'guides:how_to_get' %}" class="hover:text-white transition-colors">{% trans "Cómo llegar a San Cipriano" %}</a></li>
                         <li><a href="{% url 'guides:prices' %}" class="hover:text-white transition-colors">{% trans "Precios 2026" %}</a></li>
@@ -539,7 +546,7 @@
 
                 <!-- Contact -->
                 <div>
-                    <h3 class="font-semibold mb-4">{% trans "Contacto" %}</h3>
+                    <h2 class="font-semibold mb-4">{% trans "Contacto" %}</h2>
                     <ul class="space-y-3 text-selva-300">
                         <li class="flex items-center gap-2">
                             <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24">

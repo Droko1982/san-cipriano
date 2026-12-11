@@ -3633,3 +3633,6 @@ msgstr "Website von"
 
 msgid "Legal"
 msgstr "Rechtliches"
+
+msgid "Precios actualizados"
+msgstr "Preise aktualisiert"

@@ -17,7 +17,13 @@ Facts used here (confirmed by the community, Nov 2026):
 Keep prices here, in templates/guides/prices.html and templates/visitors/services.html in sync.
 """
 
+from datetime import date
+
 from django.utils.translation import gettext_lazy as _
+
+# The ONE place to change when prices are reviewed: shown as "Precios actualizados: <mes año>"
+# on the home page and in the packages block (templates/includes/_packages.html).
+PRICES_UPDATED = date(2026, 12, 10)
 
 # Shared by the help and prices guides.
 DEPOSIT_FAQ = (

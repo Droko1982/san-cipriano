@@ -92,7 +92,10 @@ def site_settings(request):
     og_locale = og_map.get(current_lang, "es_CO")
     og_locale_alternates = [v for k, v in og_map.items() if v != og_locale]
 
+    from apps.content.guides import PRICES_UPDATED
+
     return {
+        "prices_updated": PRICES_UPDATED,
         "og_locale": og_locale,
         "og_locale_alternates": og_locale_alternates,
         "site_config": config,
