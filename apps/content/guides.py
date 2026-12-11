@@ -512,6 +512,6 @@ PRICE_LIST = [
      "low": 75000, "high": None, "note": _("Por persona")},
     {"name": _("Comida"), "price": "$25.000 - $45.000", "low": 25000, "high": 45000,
      "note": _("Por comida")},
-    {"name": _("Parqueadero"), "price": "$15.000 - $20.000", "low": 15000, "high": 20000,
-     "note": _("Por vehículo, por día o noche")},
+    {"name": _("Parqueadero"), "price": "$15.000", "low": 15000, "high": None,
+     "note": _("Promedio por vehículo; día y noche se cobran por separado")},
 ]
