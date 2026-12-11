@@ -471,8 +471,9 @@ GUIDES = {
             (
                 _("¿Los niños pagan entrada en San Cipriano?"),
                 _(
-                    "Los niños menores de 5 años no pagan entrada ni brujita. Desde los 5 años pagan la "
-                    "tarifa normal: la entrada cuesta $10.000 por persona y la brujita $12.500 por trayecto."
+                    "Los niños menores de 5 años no pagan entrada. Desde los 5 años pagan la tarifa "
+                    "normal: $10.000 por persona. La brujita la opera una empresa independiente, así que "
+                    "su tarifa para niños se consulta en la estación de Córdoba."
                 ),
             ),
             (
@@ -506,7 +507,7 @@ PRICE_LIST = [
     {"name": _("Entrada a la reserva"), "price": "$10.000", "low": 10000, "high": None,
      "note": _("Por persona. Menores de 5 años no pagan")},
     {"name": _("Brujita (por trayecto)"), "price": "$12.500", "low": 12500, "high": None,
-     "note": _("Por persona, incluye seguro. Ida y vuelta: $25.000. Menores de 5 años no pagan")},
+     "note": _("Por persona, incluye seguro. Ida y vuelta: $25.000")},
     {"name": _("Paquete Estadía (hospedaje + 3 comidas)"), "price": "$140.000", "low": 140000,
      "high": None, "note": _("Por persona, por noche. Reservas con $20.000 por persona"),
      "highlight": True},
