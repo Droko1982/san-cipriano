@@ -485,8 +485,10 @@ GUIDES = {
             (
                 _("¿Desde qué edad se puede ir a San Cipriano?"),
                 _(
-                    "[VERIFICAR] Edad mínima recomendada. Los menores deben estar siempre supervisados "
-                    "por un adulto y usar chaleco salvavidas cerca del agua."
+                    "No hay una edad mínima: los niños pueden ir siempre bajo la responsabilidad del "
+                    "adulto que los acompaña. Para el recorrido con guía y para bajar el río en flotador "
+                    "sugerimos que tengan al menos 10 años. Los menores deben estar siempre supervisados "
+                    "y usar chaleco salvavidas cerca del agua."
                 ),
             ),
         ],
