@@ -1,0 +1,4 @@
+{% load i18n %}{% comment %}Where the deposit is paid. Values come from apps/content/packages.py (context processor).{% endcomment %}
+<p>{% trans "Consigna el anticipo a este Nequi:" %} <strong class="text-lg whitespace-nowrap">{{ nequi_number }}</strong></p>
+<p>{% trans "También puedes pagar por PayPal, con un sobrecosto de $3.500 por reserva, a esta cuenta:" %} <strong class="inline-block">{{ paypal_email }}</strong> {% trans "o pide un link de pago por WhatsApp." %}</p>
+<p>{% trans "Después envía por WhatsApp el comprobante, con el nombre y el teléfono de quien queda en la reserva." %}</p>

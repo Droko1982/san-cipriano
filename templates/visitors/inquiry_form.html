@@ -67,8 +67,9 @@
         </div>
         {% endif %}
 
-        <form method="post" class="space-y-8">
+        <form method="post" id="inquiry-form" class="space-y-8">
             {% csrf_token %}
+            {% if form.non_field_errors %}<p class="bg-red-50 text-red-600 rounded-xl p-4" role="alert">{{ form.non_field_errors.0 }}</p>{% endif %}
 
             <!-- Personal Information -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -84,7 +85,7 @@
                         <label for="id_full_name" class="block text-sm font-medium text-gray-700 mb-1">
                             {% trans "Nombre completo" %} <span class="text-red-500">*</span>
                         </label>
-                        <input type="text" name="full_name" id="id_full_name" required
+                        <input type="text" name="full_name" id="id_full_name" required value="{{ form.full_name.value|default_if_none:'' }}"
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-selva-500 focus:border-selva-500 transition-colors"
                                placeholder="{% trans 'Tu nombre completo' %}">
                         {% if form.full_name.errors %}
@@ -97,7 +98,7 @@
                         <label for="id_phone" class="block text-sm font-medium text-gray-700 mb-1">
                             {% trans "Teléfono / WhatsApp" %} <span class="text-red-500">*</span>
                         </label>
-                        <input type="tel" name="phone" id="id_phone" required
+                        <input type="tel" name="phone" id="id_phone" required value="{{ form.phone.value|default_if_none:'' }}"
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-selva-500 focus:border-selva-500 transition-colors"
                                placeholder="+57 300 123 4567">
                         {% if form.phone.errors %}
@@ -110,7 +111,7 @@
                         <label for="id_email" class="block text-sm font-medium text-gray-700 mb-1">
                             {% trans "Correo electrónico" %} <span class="text-red-500">*</span>
                         </label>
-                        <input type="email" name="email" id="id_email" required
+                        <input type="email" name="email" id="id_email" required value="{{ form.email.value|default_if_none:'' }}"
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-selva-500 focus:border-selva-500 transition-colors"
                                placeholder="{% trans 'tu@correo.com' %}">
                         {% if form.email.errors %}
@@ -124,7 +125,7 @@
                             <label for="id_city" class="block text-sm font-medium text-gray-700 mb-1">
                                 {% trans "Ciudad" %} <span class="text-red-500">*</span>
                             </label>
-                            <input type="text" name="city" id="id_city" required
+                            <input type="text" name="city" id="id_city" required value="{{ form.city.value|default_if_none:'' }}"
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-selva-500 focus:border-selva-500 transition-colors"
                                    placeholder="{% trans 'Bogotá, Cali...' %}">
                         </div>
@@ -153,17 +154,19 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="id_estimated_arrival" class="block text-sm font-medium text-gray-700 mb-1">
-                                {% trans "Fecha estimada de llegada" %}
+                                {% trans "Fecha estimada de llegada" %} <span class="text-red-500">*</span>
                             </label>
-                            <input type="date" name="estimated_arrival" id="id_estimated_arrival"
+                            <input type="date" name="estimated_arrival" id="id_estimated_arrival" required value="{{ form.estimated_arrival.value|default_if_none:'' }}"
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-rio-500 focus:border-rio-500 transition-colors">
+                            {% if form.estimated_arrival.errors %}<p class="mt-1 text-sm text-red-600">{{ form.estimated_arrival.errors.0 }}</p>{% endif %}
                         </div>
                         <div>
                             <label for="id_estimated_departure" class="block text-sm font-medium text-gray-700 mb-1">
-                                {% trans "Fecha estimada de salida" %}
+                                {% trans "Fecha estimada de salida" %} <span class="text-red-500">*</span>
                             </label>
-                            <input type="date" name="estimated_departure" id="id_estimated_departure"
+                            <input type="date" name="estimated_departure" id="id_estimated_departure" required value="{{ form.estimated_departure.value|default_if_none:'' }}"
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-rio-500 focus:border-rio-500 transition-colors">
+                            {% if form.estimated_departure.errors %}<p class="mt-1 text-sm text-red-600">{{ form.estimated_departure.errors.0 }}</p>{% endif %}
                         </div>
                     </div>
 
@@ -174,8 +177,9 @@
                                 {% trans "Número de personas" %} <span class="text-red-500">*</span>
                             </label>
                             <input type="number" name="number_of_people" id="id_number_of_people"
-                                   min="1" max="50" value="1" required
+                                   min="1" max="100" value="{% if form.is_bound %}{{ form.number_of_people.value|default_if_none:'' }}{% endif %}" required
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-rio-500 focus:border-rio-500 transition-colors">
+                            {% if form.number_of_people.errors %}<p class="mt-1 text-sm text-red-600">{{ form.number_of_people.errors.0 }}</p>{% endif %}
                         </div>
                         <div>
                             <label for="id_number_of_children" class="block text-sm font-medium text-gray-700 mb-1">
@@ -189,104 +193,35 @@
                 </div>
             </div>
 
-            <!-- Services -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                <div class="bg-tierra-50 px-6 py-4 border-b border-tierra-100">
-                    <h2 class="font-semibold text-tierra-900 flex items-center gap-2">
-                        <span class="text-xl">🎯</span>
-                        {% trans "Servicios de Interés" %}
-                    </h2>
-                    <p class="text-sm text-tierra-600 mt-1">
-                        {% trans "Selecciona los servicios que te interesan" %} <span class="text-red-500">*</span>
-                    </p>
-                </div>
-                <div class="p-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="alimentacion"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🍽️</span>
-                            <span class="font-medium text-gray-700">{% trans "Alimentación" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="transporte"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🚃</span>
-                            <span class="font-medium text-gray-700">{% trans "Transporte (Brujitas)" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="alimentacion_transporte"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">📦</span>
-                            <span class="font-medium text-gray-700">{% trans "Alimentación + Transporte" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="hospedaje"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🏠</span>
-                            <span class="font-medium text-gray-700">{% trans "Hospedaje" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="guia"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🧭</span>
-                            <span class="font-medium text-gray-700">{% trans "Guía turístico" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="parqueadero"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🅿️</span>
-                            <span class="font-medium text-gray-700">{% trans "Parqueadero" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="entrada"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🎫</span>
-                            <span class="font-medium text-gray-700">{% trans "Entrada a la reserva" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="tours"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🥾</span>
-                            <span class="font-medium text-gray-700">{% trans "Tours guiados" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="experiencias"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">🌿</span>
-                            <span class="font-medium text-gray-700">{% trans "Experiencias naturales" %}</span>
-                        </label>
-
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                            <input type="checkbox" name="services" value="otro"
-                                   class="w-5 h-5 text-selva-600 border-gray-300 rounded focus:ring-selva-500">
-                            <span class="text-2xl">❓</span>
-                            <span class="font-medium text-gray-700">{% trans "Otros" %}</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
+            <!-- Package -->
+            <fieldset class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <legend class="sr-only">{% trans "¿Qué paquete quieres?" %}</legend>
+                <h2 class="font-semibold text-gray-900 mb-4" aria-hidden="true">🎯 {% trans "¿Qué paquete quieres?" %} <span class="text-red-500">*</span></h2>
+                {% for value, label in form.fields.package.choices %}
+                <label class="flex items-center gap-3 p-3 mb-2 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
+                    <input type="radio" name="package" value="{{ value }}" required{% if form.package.value == value %} checked{% endif %} class="w-5 h-5 flex-shrink-0">
+                    <span class="font-medium text-gray-700">{{ label }}</span>
+                </label>
+                {% endfor %}
+                <p class="text-sm text-gray-600 mt-3">☀️ {% trans "Para el pasadía por tu cuenta no hace falta escribirnos: aquí está toda la información. Por WhatsApp solo atendemos reservas de los paquetes publicados." %} <a class="font-semibold underline text-selva-700" href="{% url 'visitors:services' %}#pasadia">{% trans "¿Vienes de pasadía?" %}</a></p>
+                {% if form.package.errors %}<p class="mt-1 text-sm text-red-600">{{ form.package.errors.0 }}</p>{% endif %}
+                <p class="text-sm text-gray-600 mt-3">{% trans "Para reservar consignas por Nequi $20.000 por persona por cada noche, más $5.000 por persona si quieres la salida con guía. El resto lo pagas al llegar a la reserva." %}</p>
+                <div class="text-sm text-gray-600 mt-2 space-y-1">{% include "includes/_payment.html" %}</div>
+            </fieldset>
 
             <!-- Special Requests -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div class="bg-gray-50 px-6 py-4 border-b border-gray-100">
                     <h2 class="font-semibold text-gray-900 flex items-center gap-2">
                         <span class="text-xl">💬</span>
-                        {% trans "Solicitudes Especiales" %}
+                        {% trans "¿Cuál es tu pregunta?" %} <span class="text-red-500">*</span>
                     </h2>
                 </div>
                 <div class="p-6">
-                    <textarea name="special_requests" id="id_special_requests" rows="3"
+                    <textarea name="special_requests" id="id_special_requests" rows="3" required minlength="10"
                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-selva-500 focus:border-selva-500 transition-colors"
-                              placeholder="{% trans '¿Tienes alguna pregunta, alergia o necesidad especial?' %}"></textarea>
+                              placeholder="{% trans '¿Tienes alguna pregunta, alergia o necesidad especial?' %}">{{ form.special_requests.value|default_if_none:'' }}</textarea>
+                    {% if form.special_requests.errors %}<p class="mt-1 text-sm text-red-600">{{ form.special_requests.errors.0 }}</p>{% endif %}
                 </div>
             </div>
 
@@ -331,15 +266,6 @@
     // Update departure min date when arrival changes
     document.getElementById('id_estimated_arrival').addEventListener('change', function() {
         document.getElementById('id_estimated_departure').setAttribute('min', this.value);
-    });
-
-    // Form validation feedback
-    document.querySelector('form').addEventListener('submit', function(e) {
-        const services = document.querySelectorAll('input[name="services"]:checked');
-        if (services.length === 0) {
-            e.preventDefault();
-            alert("{% trans 'Por favor selecciona al menos un servicio de interés.' %}");
-        }
     });
 </script>
 {% endblock %}

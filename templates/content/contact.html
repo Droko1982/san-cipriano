@@ -28,7 +28,7 @@
     <div class="max-w-4xl mx-auto">
         <div class="grid grid-cols-1 gap-8">
             <!-- WhatsApp -->
-            <a href="https://wa.me/{{ community_whatsapp|slice:'1:' }}" target="_blank"
+            <a href="{% url 'visitors:inquiry_form' %}" data-wa-open
                class="bg-white rounded-2xl shadow-md p-8 border border-gray-100 hover:shadow-lg transition-shadow group">
                 <div class="flex items-center gap-4 mb-4">
                     <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-200 transition-colors">
@@ -79,7 +79,7 @@
                 <h3 class="font-semibold text-amber-900 mb-2">{% trans "Sobre las Reservas" %}</h3>
                 <ul class="text-amber-800 space-y-2">
                     <li>• {% trans "La reserva se confirma solo después de contacto directo con la comunidad." %}</li>
-                    <li>• {% trans "Para confirmar tu reserva pagas un anticipo por Nequi: $20.000 por persona (Paquete Estadía) o $25.000 por persona (Paquete Estadía + Guía). El resto se paga al llegar a la reserva." %}</li>
+                    <li>• {% trans "Para reservar consignas por Nequi $20.000 por persona por cada noche, más $5.000 por persona si quieres la salida con guía. El resto lo pagas al llegar a la reserva." %} Nequi: <strong class="whitespace-nowrap">{{ nequi_number }}</strong></li>
                     <li>• {% trans "Los precios y disponibilidad se informan de manera personalizada." %}</li>
                 </ul>
             </div>

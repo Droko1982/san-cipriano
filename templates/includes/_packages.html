@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n assistant %}
 {% comment %}
 Official packages + how to book (deposit, balance, date change, anti-fraud).
 Single source for home, services, prices guide and help page.
@@ -24,10 +24,10 @@ Prices confirmed by the community 2026-12-10 — keep in sync with apps/content/
                 <li class="flex gap-2"><span class="text-selva-600">✓</span><span>{% trans "3 comidas: desayuno, almuerzo y cena" %}</span></li>
             </ul>
             <div class="bg-selva-50 rounded-xl p-4 mb-5 mt-auto">
-                <p class="font-bold text-selva-900">{% trans "Reservas con $20.000 por persona" %}</p>
+                <p class="font-bold text-selva-900">{% trans "Reservas con $20.000 por persona por noche" %}</p>
                 <p class="text-sm text-gray-600">{% trans "El resto ($120.000 por persona) lo pagas al llegar a la reserva." %}</p>
             </div>
-            <a href="{{ whatsapp_package_stay_url }}" target="_blank" rel="noopener"
+            <a href="{% url 'visitors:inquiry_form' %}" data-wa-open data-wa-plan="stay"
                class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-colors">
                 {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %}
                 {% trans "Reservar Paquete Estadía" %}
@@ -51,13 +51,15 @@ Prices confirmed by the community 2026-12-10 — keep in sync with apps/content/
                 <p class="font-bold text-amber-900">{% trans "Reservas con $25.000 por persona" %}</p>
                 <p class="text-sm text-gray-600">{% trans "El resto ($190.000 por persona) lo pagas al llegar a la reserva." %}</p>
             </div>
-            <a href="{{ whatsapp_package_guide_url }}" target="_blank" rel="noopener"
+            <a href="{% url 'visitors:inquiry_form' %}" data-wa-open data-wa-plan="stay_guide"
                class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-colors">
                 {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %}
                 {% trans "Reservar Paquete Estadía + Guía" %}
             </a>
         </div>
     </div>
+
+    {% deposit_table %}
 
     <!-- How booking works -->
     <div class="bg-white rounded-2xl p-6 md:p-8 border border-gray-200 shadow-sm">
@@ -69,7 +71,7 @@ Prices confirmed by the community 2026-12-10 — keep in sync with apps/content/
             </li>
             <li class="flex gap-3">
                 <span class="bg-green-100 text-green-700 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
-                <span class="text-gray-700">{% trans "Te enviamos los datos de Nequi y pagas el anticipo: $20.000 por persona (Paquete Estadía) o $25.000 por persona (Paquete Estadía + Guía)." %}</span>
+                <span class="text-gray-700">{% trans "Para reservar consignas por Nequi $20.000 por persona por cada noche, más $5.000 por persona si quieres la salida con guía. El resto lo pagas al llegar a la reserva." %} Nequi: <strong class="whitespace-nowrap">{{ nequi_number }}</strong>. {% trans "Después envía por WhatsApp el comprobante, con el nombre y el teléfono de quien queda en la reserva." %}</span>
             </li>
             <li class="flex gap-3">
                 <span class="bg-green-100 text-green-700 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</span>
@@ -87,7 +89,7 @@ Prices confirmed by the community 2026-12-10 — keep in sync with apps/content/
             </div>
             <div class="bg-red-50 rounded-xl p-4">
                 <p class="font-semibold text-gray-900 mb-1">🛡️ {% trans "Evita estafas" %}</p>
-                <p class="text-gray-600">{% trans "Paga solo a los datos de Nequi que te enviamos desde nuestro WhatsApp oficial:" %} <a href="https://wa.me/{{ community_whatsapp|slice:'1:' }}" target="_blank" rel="noopener" class="font-semibold text-green-700 underline whitespace-nowrap">{{ community_whatsapp }}</a></p>
+                <p class="text-gray-600">{% trans "Paga el anticipo solo a este Nequi:" %} <strong class="text-green-700 whitespace-nowrap">{{ nequi_number }}</strong> {% trans "o a este PayPal:" %} <strong class="text-green-700 inline-block">{{ paypal_email }}</strong>. {% trans "Envía el comprobante solo a nuestro WhatsApp oficial:" %} <strong class="text-green-700 whitespace-nowrap">{{ community_whatsapp }}</strong></p>
             </div>
         </div>
     </div>

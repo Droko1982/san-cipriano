@@ -4265,3 +4265,264 @@ msgstr "San Cipriano from Buenaventura"
 
 msgid "Por persona. Menores de 5 años no pagan"
 msgstr "Per person. Children under 5 enter free"
+
+msgid "$35.000 por persona: brujita ida y vuelta con seguro ($25.000) y entrada a la reserva ($10.000). Se pagan allá directamente. Si quieres guía con chaleco salvavidas y flotador, son $75.000 más por persona."
+msgstr "$35,000 per person: round-trip brujita with insurance ($25,000) plus reserve entry ($10,000). You pay both on site. A guide with life jacket and float tube is $75,000 more per person."
+
+msgid "Abrir WhatsApp con mi mensaje"
+msgstr "Open WhatsApp with my message"
+
+msgid "Asistente San Cipriano"
+msgstr "San Cipriano assistant"
+
+msgid "Brujita ida y vuelta, con seguro ($12.500 por trayecto)"
+msgstr "Round-trip brujita, with insurance ($12,500 each way)"
+
+msgid "Cerrar"
+msgstr "Close"
+
+msgid "Dejar el carro en un parqueadero privado en Zaragoza, junto al puente"
+msgstr "Leave your car at a private car park in Zaragoza, by the bridge"
+
+msgid "El parqueo es en Zaragoza, junto al puente. Son parqueaderos privados que no controlamos: cada uno fija su precio (en promedio $15.000 por día y $15.000 por noche)."
+msgstr "Parking is in Zaragoza, by the bridge. These are private car parks we do not control: each one sets its own price (on average $15,000 per day and $15,000 per night)."
+
+msgid "Elige"
+msgstr "Choose"
+
+msgid "Elige cuántas noches se quedan, o pasadía."
+msgstr "Choose how many nights you are staying, or day trip."
+
+msgid "Escribe cuántas personas son (de 1 a 100)."
+msgstr "Enter how many people are coming (1 to 100)."
+
+msgid "Escribe tu pregunta"
+msgstr "Type your question"
+
+msgid "Escribe una pregunta concreta, por ejemplo: ¿Tienen cupo para el 5 de enero?"
+msgstr "Write a specific question, for example: Do you have space on January 5?"
+
+msgid "Escribir a la comunidad por WhatsApp"
+msgstr "Message the community on WhatsApp"
+
+msgid "Esto es lo que pagas por persona. Se paga allá directamente."
+msgstr "This is what you pay per person. You pay on site."
+
+msgid "Fecha de llegada (si ya la sabes)"
+msgstr "Arrival date (if you know it)"
+
+msgid "Las brujitas son de operadores independientes. Su horario habitual es de 6am a 6pm, pero el servicio puede cambiar o no prestarse algún día, y no depende de nosotros."
+msgstr "The brujitas are run by independent operators. Their usual hours are 6am to 6pm, but the service can change or not run on some days, and that is not up to us."
+
+msgid "No tengo esa respuesta. Mira los temas de abajo o envíale tu pregunta a la comunidad indicando cuántas personas son y cuántas noches se quedan."
+msgstr "I don't have that answer. Check the topics below, or send your question to the community with how many people are coming and how many nights you are staying."
+
+msgid "No. El carro se deja en un parqueadero privado en Zaragoza, junto al puente. El último tramo hasta San Cipriano se hace en brujita, sobre los rieles que atraviesan la selva."
+msgstr "No. You leave your car at a private car park in Zaragoza, by the bridge. The last stretch to San Cipriano is by brujita, on the rails that cross the jungle."
+
+msgid "Normas de seguridad para visitar San Cipriano: chaleco salvavidas obligatorio, senderos solo con guías de la comunidad, niños siempre supervisados y brujita con seguro."
+msgstr "Safety rules for visiting San Cipriano: life jacket mandatory, trails only with community guides, children always supervised and brujita with insurance."
+
+msgid "Opcional: guía con chaleco salvavidas y flotador"
+msgstr "Optional: guide with life jacket and float tube"
+
+msgid "Para responderte necesitamos estos tres datos. Sin ellos no se puede enviar el mensaje."
+msgstr "To answer you, we need these three details. The message can't be sent without them."
+
+msgid "Parqueaderos privados en Zaragoza, junto al puente. No los manejamos nosotros."
+msgstr "Private car parks in Zaragoza, by the bridge. We do not run them."
+
+msgid "Por persona: entrada $10.000, brujita $25.000 ida y vuelta con seguro ($12.500 por trayecto), guía con chaleco y flotador $75.000. Para dormir: $140.000 por noche con desayuno, almuerzo y cena."
+msgstr "Per person: entry $10,000, round-trip brujita with insurance $25,000 ($12,500 each way), guide with life jacket and float tube $75,000. To stay overnight: $140,000 per night with breakfast, lunch and dinner."
+
+msgid "Preguntar"
+msgstr "Ask"
+
+msgid "Quiero reservar este paquete y recibir los datos de Nequi para el anticipo."
+msgstr "I want to book this package and get the Nequi details for the deposit."
+
+msgid "Servicios que no manejamos nosotros"
+msgstr "Services we do not run"
+
+msgid "Total por persona"
+msgstr "Total per person"
+
+msgid "Ver más"
+msgstr "See more"
+
+msgid "Volver a las respuestas"
+msgstr "Back to the answers"
+
+msgid "¡Hola! Toca un tema o escribe tu pregunta y te respondo de inmediato."
+msgstr "Hi! Tap a topic or type your question and I'll answer right away."
+
+msgid "¿Cuál es tu pregunta?"
+msgstr "What is your question?"
+
+msgid "¿Cuáles son los precios?"
+msgstr "What are the prices?"
+
+msgid "¿Cuántas noches?"
+msgstr "How many nights?"
+
+msgid "¿Cuántas personas?"
+msgstr "How many people?"
+
+msgid "¿Cuánto cuesta ir de pasadía?"
+msgstr "How much does a day trip cost?"
+
+msgid "¿Las brujitas funcionan todos los días?"
+msgstr "Do the brujitas run every day?"
+
+msgid "¿Tienes preguntas?"
+msgstr "Questions?"
+
+msgid "¿Vienes de pasadía?"
+msgstr "Coming for the day?"
+
+msgid "Anticipo"
+msgstr "Deposit"
+
+msgid "Cada noche incluye hospedaje, desayuno, almuerzo y cena. La salida con guía se cobra una sola vez, aunque te quedes varias noches. La entrada a la reserva ($10.000) y la brujita ($25.000 ida y vuelta) se pagan aparte."
+msgstr "Each night includes lodging, breakfast, lunch and dinner. The guided tour is charged only once, even if you stay several nights. The reserve entrance fee ($10.000) and the brujita ($25.000 round trip) are paid separately."
+
+msgid "Calcular mi anticipo y reservar"
+msgstr "Calculate my deposit and book"
+
+msgid "Completa todos los datos. Sin ellos no se puede enviar el mensaje."
+msgstr "Fill in all the details. The message cannot be sent without them."
+
+msgid "Consigna el anticipo a este Nequi:"
+msgstr "Send the deposit to this Nequi account:"
+
+msgid "Después envía por WhatsApp el comprobante, con el nombre y el teléfono de quien queda en la reserva."
+msgstr "Then send the payment receipt on WhatsApp, with the name and phone number of the person the booking is under."
+
+msgid "Elige la fecha de llegada."
+msgstr "Choose your arrival date."
+
+msgid "Elige tu paquete, tus fechas y el número de personas en el formulario de WhatsApp. Consigna el anticipo por Nequi y envía el comprobante con el nombre y el teléfono de quien queda en la reserva. El resto lo pagas al llegar."
+msgstr "Choose your package, dates and number of people in the WhatsApp form. Pay the deposit by Nequi and send the receipt with the name and phone number of the person the booking is under. You pay the rest on arrival."
+
+msgid "Elige un paquete."
+msgstr "Choose a package."
+
+msgid "Envía el comprobante solo a nuestro WhatsApp oficial:"
+msgstr "Send the receipt only to our official WhatsApp:"
+
+msgid "Escribe el nombre de quien queda en la reserva."
+msgstr "Enter the name the booking is under."
+
+msgid "Fecha de llegada"
+msgstr "Arrival date"
+
+msgid "La entrada a la reserva ($10.000) y la brujita ($25.000 ida y vuelta) se pagan aparte."
+msgstr "The reserve entrance fee ($10.000) and the brujita ($25.000 round trip) are paid separately."
+
+msgid "Las fechas no coinciden con el paquete: con estadía es mínimo una noche, y la salida con guía es de un solo día."
+msgstr "The dates do not match the package: packages with lodging need at least one night, and the guided tour is a single day."
+
+msgid "Noches"
+msgstr "Nights"
+
+msgid "Nombre de quien queda en la reserva"
+msgstr "Name for the booking"
+
+msgid "Número de teléfono inválido. Usa formato: +57 300 123 4567"
+msgstr "Invalid phone number. Use this format: +57 300 123 4567"
+
+msgid "Paga el anticipo solo a este Nequi:"
+msgstr "Pay the deposit only to this Nequi account:"
+
+msgid "Pagas al llegar"
+msgstr "You pay on arrival"
+
+msgid "Para dormir en San Cipriano, reserva tu paquete con un anticipo de $20.000 por persona por noche."
+msgstr "To stay overnight in San Cipriano, book your package with a deposit of $20.000 per person per night."
+
+msgid "Para reservar consignas por Nequi $20.000 por persona por cada noche, más $5.000 por persona si quieres la salida con guía. El resto lo pagas al llegar a la reserva."
+msgstr "To book, you pay by Nequi $20.000 per person for each night, plus $5.000 per person if you want the guided tour. You pay the rest when you arrive at the reserve."
+
+msgid "PayPal: quiero un link de pago"
+msgstr "PayPal: I want a payment link"
+
+msgid "Personas"
+msgstr "People"
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "Por persona, por noche. Reservas con $20.000 por persona por noche"
+msgstr "Per person, per night. Book with $20.000 per person per night"
+
+msgid "Precio total"
+msgstr "Total price"
+
+msgid "Quiero reservar este paquete. ¿Tienen cupo para estas fechas?"
+msgstr "I want to book this package. Do you have space for these dates?"
+
+msgid "Reserva tu paquete y paga el anticipo solo a las cuentas oficiales que aparecen en esta página."
+msgstr "Book your package and pay the deposit only to the official accounts shown on this page."
+
+msgid "Reservar este plan"
+msgstr "Book this plan"
+
+msgid "Reservar salida con guía ($5.000 de anticipo)"
+msgstr "Book the guided tour ($5.000 deposit)"
+
+msgid "Reservas con $20.000 por persona por noche"
+msgstr "Book with $20.000 per person per night"
+
+msgid "Salida con guía, sin dormir"
+msgstr "Guided tour, no overnight stay"
+
+msgid "También puedes pagar por PayPal, con un sobrecosto de $3.500 por reserva, a esta cuenta:"
+msgstr "You can also pay by PayPal, with a surcharge of $3.500 per booking, to this account:"
+
+msgid "Valores por persona, en pesos colombianos. Multiplícalos por el número de personas."
+msgstr "Amounts per person, in Colombian pesos. Multiply them by the number of people."
+
+msgid "Ya tengo reserva u otra pregunta"
+msgstr "I already have a booking, or another question"
+
+msgid "guía"
+msgstr "guide"
+
+msgid "incluye $3.500 de sobrecosto de PayPal"
+msgstr "includes the $3.500 PayPal surcharge"
+
+msgid "o a este PayPal:"
+msgstr "or this PayPal account:"
+
+msgid "o pide un link de pago por WhatsApp."
+msgstr "or ask for a payment link on WhatsApp."
+
+msgid "¿Cuánto debo consignar para reservar?"
+msgstr "How much do I pay to book?"
+
+msgid "¿Cómo pagas el anticipo?"
+msgstr "How will you pay the deposit?"
+
+msgid "¿Qué paquete quieres?"
+msgstr "Which package do you want?"
+
+#, python-format
+msgid "%(n)s noche"
+msgid_plural "%(n)s noches"
+msgstr[0] "%(n)s night"
+msgstr[1] "%(n)s nights"
+
+msgid "Pasadía por mi cuenta, sin paquete"
+msgstr "Day trip on my own, no package"
+
+msgid "Ya tengo una reserva"
+msgstr "I already have a booking"
+
+msgid "Reservar un paquete por WhatsApp"
+msgstr "Book a package on WhatsApp"
+
+msgid "Para el pasadía por tu cuenta no hace falta escribirnos: aquí está toda la información. Por WhatsApp solo atendemos reservas de los paquetes publicados."
+msgstr "For a day trip on your own there is no need to write to us: all the information is here. On WhatsApp we only handle bookings of the published packages."
+
+msgid "No tengo esa respuesta. Mira los temas de abajo. Por WhatsApp solo atendemos reservas de los paquetes publicados."
+msgstr "I don't have that answer. See the topics below. On WhatsApp we only handle bookings of the published packages."

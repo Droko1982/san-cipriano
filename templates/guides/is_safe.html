@@ -36,11 +36,11 @@
     <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Viaja con poco equipaje: el espacio en la brujita es reducido." %}</span></li>
 </ul>
 <h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Tu vehículo y tus pagos" %}</h2>
-<p class="mb-6">{% trans "En Córdoba hay un parqueadero vigilado junto a la estación de brujitas. Lleva efectivo o Nequi, porque en San Cipriano no hay cajeros y la señal de celular es limitada." %}</p>
-<p class="mb-6">{% trans "Paga solo a los datos de Nequi que te enviamos desde nuestro WhatsApp oficial:" %} <a href="https://wa.me/{{ community_whatsapp|slice:'1:' }}" target="_blank" rel="noopener" class="font-semibold text-green-700 underline whitespace-nowrap">{{ community_whatsapp }}</a></p>
+<p class="mb-6">{% trans "El parqueo es en Zaragoza, junto al puente. Son parqueaderos privados que no controlamos: cada uno fija su precio (en promedio $15.000 por día y $15.000 por noche)." %} {% trans "Lleva efectivo o Nequi: en San Cipriano no hay cajeros y la señal de celular es limitada." %}</p>
+<p class="mb-6">{% trans "Paga el anticipo solo a este Nequi:" %} <strong class="text-green-700 whitespace-nowrap">{{ nequi_number }}</strong> {% trans "o a este PayPal:" %} <strong class="text-green-700 inline-block">{{ paypal_email }}</strong>. {% trans "Envía el comprobante solo a nuestro WhatsApp oficial:" %} <strong class="text-green-700 whitespace-nowrap">{{ community_whatsapp }}</strong></p>
 <h2 class="font-display text-2xl md:text-3xl font-bold text-selva-900 mt-10 mb-4">{% trans "Antes de viajar: lista rápida" %}</h2>
 <ul class="space-y-3 mb-6">
-    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Reserva tu paquete por WhatsApp y paga el anticipo solo a los datos que te enviamos desde el número oficial." %}</span></li>
+    <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Reserva tu paquete y paga el anticipo solo a las cuentas oficiales que aparecen en esta página." %}</span></li>
     <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Si vas a dormir, llega antes de las 4pm para instalarte con luz de día." %}</span></li>
     <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Guarda el celular y la cámara en un bolso seguro mientras la brujita avanza." %}</span></li>
     <li class="flex gap-2"><span class="text-selva-500" aria-hidden="true">✓</span><span>{% trans "Sigue siempre las indicaciones de los guías en el río y en los senderos." %}</span></li>
