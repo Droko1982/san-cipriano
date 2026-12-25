@@ -1,0 +1,24 @@
+{% load i18n %}
+{% comment %}Day-trip costs and what the community does / does not run. Used on home, services and help.{% endcomment %}
+<div id="pasadia" class="scroll-mt-24 bg-white rounded-2xl p-6 md:p-8 border-2 border-rio-200 shadow-lg">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-2">☀️ {% trans "¿Vienes de pasadía?" %}</h2>
+    <p class="text-gray-600 mb-5">{% trans "Esto es lo que pagas por persona. Se paga allá directamente." %}</p>
+    <div class="grid md:grid-cols-2 gap-6">
+        <dl class="text-gray-700">
+            <div class="flex justify-between gap-4 py-2 border-b border-gray-200"><dt>🚃 {% trans "Brujita ida y vuelta, con seguro ($12.500 por trayecto)" %}</dt><dd class="font-bold">$25.000</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-b border-gray-200"><dt>🎫 {% trans "Entrada a la reserva" %}</dt><dd class="font-bold">$10.000</dd></div>
+            <div class="flex justify-between gap-4 py-2 text-lg font-bold text-rio-700"><dt>{% trans "Total por persona" %}</dt><dd>$35.000</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-t border-gray-200"><dt>🧭 {% trans "Opcional: guía con chaleco salvavidas y flotador" %}</dt><dd class="font-bold">$75.000</dd></div>
+        </dl>
+        <div class="bg-amber-50 rounded-xl p-4 text-sm text-gray-700 space-y-2">
+            <p class="font-semibold text-gray-900">{% trans "Servicios que no manejamos nosotros" %}</p>
+            <p>🚃 {% trans "Las brujitas son de operadores independientes. Su horario habitual es de 6am a 6pm, pero el servicio puede cambiar o no prestarse algún día, y no depende de nosotros." %}</p>
+            <p>🅿️ {% trans "El parqueo es en Zaragoza, junto al puente. Son parqueaderos privados que no controlamos: cada uno fija su precio (en promedio $15.000 por día y $15.000 por noche)." %}</p>
+        </div>
+    </div>
+    <p class="mt-5 text-gray-700">{% trans "Para el pasadía por tu cuenta no hace falta escribirnos: aquí está toda la información. Por WhatsApp solo atendemos reservas de los paquetes publicados." %}</p>
+    <a href="{% url 'visitors:inquiry_form' %}" data-wa-open data-wa-plan="guide"
+       class="mt-5 inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition-colors">
+        {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %} {% trans "Reservar salida con guía ($5.000 de anticipo)" %}
+    </a>
+</div>

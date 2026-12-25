@@ -1,0 +1,119 @@
+{% load static i18n %}
+{% comment %}
+Assistant (fixed answers, apps/content/assistant.py) and the WhatsApp message form.
+Every WhatsApp button on the site is <a data-wa-open href="inquiry form">: it opens the form here,
+and WhatsApp only opens with package + people + nights + date + name + phone + a concrete question.
+Day trips without a package only get information: the community sells just its packages. The deposit is calculated from apps/content/packages.py. Without JavaScript the link
+goes to the inquiry form, which requires the same details on the server.
+{% endcomment %}
+<button type="button" id="assistant-toggle" aria-haspopup="dialog" aria-controls="assistant" aria-expanded="false"
+        class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-4 rounded-full shadow-lg transition-colors">
+    <span aria-hidden="true">💬</span> {% trans "¿Tienes preguntas?" %}
+</button>
+
+<div id="assistant" role="dialog" aria-labelledby="assistant-title" hidden
+     class="fixed inset-x-2 bottom-2 sm:left-auto sm:right-4 sm:bottom-4 sm:w-96 z-50 bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+    <div class="flex items-center justify-between gap-2 bg-selva-800 text-white px-4 py-3">
+        <h2 id="assistant-title" class="font-bold">🌿 {% trans "Asistente San Cipriano" %}</h2>
+        <button type="button" id="assistant-close" class="w-9 h-9 rounded-lg hover:bg-selva-700 text-xl leading-none" aria-label="{% trans 'Cerrar' %}">×</button>
+    </div>
+
+    <!-- Answers -->
+    <div id="assistant-chat">
+        <div id="assistant-log" aria-live="polite" class="overflow-y-auto p-4 space-y-3 text-sm" style="height:min(50vh,22rem)">
+            <p class="bg-selva-50 text-gray-700 rounded-xl p-3">{% trans "¡Hola! Toca un tema o escribe tu pregunta y te respondo de inmediato." %}</p>
+            <div id="assistant-topics" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="border-t border-gray-200 p-3 space-y-2">
+            <form id="assistant-ask" class="flex gap-2">
+                <label for="assistant-input" class="sr-only">{% trans "Escribe tu pregunta" %}</label>
+                <input id="assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="{% trans 'Escribe tu pregunta' %}"
+                       class="flex-1 min-w-0 px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+                <button type="submit" class="px-4 py-2 bg-selva-700 hover:bg-selva-800 text-white font-semibold rounded-xl">{% trans "Preguntar" %}</button>
+            </form>
+            <button type="button" data-wa-open class="w-full text-sm text-selva-700 font-semibold underline py-1">{% trans "Reservar un paquete por WhatsApp" %}</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp message: package, people, nights and question are mandatory; bookings also date, name and phone -->
+    <form id="assistant-form" hidden novalidate class="p-4 space-y-3 overflow-y-auto text-sm" style="max-height:75vh">
+        <p class="text-gray-700">{% trans "Completa todos los datos. Sin ellos no se puede enviar el mensaje." %}</p>
+        <div>
+            <label for="wa-package" class="block font-medium text-gray-700 mb-1">{% trans "¿Qué paquete quieres?" %} *</label>
+            <select id="wa-package" required aria-describedby="wa-package-err" class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+                <option value="">{% trans "Elige" %}</option>
+                {% for key, package in assistant_data.packages.items %}<option value="{{ key }}">{{ package.name }}</option>{% endfor %}
+                <option value="booked">{% trans "Ya tengo una reserva" %}</option>
+                <option value="day_trip">{% trans "Pasadía por mi cuenta, sin paquete" %}</option>
+            </select>
+            <p id="wa-package-err" role="alert" class="text-red-600"></p>
+        </div>
+        <!-- Day trip without a package: information only, nothing to send -->
+        <div id="wa-daytrip" hidden class="bg-selva-50 text-gray-900 rounded-xl p-3 space-y-2">
+            <p>{{ day_trip_answer }}</p>
+            <p>{% trans "Para el pasadía por tu cuenta no hace falta escribirnos: aquí está toda la información. Por WhatsApp solo atendemos reservas de los paquetes publicados." %}</p>
+            <p><a class="font-semibold underline text-selva-700" href="{% url 'guides:how_to_get' %}">{% trans "cómo llegar a San Cipriano" as how %}{{ how|capfirst }} →</a></p>
+            <p><a class="font-semibold underline text-selva-700" href="{% url 'guides:prices' %}">{% trans "Servicios y Precios" %} →</a></p>
+        </div>
+        <div id="wa-fields" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="wa-people" class="block font-medium text-gray-700 mb-1">{% trans "¿Cuántas personas?" %} *</label>
+                <input id="wa-people" type="number" inputmode="numeric" min="1" max="100" required aria-describedby="wa-people-err"
+                       class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+            </div>
+            <div>
+                <label for="wa-nights" class="block font-medium text-gray-700 mb-1">{% trans "¿Cuántas noches?" %} *</label>
+                <select id="wa-nights" required aria-describedby="wa-nights-err" class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+                    <option value="">{% trans "Elige" %}</option>
+                    <option value="0">{% trans "Pasadía" %} (0)</option>
+                    {% for n in nights_range %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+        <p id="wa-people-err" role="alert" class="text-red-600"></p>
+        <p id="wa-nights-err" role="alert" class="text-red-600"></p>
+        <div>
+            <label for="wa-date" class="block font-medium text-gray-700 mb-1">{% trans "Fecha de llegada" %} *</label>
+            <input id="wa-date" type="date" aria-describedby="wa-date-err" class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+            <p id="wa-date-err" role="alert" class="text-red-600"></p>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <label for="wa-name" class="block font-medium text-gray-700 mb-1">{% trans "Nombre de quien queda en la reserva" %} *</label>
+                <input id="wa-name" type="text" maxlength="100" autocomplete="name" aria-describedby="wa-name-err" class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+                <p id="wa-name-err" role="alert" class="text-red-600"></p>
+            </div>
+            <div>
+                <label for="wa-phone" class="block font-medium text-gray-700 mb-1">{% trans "Teléfono / WhatsApp" %} *</label>
+                <input id="wa-phone" type="tel" maxlength="25" autocomplete="tel" aria-describedby="wa-phone-err" class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+                <p id="wa-phone-err" role="alert" class="text-red-600"></p>
+            </div>
+            <div>
+                <label for="wa-pay" class="block font-medium text-gray-700 mb-1">{% trans "¿Cómo pagas el anticipo?" %} *</label>
+                <select id="wa-pay" class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl">
+                    <option value="nequi">Nequi</option>
+                    <option value="paypal">PayPal (+$3.500)</option>
+                    <option value="link">{% trans "PayPal: quiero un link de pago" %} (+$3.500)</option>
+                </select>
+            </div>
+        </div>
+        <div>
+            <label for="wa-question" class="block font-medium text-gray-700 mb-1">{% trans "¿Cuál es tu pregunta?" %} *</label>
+            <textarea id="wa-question" rows="2" maxlength="600" required aria-describedby="wa-question-err"
+                      class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl"></textarea>
+            <p id="wa-question-err" role="alert" class="text-red-600"></p>
+        </div>
+        <div id="wa-quote" hidden class="bg-amber-50 text-gray-900 rounded-xl p-3 space-y-1">
+            <p id="wa-quote-text" aria-live="polite" class="font-semibold" style="white-space:pre-line"></p>
+            {% include "includes/_payment.html" %}
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl">
+            {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %} {% trans "Abrir WhatsApp con mi mensaje" %}
+        </button>
+        </div>
+        <button type="button" id="assistant-back" class="w-full text-selva-700 font-semibold underline py-1">← {% trans "Volver a las respuestas" %}</button>
+    </form>
+</div>
+{{ assistant_data|json_script:"assistant-data" }}
+<script src="{% static 'js/assistant.js' %}" defer></script>

@@ -68,7 +68,7 @@ apps/content/guides.py (context var "guide"); each guide fills {% block guide_bo
         <h2 class="font-display text-3xl font-bold mb-3">{% trans "¿Listo para visitar San Cipriano?" %}</h2>
         <p class="text-selva-100 mb-6">{% trans "Escríbenos por WhatsApp con tus fechas y número de personas y te enviamos tu cotización." %}</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="{{ whatsapp_quote_url }}" target="_blank" rel="noopener"
+            <a href="{% url 'visitors:inquiry_form' %}" data-wa-open
                class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-gray-50 text-green-700 text-lg font-bold rounded-xl shadow-lg transition-all hover:scale-105">
                 {% include "includes/_whatsapp_icon.html" %}
                 {% trans "Cotizar por WhatsApp" %}

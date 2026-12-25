@@ -7,7 +7,18 @@ import re
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import VisitorInquiry, ServiceChoice
+from apps.content.packages import PACKAGES
+
+from .models import VisitorInquiry
+from .questions import is_concrete_question
+
+# Package -> services stored on the inquiry (ServiceChoice)
+PACKAGE_SERVICES = {
+    "stay": ["hospedaje", "alimentacion"],
+    "stay_guide": ["hospedaje", "alimentacion", "guia"],
+    "guide": ["guia"],
+    "booked": ["otro"],
+}
 
 
 class VisitorInquiryForm(forms.ModelForm):
@@ -16,15 +27,11 @@ class VisitorInquiryForm(forms.ModelForm):
     This is the central form that gates access to detailed information.
     """
 
-    # Services as multiple checkboxes
-    services = forms.MultipleChoiceField(
-        choices=ServiceChoice.choices,
-        widget=forms.CheckboxSelectMultiple(
-            attrs={"class": "service-checkbox"}
-        ),
-        required=True,
-        label=_("Servicios de interés"),
-        help_text=_("Selecciona los servicios que te interesan")
+    package = forms.ChoiceField(
+        choices=[(key, value[0]) for key, value in PACKAGES.items()]
+        + [("booked", _("Ya tengo una reserva"))],
+        label=_("¿Qué paquete quieres?"),
+        error_messages={"required": _("Elige un paquete.")},
     )
 
     # Privacy consent
@@ -48,7 +55,6 @@ class VisitorInquiryForm(forms.ModelForm):
             "estimated_departure",
             "number_of_people",
             "number_of_children",
-            "services",
             "special_requests",
         ]
         widgets = {
@@ -118,10 +124,25 @@ class VisitorInquiryForm(forms.ModelForm):
             ),
         }
 
-    def clean_services(self):
-        """Convert services to list for JSON storage."""
-        services = self.cleaned_data.get("services", [])
-        return list(services)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # The community cannot answer without dates (nights), people and a question.
+        for name in ("estimated_arrival", "estimated_departure", "number_of_people", "special_requests"):
+            self.fields[name].required = True
+
+    def clean_number_of_people(self):
+        people = self.cleaned_data["number_of_people"]
+        if not 1 <= people <= 100:
+            raise forms.ValidationError(_("Escribe cuántas personas son (de 1 a 100)."))
+        return people
+
+    def clean_special_requests(self):
+        text = self.cleaned_data["special_requests"]
+        if not is_concrete_question(text):
+            raise forms.ValidationError(
+                _("Escribe una pregunta concreta, por ejemplo: ¿Tienen cupo para el 5 de enero?")
+            )
+        return text
 
     def clean_phone(self):
         """Validate and clean phone number."""
@@ -145,5 +166,13 @@ class VisitorInquiryForm(forms.ModelForm):
             raise forms.ValidationError(
                 _("La fecha de salida debe ser posterior a la fecha de llegada")
             )
+
+        package = cleaned_data.get("package")
+        if package in PACKAGES and arrival and departure and PACKAGES[package][1] != (departure > arrival):
+            self.add_error("estimated_departure", _(
+                "Las fechas no coinciden con el paquete: con estadía es mínimo una noche, y la salida "
+                "con guía es de un solo día."
+            ))
+        self.instance.services = PACKAGE_SERVICES.get(package, [])
 
         return cleaned_data

@@ -12,9 +12,19 @@ from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, TemplateView
 
+from apps.content.packages import NEQUI_NUMBER, PAYPAL_EMAIL, PAYPAL_FEE, cop, package_for, quote as quote_package
 from apps.core.utils import get_client_ip
 from .forms import VisitorInquiryForm
 from .models import VisitorInquiry, VisitorCounter
+
+
+def inquiry_quote(inquiry):
+    """Formatted total, deposit and balance of the inquiry, or None without a package."""
+    nights = (inquiry.estimated_departure - inquiry.estimated_arrival).days
+    package = package_for(inquiry.services, nights)
+    if not package:
+        return None
+    return {k: cop(v) for k, v in quote_package(package, nights, inquiry.number_of_people).items()}
 
 
 def build_inquiry_whatsapp_url(inquiry):
@@ -27,6 +37,10 @@ def build_inquiry_whatsapp_url(inquiry):
     with translation.override("es"):
         services = ", ".join(str(s) for s in inquiry.services_display) or "No especificado"
 
+    nights = "Por definir"
+    if inquiry.estimated_arrival and inquiry.estimated_departure:
+        nights = (inquiry.estimated_departure - inquiry.estimated_arrival).days or "0 (pasadía)"
+
     lines = [
         "Hola San Cipriano 🌿 Quiero planificar mi visita:",
         "",
@@ -35,11 +49,21 @@ def build_inquiry_whatsapp_url(inquiry):
         f"✉️ Correo: {inquiry.email}",
         f"📍 Ciudad/País: {inquiry.city}, {inquiry.country}",
         f"📅 Llegada: {fmt_date(inquiry.estimated_arrival)} · Salida: {fmt_date(inquiry.estimated_departure)}",
+        f"🌙 Noches: {nights}",
         f"👥 Personas: {inquiry.number_of_people} (menores: {inquiry.number_of_children})",
         f"🎯 Servicios: {services}",
     ]
+    amounts = inquiry_quote(inquiry) if inquiry.estimated_arrival and inquiry.estimated_departure else None
+    if amounts:
+        lines += [
+            f"💰 Total: {amounts['total']}",
+            f"✅ Anticipo: {amounts['deposit']} al Nequi {NEQUI_NUMBER}"
+            f" (o por PayPal a {PAYPAL_EMAIL}, con {cop(PAYPAL_FEE)} de sobrecosto)",
+            f"🏁 Saldo al llegar: {amounts['balance']}",
+            "📎 Envío el comprobante del anticipo en este chat.",
+        ]
     if inquiry.special_requests:
-        lines.append(f"📝 Solicitudes: {inquiry.special_requests}")
+        lines.append(f"❓ Pregunta: {inquiry.special_requests}")
 
     # Resolve the community number the same way as the site-wide context
     # processor (DB config first, then settings) so all WhatsApp links match.
@@ -91,6 +115,7 @@ class InquiryFormView(CreateView):
         # Build a WhatsApp handoff link with the inquiry details so the request
         # actually reaches the community's chat (the thank-you page uses this).
         self.request.session["inquiry_wa_url"] = build_inquiry_whatsapp_url(self.object)
+        self.request.session["inquiry_quote"] = inquiry_quote(self.object)
 
         # Trigger notifications (handled by signals)
         messages.success(
@@ -113,6 +138,7 @@ class ThankYouView(TemplateView):
         context["page_title"] = _("¡Gracias por tu interés!")
         # One-time WhatsApp handoff URL built from the submitted inquiry.
         context["inquiry_wa_url"] = self.request.session.pop("inquiry_wa_url", None)
+        context["quote"] = self.request.session.pop("inquiry_quote", None)
         return context
 
 
@@ -146,7 +172,7 @@ class ServicesView(TemplateView):
             {
                 "icon": "🅿️",
                 "name": _("Parqueadero"),
-                "description": _("Estacionamiento seguro y vigilado para tu vehículo."),
+                "description": _("Parqueaderos privados en Zaragoza, junto al puente. No los manejamos nosotros."),
             },
             {
                 "icon": "🎫",

@@ -5,12 +5,14 @@ Facts used here (confirmed by the community, Nov 2026):
 - Cali -> Córdoba: ~2.5 h by road (Cali–Buenaventura road; Córdoba is BEFORE Buenaventura)
 - Brujita Córdoba -> San Cipriano: 15-20 min, $12.500 per one-way trip incl. insurance
   ($25.000 round trip), 6am-6pm
+- Brujitas are independent operators; the service may not run some days
+- Parking: private lots in Zaragoza, by the bridge (not run by the community)
 - Reserve entry: $10.000 per person
 - Lodging + 3 meals: $140.000 per person/night when booked via WhatsApp from the site
 - Community guide with equipment (life jacket + float tube): $75.000 per person
 - Packages: "Paquete Estadía" $140.000 (lodging + 3 meals, per person/night, deposit $20.000 pp)
   and "Paquete Estadía + Guía" $215.000 (per person, 1 night, deposit $25.000 pp).
-  Deposit paid by Nequi (details sent on WhatsApp), balance paid on arrival. Deposit is not
+  Deposit paid by Nequi (see packages.py), balance paid on arrival. Deposit is not
   refunded but can be moved to another date with notice. Entry and brujita NOT included.
   Package cards live in templates/includes/_packages.html.
 (Prices confirmed by the community on 2026-12-10.)
@@ -19,7 +21,10 @@ Keep prices here, in templates/guides/prices.html and templates/visitors/service
 
 from datetime import date
 
+from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
+
+from .packages import NEQUI_NUMBER, PAYPAL_EMAIL
 
 # The ONE place to change when prices are reviewed: shown as "Precios actualizados: <mes año>"
 # on the home page and in the packages block (templates/includes/_packages.html).
@@ -28,10 +33,30 @@ PRICES_UPDATED = date(2026, 12, 10)
 # Shared by the help and prices guides.
 DEPOSIT_FAQ = (
     _("¿Cuánto es el anticipo para reservar?"),
+    format_lazy(
+        "{} Nequi: {}. {} {} {} {}",
+        _("Para reservar consignas por Nequi $20.000 por persona por cada noche, más $5.000 por persona si quieres la salida con guía. El resto lo pagas al llegar a la reserva."),
+        NEQUI_NUMBER,
+        _("También puedes pagar por PayPal, con un sobrecosto de $3.500 por reserva, a esta cuenta:"),
+        PAYPAL_EMAIL,
+        _("o pide un link de pago por WhatsApp."),
+        _("Después envía por WhatsApp el comprobante, con el nombre y el teléfono de quien queda en la reserva."),
+    ),
+)
+
+# Brujitas and parking are run by third parties: say so, and promise nothing about them.
+BRUJITA_DAYS_FAQ = (
+    _("¿Las brujitas funcionan todos los días?"),
     _(
-        "$20.000 por persona para el Paquete Estadía y $25.000 por persona para el Paquete "
-        "Estadía + Guía. Lo pagas por Nequi con los datos que te enviamos desde nuestro WhatsApp "
-        "oficial, y el resto lo pagas al llegar a la reserva."
+        "Las brujitas son de operadores independientes. Su horario habitual es de 6am a 6pm, pero "
+        "el servicio puede cambiar o no prestarse algún día, y no depende de nosotros."
+    ),
+)
+PARKING_FAQ = (
+    _("¿Dónde dejo el carro para ir a San Cipriano?"),
+    _(
+        "El parqueo es en Zaragoza, junto al puente. Son parqueaderos privados que no controlamos: "
+        "cada uno fija su precio (en promedio $15.000 por día y $15.000 por noche)."
     ),
 )
 
@@ -64,7 +89,7 @@ GUIDES = {
             (
                 _("¿Se puede llegar en carro hasta San Cipriano?"),
                 _(
-                    "No. El carro llega hasta Córdoba, donde hay un parqueadero vigilado. El último "
+                    "No. El carro se deja en un parqueadero privado en Zaragoza, junto al puente. El último "
                     "tramo hasta San Cipriano se hace en brujita, sobre los rieles que atraviesan la selva."
                 ),
             ),
@@ -150,6 +175,7 @@ GUIDES = {
                 _("¿Cuánto cuesta la brujita en San Cipriano?"),
                 _("$12.500 COP por persona por trayecto ($25.000 ida y vuelta), con seguro incluido."),
             ),
+            BRUJITA_DAYS_FAQ,
             (
                 _("¿Cuánto dura el viaje en brujita?"),
                 _("Entre 15 y 20 minutos desde la estación de Córdoba hasta San Cipriano."),
@@ -227,9 +253,9 @@ GUIDES = {
             (
                 _("¿Cómo reservo mi visita a San Cipriano?"),
                 _(
-                    "Escríbenos por WhatsApp con tus fechas, el número de personas y el paquete que "
-                    "quieres. Te enviamos los datos de Nequi, pagas el anticipo y tu reserva queda "
-                    "confirmada. El resto lo pagas al llegar a la reserva."
+                    "Elige tu paquete, tus fechas y el número de personas en el formulario de WhatsApp. "
+                    "Consigna el anticipo por Nequi y envía el comprobante con el nombre y el teléfono "
+                    "de quien queda en la reserva. El resto lo pagas al llegar."
                 ),
             ),
             DEPOSIT_FAQ,
@@ -372,8 +398,8 @@ GUIDES = {
         "title": _("¿Es seguro visitar San Cipriano? Normas y recomendaciones"),
         "meta_description": _(
             "Normas de seguridad para visitar San Cipriano: chaleco salvavidas obligatorio, "
-            "senderos solo con guías de la comunidad, niños siempre supervisados, brujita con "
-            "seguro y parqueadero vigilado."
+            "senderos solo con guías de la comunidad, niños siempre supervisados y brujita con "
+            "seguro."
         ),
         "h1": _("Seguridad en San Cipriano: normas para tu visita"),
         "lead": _(
@@ -404,10 +430,7 @@ GUIDES = {
                     "vuelta)."
                 ),
             ),
-            (
-                _("¿Dónde dejo el carro para ir a San Cipriano?"),
-                _("En el parqueadero vigilado de Córdoba, junto a la estación de brujitas."),
-            ),
+            PARKING_FAQ,
         ],
     },
     "best_time": {
@@ -509,7 +532,7 @@ PRICE_LIST = [
     {"name": _("Brujita (por trayecto)"), "price": "$12.500", "low": 12500, "high": None,
      "note": _("Por persona, incluye seguro. Ida y vuelta: $25.000")},
     {"name": _("Paquete Estadía (hospedaje + 3 comidas)"), "price": "$140.000", "low": 140000,
-     "high": None, "note": _("Por persona, por noche. Reservas con $20.000 por persona"),
+     "high": None, "note": _("Por persona, por noche. Reservas con $20.000 por persona por noche"),
      "highlight": True},
     {"name": _("Paquete Estadía + Guía (hospedaje, 3 comidas, guía, chaleco y flotador)"),
      "price": "$215.000", "low": 215000, "high": None,
