@@ -4616,3 +4616,192 @@ msgstr "The brujitas and access to the reserve are independent services: we do n
 
 msgid "¿Puedo llamar por teléfono?"
 msgstr "Can I call by phone?"
+
+msgid "1 noche"
+msgstr "1 night"
+
+msgid "2 noches con guía"
+msgstr "2 nights with guide"
+
+msgid "3 noches"
+msgstr "3 nights"
+
+msgid "Abrir Nequi"
+msgstr "Open Nequi"
+
+msgid "Abrir PayPal"
+msgstr "Open PayPal"
+
+msgid "Al llegar pagas el resto"
+msgstr "Pay the rest on arrival"
+
+msgid "Brujitas y entrada: independientes"
+msgstr "Brujitas and entrance: independent"
+
+msgid "Calcula tu viaje"
+msgstr "Work out your trip"
+
+msgid "Calcular mi viaje"
+msgstr "Work out my trip"
+
+msgid "Charcos naturales"
+msgstr "Natural pools"
+
+msgid "Con chaleco salvavidas y flotador"
+msgstr "With life jacket and tube"
+
+msgid "Consigna el anticipo"
+msgstr "Pay the deposit"
+
+msgid "Copiado"
+msgstr "Copied"
+
+msgid "Copiar cuenta"
+msgstr "Copy account"
+
+msgid "Copiar número"
+msgstr "Copy number"
+
+msgid "El anticipo no se devuelve, pero sirve para otra fecha si avisas antes. Paga solo a estas cuentas."
+msgstr "The deposit is not refunded, but you can use it for another date if you tell us in advance. Pay only to these accounts."
+
+msgid "Elige tu plan y mira cuánto cuesta, cuánto consignas y qué pagas al llegar."
+msgstr "Choose your plan and see the cost, the deposit and what you pay on arrival."
+
+msgid "Elige un ejemplo o arma tu plan."
+msgstr "Pick an example or build your own plan."
+
+msgid "En Nequi: Envía, pega el número y escribe el valor. Luego manda el comprobante por WhatsApp."
+msgstr "In Nequi: choose Envía (send), paste the number and enter the amount. Then send the receipt on WhatsApp."
+
+msgid "Entrada y brujita ida y vuelta"
+msgstr "Entrance and round-trip brujita"
+
+msgid "Enviar mi plan por WhatsApp"
+msgstr "Send my plan on WhatsApp"
+
+msgid "Envía"
+msgstr "Send"
+
+msgid "Hospedaje con 3 comidas"
+msgstr "Lodging with 3 meals"
+
+msgid "Hospedaje, comidas y guía, con gente de la comunidad."
+msgstr "Lodging, meals and a guide, with people from the community."
+
+msgid "Ida y vuelta por persona, con seguro"
+msgstr "Round trip per person, insurance included"
+
+msgid "Incluye desayuno, almuerzo y cena"
+msgstr "Breakfast, lunch and dinner included"
+
+msgid "La entrada y la brujita las pagas aparte, a cada servicio:"
+msgstr "You pay the entrance and the brujita separately, to each service:"
+
+msgid "Llega a Zaragoza o a Córdoba, toma la brujita y paga la entrada al llegar."
+msgstr "Get to Zaragoza or Córdoba, take the brujita and pay the entrance on arrival."
+
+msgid "Lo que pagas aparte"
+msgstr "What you pay separately"
+
+msgid "Lo que todos preguntan"
+msgstr "What everyone asks"
+
+msgid "Lo que vas a encontrar"
+msgstr "What you will find"
+
+msgid "Nadar en ríos cristalinos, bajar el río en flotador, caminar a cascadas, ver aves y ranas y probar la cocina del Pacífico."
+msgstr "Swim in crystal-clear rivers, float down the river on a tube, hike to waterfalls, spot birds and frogs, and try Pacific cooking."
+
+msgid "No los manejamos ni los reservamos nosotros. Se pagan allá."
+msgstr "We do not run or book them. You pay there."
+
+msgid "No tienes que reservar ni escribirnos"
+msgstr "No need to book or write to us"
+
+msgid "Paquetes: directo con los locales"
+msgstr "Packages: directly with locals"
+
+msgid "Pasadía con guía"
+msgstr "Day trip with guide"
+
+msgid "Pasadía: $35.000 por persona, con entrada y brujita ida y vuelta. Dormir con 3 comidas: $140.000 por persona por noche. Salida con guía, chaleco y flotador: $75.000 por persona."
+msgstr "Day trip: $35,000 per person, with entrance and round-trip brujita. Overnight stay with 3 meals: $140,000 per person per night. Guided outing with life jacket and tube: $75,000 per person."
+
+msgid "Pausar fotos"
+msgstr "Pause photos"
+
+msgid "Por comida, si vienes sin paquete"
+msgstr "Per meal, if you come without a package"
+
+msgid "Prefiero pagar con PayPal"
+msgstr "I prefer to pay with PayPal"
+
+msgid "Pregunta si hay cupo"
+msgstr "Ask if there is space"
+
+msgid "Qué debes hacer"
+msgstr "What to do"
+
+msgid "Reanudar fotos"
+msgstr "Resume photos"
+
+msgid "Ríos cristalinos, selva y un palenque que te recibe, a 2,5 horas de Cali."
+msgstr "Crystal-clear rivers, rainforest and a palenque that welcomes you, 2.5 hours from Cali."
+
+msgid "Salida con guía"
+msgstr "Guided outing"
+
+msgid "Son servicios independientes: no los manejamos ni los reservamos nosotros."
+msgstr "These are independent services: we do not run or book them."
+
+msgid "Son unas 2,5 horas por la vía Cali–Buenaventura hasta Zaragoza o Córdoba. Allí dejas el carro y tomas la brujita: 15 a 20 minutos por la selva."
+msgstr "It is about 2.5 hours on the Cali–Buenaventura road to Zaragoza or Córdoba. Leave your car there and take the brujita: 15 to 20 minutes through the jungle."
+
+msgid "Traje de baño, zapatos para agua, gorra, manga larga, toalla y efectivo: no hay cajeros. Deja en casa mascotas, parlantes grandes, protector solar y repelente: contaminan el río."
+msgstr "Swimsuit, water shoes, cap, long sleeves, towel and cash: there are no ATMs. Leave pets and large speakers at home, and also sunscreen and repellent: they pollute the river."
+
+msgid "Tu plan ya va escrito en el mensaje."
+msgstr "Your plan is already written in the message."
+
+msgid "Tu viaje completo"
+msgstr "Your whole trip"
+
+msgid "Una noche menos"
+msgstr "One night less"
+
+msgid "Una noche más"
+msgstr "One more night"
+
+msgid "Una pequeña comunidad afrodescendiente que vive junto al río. Los palenques son pueblos libres fundados por africanos que escaparon de la esclavitud."
+msgstr "A small Afro-descendant community living beside the river. Palenques are free villages founded by Africans who escaped slavery."
+
+msgid "Una persona menos"
+msgstr "One person less"
+
+msgid "Una persona más"
+msgstr "One more person"
+
+msgid "Ver tabla de precios y anticipos por persona"
+msgstr "See the table of prices and deposits per person"
+
+msgid "a esta cuenta:"
+msgstr "to this account:"
+
+msgid "noche"
+msgstr "night"
+
+msgid "noches"
+msgstr "nights"
+
+msgid "persona"
+msgstr "person"
+
+msgid "personas"
+msgstr "people"
+
+msgid "¿Cuánto cuesta la brujita y funciona todos los días?"
+msgstr "How much is the brujita, and does it run every day?"
+
+msgid "$12.500 por trayecto, $25.000 ida y vuelta con seguro. Va normalmente de 6am a 6pm, pero es de operadores independientes: algún día puede no haber servicio."
+msgstr "$12,500 each way, $25,000 round trip with insurance. It normally runs from 6am to 6pm, but it belongs to independent operators: some days there may be no service."

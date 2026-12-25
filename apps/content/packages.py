@@ -17,6 +17,8 @@ PAYPAL_FEE = 3500
 NIGHT = {"price": 140000, "deposit": 20000}
 GUIDE = {"price": 75000, "deposit": 5000}
 MAX_NIGHTS = 15
+# Independent services, per person: entrance $10.000 + brujita both ways $25.000. Never part of the deposit.
+LOCAL_COSTS = 35000
 
 # id -> (name, sleeps there, has guide)
 PACKAGES = {
@@ -37,6 +39,16 @@ def quote(package, nights, people=1):
     total = (nights * NIGHT["price"] + guide * GUIDE["price"]) * people
     deposit = (nights * NIGHT["deposit"] + guide * GUIDE["deposit"]) * people
     return {"total": total, "deposit": deposit, "balance": total - deposit}
+
+
+def trip(people, nights, guide):
+    """Whole trip for the calculator, in COP. Same rules as trip() in static/js/calculator.js."""
+    stay, tour = nights * NIGHT["price"] * people, guide * GUIDE["price"] * people
+    deposit = (nights * NIGHT["deposit"] + guide * GUIDE["deposit"]) * people
+    local = LOCAL_COSTS * people
+    total = stay + tour + local
+    return {"stay": stay, "guide": tour, "local": local, "trip": total, "each": total // people,
+            "deposit": deposit, "paypal": deposit + PAYPAL_FEE, "balance": stay + tour - deposit}
 
 
 def package_for(services, nights):

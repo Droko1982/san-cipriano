@@ -4771,3 +4771,192 @@ msgstr "Die Brujitas und der Zugang zum Reservat sind unabhängige Dienste: Wir 
 
 msgid "¿Puedo llamar por teléfono?"
 msgstr "Kann ich anrufen?"
+
+msgid "1 noche"
+msgstr "1 Nacht"
+
+msgid "2 noches con guía"
+msgstr "2 Nächte mit Guide"
+
+msgid "3 noches"
+msgstr "3 Nächte"
+
+msgid "Abrir Nequi"
+msgstr "Nequi öffnen"
+
+msgid "Abrir PayPal"
+msgstr "PayPal öffnen"
+
+msgid "Al llegar pagas el resto"
+msgstr "Den Rest bei Ankunft bezahlen"
+
+msgid "Brujitas y entrada: independientes"
+msgstr "Brujitas und Eintritt: unabhängig"
+
+msgid "Calcula tu viaje"
+msgstr "Berechnen Sie Ihre Reise"
+
+msgid "Calcular mi viaje"
+msgstr "Meine Reise berechnen"
+
+msgid "Charcos naturales"
+msgstr "Natürliche Becken"
+
+msgid "Con chaleco salvavidas y flotador"
+msgstr "Mit Schwimmweste und Schwimmreifen"
+
+msgid "Consigna el anticipo"
+msgstr "Anzahlung überweisen"
+
+msgid "Copiado"
+msgstr "Kopiert"
+
+msgid "Copiar cuenta"
+msgstr "Konto kopieren"
+
+msgid "Copiar número"
+msgstr "Nummer kopieren"
+
+msgid "El anticipo no se devuelve, pero sirve para otra fecha si avisas antes. Paga solo a estas cuentas."
+msgstr "Die Anzahlung wird nicht erstattet, gilt aber für ein anderes Datum, wenn Sie vorher Bescheid geben. Zahlen Sie nur auf diese Konten."
+
+msgid "Elige tu plan y mira cuánto cuesta, cuánto consignas y qué pagas al llegar."
+msgstr "Wählen Sie Ihren Plan und sehen Sie Preis, Anzahlung und was Sie bei der Ankunft zahlen."
+
+msgid "Elige un ejemplo o arma tu plan."
+msgstr "Wählen Sie ein Beispiel oder stellen Sie Ihren Plan zusammen."
+
+msgid "En Nequi: Envía, pega el número y escribe el valor. Luego manda el comprobante por WhatsApp."
+msgstr "In Nequi: Envía (senden) wählen, Nummer einfügen und Betrag eingeben. Danach den Beleg per WhatsApp schicken."
+
+msgid "Entrada y brujita ida y vuelta"
+msgstr "Eintritt und Brujita hin und zurück"
+
+msgid "Enviar mi plan por WhatsApp"
+msgstr "Meinen Plan per WhatsApp senden"
+
+msgid "Envía"
+msgstr "Senden Sie"
+
+msgid "Hospedaje con 3 comidas"
+msgstr "Unterkunft mit 3 Mahlzeiten"
+
+msgid "Hospedaje, comidas y guía, con gente de la comunidad."
+msgstr "Unterkunft, Mahlzeiten und Guide, mit Menschen aus der Gemeinschaft."
+
+msgid "Ida y vuelta por persona, con seguro"
+msgstr "Hin und zurück pro Person, mit Versicherung"
+
+msgid "Incluye desayuno, almuerzo y cena"
+msgstr "Frühstück, Mittag- und Abendessen inklusive"
+
+msgid "La entrada y la brujita las pagas aparte, a cada servicio:"
+msgstr "Eintritt und Brujita zahlen Sie separat, direkt beim jeweiligen Anbieter:"
+
+msgid "Llega a Zaragoza o a Córdoba, toma la brujita y paga la entrada al llegar."
+msgstr "Fahren Sie nach Zaragoza oder Córdoba, nehmen Sie die Brujita und zahlen Sie den Eintritt bei der Ankunft."
+
+msgid "Lo que pagas aparte"
+msgstr "Was Sie separat bezahlen"
+
+msgid "Lo que todos preguntan"
+msgstr "Was alle fragen"
+
+msgid "Lo que vas a encontrar"
+msgstr "Was Sie erwartet"
+
+msgid "Nadar en ríos cristalinos, bajar el río en flotador, caminar a cascadas, ver aves y ranas y probar la cocina del Pacífico."
+msgstr "In kristallklaren Flüssen schwimmen, im Schwimmreifen den Fluss hinuntertreiben, zu Wasserfällen wandern, Vögel und Frösche beobachten und die Pazifikküche probieren."
+
+msgid "No los manejamos ni los reservamos nosotros. Se pagan allá."
+msgstr "Wir betreiben und buchen sie nicht. Bezahlt wird vor Ort."
+
+msgid "No tienes que reservar ni escribirnos"
+msgstr "Sie müssen weder buchen noch uns schreiben"
+
+msgid "Paquetes: directo con los locales"
+msgstr "Pakete: direkt bei den Einheimischen"
+
+msgid "Pasadía con guía"
+msgstr "Tagesausflug mit Guide"
+
+msgid "Pasadía: $35.000 por persona, con entrada y brujita ida y vuelta. Dormir con 3 comidas: $140.000 por persona por noche. Salida con guía, chaleco y flotador: $75.000 por persona."
+msgstr "Tagesausflug: $35.000 pro Person, mit Eintritt und Brujita hin und zurück. Übernachtung mit 3 Mahlzeiten: $140.000 pro Person und Nacht. Ausflug mit Guide, Schwimmweste und Schwimmreifen: $75.000 pro Person."
+
+msgid "Pausar fotos"
+msgstr "Fotos anhalten"
+
+msgid "Por comida, si vienes sin paquete"
+msgstr "Pro Mahlzeit, ohne Paket"
+
+msgid "Prefiero pagar con PayPal"
+msgstr "Ich zahle lieber mit PayPal"
+
+msgid "Pregunta si hay cupo"
+msgstr "Fragen Sie, ob Plätze frei sind"
+
+msgid "Qué debes hacer"
+msgstr "Was Sie tun müssen"
+
+msgid "Reanudar fotos"
+msgstr "Fotos fortsetzen"
+
+msgid "Ríos cristalinos, selva y un palenque que te recibe, a 2,5 horas de Cali."
+msgstr "Kristallklare Flüsse, Regenwald und ein Palenque, das Sie willkommen heißt, 2,5 Stunden von Cali."
+
+msgid "Salida con guía"
+msgstr "Geführter Ausflug"
+
+msgid "Son servicios independientes: no los manejamos ni los reservamos nosotros."
+msgstr "Das sind unabhängige Dienste: Wir betreiben und buchen sie nicht."
+
+msgid "Son unas 2,5 horas por la vía Cali–Buenaventura hasta Zaragoza o Córdoba. Allí dejas el carro y tomas la brujita: 15 a 20 minutos por la selva."
+msgstr "Etwa 2,5 Stunden auf der Straße Cali–Buenaventura bis Zaragoza oder Córdoba. Dort lassen Sie das Auto stehen und nehmen die Brujita: 15 bis 20 Minuten durch den Dschungel."
+
+msgid "Traje de baño, zapatos para agua, gorra, manga larga, toalla y efectivo: no hay cajeros. Deja en casa mascotas, parlantes grandes, protector solar y repelente: contaminan el río."
+msgstr "Badesachen, Wasserschuhe, Kappe, lange Ärmel, Handtuch und Bargeld: Es gibt keine Geldautomaten. Haustiere und große Lautsprecher bleiben zu Hause, ebenso Sonnencreme und Insektenschutz: Sie verschmutzen den Fluss."
+
+msgid "Tu plan ya va escrito en el mensaje."
+msgstr "Ihr Plan steht schon in der Nachricht."
+
+msgid "Tu viaje completo"
+msgstr "Ihre gesamte Reise"
+
+msgid "Una noche menos"
+msgstr "Eine Nacht weniger"
+
+msgid "Una noche más"
+msgstr "Eine Nacht mehr"
+
+msgid "Una pequeña comunidad afrodescendiente que vive junto al río. Los palenques son pueblos libres fundados por africanos que escaparon de la esclavitud."
+msgstr "Eine kleine afrokolumbianische Gemeinschaft, die am Fluss lebt. Palenques sind freie Dörfer, gegründet von Afrikanern, die der Sklaverei entkamen."
+
+msgid "Una persona menos"
+msgstr "Eine Person weniger"
+
+msgid "Una persona más"
+msgstr "Eine Person mehr"
+
+msgid "Ver tabla de precios y anticipos por persona"
+msgstr "Tabelle mit Preisen und Anzahlungen pro Person ansehen"
+
+msgid "a esta cuenta:"
+msgstr "an dieses Konto:"
+
+msgid "noche"
+msgstr "Nacht"
+
+msgid "noches"
+msgstr "Nächte"
+
+msgid "persona"
+msgstr "Person"
+
+msgid "personas"
+msgstr "Personen"
+
+msgid "¿Cuánto cuesta la brujita y funciona todos los días?"
+msgstr "Was kostet die Brujita und fährt sie jeden Tag?"
+
+msgid "$12.500 por trayecto, $25.000 ida y vuelta con seguro. Va normalmente de 6am a 6pm, pero es de operadores independientes: algún día puede no haber servicio."
+msgstr "$12.500 pro Strecke, $25.000 hin und zurück mit Versicherung. Sie fährt normalerweise von 6 bis 18 Uhr, gehört aber unabhängigen Betreibern: An manchen Tagen fährt sie eventuell nicht."

@@ -582,3 +582,23 @@ PRICE_LIST = [
     {"name": _("Parqueadero"), "price": "$15.000", "low": 15000, "high": None,
      "note": _("Promedio por vehículo; día y noche se cobran por separado")},
 ]
+
+# Home page: short answers. The first three are repeated in its FAQPage data.
+HOME_ANSWERS = [
+    (_("¿Cómo llegar a San Cipriano desde Cali?"), _(
+        "Son unas 2,5 horas por la vía Cali–Buenaventura hasta Zaragoza o Córdoba. Allí dejas el carro "
+        "y tomas la brujita: 15 a 20 minutos por la selva."), "guides:how_to_get", "images/gallery/entrada-bienvenidos.jpg"),
+    (_("¿Cuánto cuesta visitar San Cipriano?"), _(
+        "Pasadía: $35.000 por persona, con entrada y brujita ida y vuelta. Dormir con 3 comidas: $140.000 "
+        "por persona por noche. Salida con guía, chaleco y flotador: $75.000 por persona."), "guides:prices", "images/gallery/alimentacion.jpg"),
+    (_("¿Qué hacer en San Cipriano?"), _(
+        "Nadar en ríos cristalinos, bajar el río en flotador, caminar a cascadas, ver aves y ranas y "
+        "probar la cocina del Pacífico."), "guides:things_to_do", "images/gallery/cascada.jpg"),
+    (_("¿Cuánto cuesta la brujita y funciona todos los días?"), _(
+        "$12.500 por trayecto, $25.000 ida y vuelta con seguro. Va normalmente de 6am a 6pm, pero es de "
+        "operadores independientes: algún día puede no haber servicio."), "guides:brujitas", "images/gallery/brujita-operador.jpg"),
+    (*PARKING_FAQ, "guides:how_to_get", "images/gallery/parqueadero.jpg"),
+    (_("¿Qué debo llevar?"), _(
+        "Traje de baño, zapatos para agua, gorra, manga larga, toalla y efectivo: no hay cajeros. Deja en "
+        "casa mascotas, parlantes grandes, protector solar y repelente: contaminan el río."), "guides:what_to_bring", "images/gallery/flotadores.jpg"),
+]

@@ -1,0 +1,114 @@
+{% load i18n assistant %}
+{% comment %}
+Trip calculator: the one place with package prices, deposit and what to do next (home, services, prices, help).
+Numbers come from apps/content/packages.py; static/js/calculator.js updates them. Without JavaScript the
+example (2 people, 2 nights, guide) stays visible. Rendered by {% templatetag openblock %} calculator {% templatetag closeblock %}.
+{% endcomment %}
+<div id="calculadora" data-calc class="scroll-mt-24 bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden text-gray-700">
+    <div class="grid lg:grid-cols-5">
+        <!-- What they want -->
+        <div class="lg:col-span-2 p-5 md:p-8">
+            <h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900">{% trans "Calcula tu viaje" %}</h2>
+            <p class="mt-1 mb-5">{% trans "Elige un ejemplo o arma tu plan." %}</p>
+
+            <div class="flex flex-wrap gap-2 mb-6" data-calc-js hidden>
+                {% for nights, guide, label in examples %}
+                <button type="button" data-calc-example="{{ nights }},{{ guide }}" aria-pressed="false"
+                        class="calc-chip px-3 py-2 rounded-full border border-selva-300 text-selva-700 text-sm font-semibold">{{ label }}</button>
+                {% endfor %}
+            </div>
+
+            <div class="flex items-center justify-between gap-4 py-3 border-t border-gray-200">
+                <p id="calc-people-label" class="font-semibold text-gray-900">{% trans "Personas" %}</p>
+                <div class="flex items-center gap-3" role="group" aria-labelledby="calc-people-label">
+                    <button type="button" data-calc-step="people,-1" data-calc-js hidden class="w-11 h-11 rounded-full bg-selva-100 text-selva-900 text-2xl font-bold leading-none" aria-label="{% trans 'Una persona menos' %}">−</button>
+                    <output data-calc-out="people" class="w-8 text-center text-xl font-bold text-gray-900">2</output>
+                    <button type="button" data-calc-step="people,1" data-calc-js hidden class="w-11 h-11 rounded-full bg-selva-100 text-selva-900 text-2xl font-bold leading-none" aria-label="{% trans 'Una persona más' %}">+</button>
+                </div>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-3 border-t border-gray-200">
+                <div>
+                    <p id="calc-nights-label" class="font-semibold text-gray-900">{% trans "Noches" %}</p>
+                    <p class="text-sm">{% trans "Incluye desayuno, almuerzo y cena" %}</p>
+                </div>
+                <div class="flex items-center gap-3" role="group" aria-labelledby="calc-nights-label">
+                    <button type="button" data-calc-step="nights,-1" data-calc-js hidden class="w-11 h-11 rounded-full bg-selva-100 text-selva-900 text-2xl font-bold leading-none" aria-label="{% trans 'Una noche menos' %}">−</button>
+                    <output data-calc-out="nights" class="w-8 text-center text-xl font-bold text-gray-900">2</output>
+                    <button type="button" data-calc-step="nights,1" data-calc-js hidden class="w-11 h-11 rounded-full bg-selva-100 text-selva-900 text-2xl font-bold leading-none" aria-label="{% trans 'Una noche más' %}">+</button>
+                </div>
+            </div>
+            <label class="flex items-center justify-between gap-4 py-3 border-t border-gray-200 cursor-pointer">
+                <span>
+                    <span class="block font-semibold text-gray-900">{% trans "Salida con guía" %}</span>
+                    <span class="block text-sm">{% trans "Con chaleco salvavidas y flotador" %}</span>
+                </span>
+                <input type="checkbox" data-calc-guide checked class="w-7 h-7 flex-shrink-0" style="accent-color:#16a34a">
+            </label>
+        </div>
+
+        <!-- What it costs -->
+        <div class="lg:col-span-3 bg-selva-50 p-5 md:p-8">
+            <div aria-live="polite">
+                <p class="font-semibold">{% trans "Tu viaje completo" %}</p>
+                <p class="text-4xl md:text-5xl font-bold text-gray-900"><span data-calc-out="trip">{{ q.trip }}</span> <span class="text-base font-normal">COP</span></p>
+                <p class="mb-4"><span data-calc-out="each">{{ q.each }}</span> {% trans "por persona" %}</p>
+            </div>
+            <dl class="text-sm md:text-base">
+                <div data-calc-row="stay" class="flex justify-between gap-4 py-1.5"><dt>{% trans "Hospedaje con 3 comidas" %} <span class="block text-sm text-gray-600" data-calc-out="stayDetail">{{ q.stay_detail }}</span></dt><dd class="font-semibold text-gray-900" data-calc-out="stay">{{ q.stay }}</dd></div>
+                <div data-calc-row="guide" class="flex justify-between gap-4 py-1.5"><dt>{% trans "Salida con guía" %} <span class="block text-sm text-gray-600" data-calc-out="guideDetail">{{ q.guide_detail }}</span></dt><dd class="font-semibold text-gray-900" data-calc-out="guide">{{ q.guide }}</dd></div>
+                <div class="flex justify-between gap-4 py-1.5"><dt>{% trans "Entrada y brujita ida y vuelta" %} <span class="block text-sm text-gray-600" data-calc-out="localDetail">{{ q.local_detail }}</span></dt><dd class="font-semibold text-gray-900" data-calc-out="local">{{ q.local }}</dd></div>
+            </dl>
+
+        </div>
+    </div>
+
+    <!-- What to do next -->
+    <div class="border-t border-gray-200 bg-selva-50 lg:bg-white px-5 md:px-8 pb-6 lg:pt-6">
+            <h3 class="font-display text-xl md:text-2xl font-bold text-gray-900 mb-3">{% trans "Qué debes hacer" %}</h3>
+
+            <!-- With a package -->
+            <ol data-calc-view="package" class="grid lg:grid-cols-3 gap-3 lg:gap-4">
+                <li class="bg-white lg:bg-selva-50 rounded-2xl p-4">
+                    <p class="font-bold text-gray-900">1. {% trans "Pregunta si hay cupo" %}</p>
+                    <p class="mb-3">{% trans "Tu plan ya va escrito en el mensaje." %}</p>
+                    <a href="{% url 'visitors:inquiry_form' %}" data-wa-open data-calc-wa data-wa-plan="stay_guide" data-wa-people="2" data-wa-nights="2"
+                       class="flex items-center justify-center gap-2 px-5 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition-colors">
+                        {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %} {% trans "Enviar mi plan por WhatsApp" %}
+                    </a>
+                </li>
+                <li class="bg-white lg:bg-selva-50 rounded-2xl p-4">
+                    <p class="font-bold text-gray-900 flex justify-between gap-3"><span>2. {% trans "Consigna el anticipo" %}</span> <span class="text-selva-700 text-lg" data-calc-out="deposit">{{ q.deposit }}</span></p>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-2">
+                        <p class="text-gray-900">Nequi <strong class="text-xl whitespace-nowrap">{{ nequi_number }}</strong></p>
+                        <button type="button" data-copy="{{ nequi_digits }}" data-calc-js hidden class="px-4 py-2 rounded-xl border-2 border-selva-600 text-selva-700 font-bold">{% trans "Copiar número" %}</button>
+                        <a data-nequi-app hidden href="https://www.nequi.com.co/" class="px-4 py-2 font-bold text-selva-700 underline">{% trans "Abrir Nequi" %}</a>
+                    </div>
+                    <p class="text-sm mt-2">{% trans "En Nequi: Envía, pega el número y escribe el valor. Luego manda el comprobante por WhatsApp." %}</p>
+                    <details class="mt-2">
+                        <summary class="cursor-pointer font-semibold text-selva-700">{% trans "Prefiero pagar con PayPal" %} (+$3.500)</summary>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-2">
+                            <p class="w-full">{% trans "Envía" %} <strong class="text-gray-900" data-calc-out="paypal">{{ q.paypal }}</strong> {% trans "a esta cuenta:" %} <strong class="text-gray-900 inline-block">{{ paypal_email }}</strong></p>
+                            <button type="button" data-copy="{{ paypal_email }}" data-calc-js hidden class="px-4 py-2 rounded-xl border-2 border-selva-600 text-selva-700 font-bold">{% trans "Copiar cuenta" %}</button>
+                            <a href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener" class="px-4 py-2 font-bold text-selva-700 underline">{% trans "Abrir PayPal" %}</a>
+                        </div>
+                    </details>
+                </li>
+                <li class="bg-white lg:bg-selva-50 rounded-2xl p-4">
+                    <p class="font-bold text-gray-900 flex justify-between gap-3"><span>3. {% trans "Al llegar pagas el resto" %}</span> <span class="text-lg" data-calc-out="balance">{{ q.balance }}</span></p>
+                    <p>{% trans "La entrada y la brujita las pagas aparte, a cada servicio:" %} <strong class="text-gray-900" data-calc-out="local">{{ q.local }}</strong></p>
+                </li>
+            </ol>
+            <!-- Day trip on their own: nothing to book -->
+            <div data-calc-view="daytrip" hidden class="bg-white lg:bg-selva-50 rounded-2xl p-4">
+                <p class="font-bold text-gray-900">{% trans "No tienes que reservar ni escribirnos" %}</p>
+                <p class="mb-3">{% trans "Llega a Zaragoza o a Córdoba, toma la brujita y paga la entrada al llegar." %}</p>
+                <a href="{% url 'guides:how_to_get' %}" class="font-bold underline text-selva-700">{% trans "Cómo llegar" %} →</a>
+            </div>
+            <p data-calc-view="package" class="text-sm mt-4">{% trans "El anticipo no se devuelve, pero sirve para otra fecha si avisas antes. Paga solo a estas cuentas." %}</p>
+    </div>
+    <details class="border-t border-gray-200 px-5 md:px-8 py-4">
+        <summary class="cursor-pointer font-semibold text-selva-700">{% trans "Ver tabla de precios y anticipos por persona" %}</summary>
+        {% deposit_table %}
+    </details>
+</div>
+<script src="{{ calculator_js }}" defer></script>
