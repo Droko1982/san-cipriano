@@ -56,6 +56,17 @@ EXPECTED_TOPICS = {
     "price per night": "stay",
     "does it run every day": "brujita_hours",
     "wo kann ich parken": "parking",
+    "está abierto hoy?": "open",
+    "a qué hora cierra el parque": "open",
+    "abren el 25 de diciembre": "open",
+    "are you open today": "open",
+    "ist heute geöffnet": "open",
+    "es un parque natural?": "palenque",
+    "qué es un palenque": "palenque",
+    "quién maneja las brujitas": "who_runs",
+    "puedo reservar la brujita con ustedes": "who_runs",
+    "los puedo llamar": "call",
+    "hay parque para el carro": "parking",
     "xyz qwerty": None,
 }
 
@@ -137,6 +148,15 @@ class SiteTests(TestCase):
                 html = response.content.decode()
                 self.assertIsNone(re.search(r'href="https://(wa\.me|api\.whatsapp)', html), prefix + page)
                 self.assertIn('id="assistant-form"', html, prefix + page)
+
+    def test_always_open_and_assistant_first(self):
+        for page in ("/", "/ayuda/", "/contenido/preguntas/"):
+            html = self.client.get(page).content.decode()
+            self.assertIn("siempre está abierto", html, page)
+            self.assertIn("Es un palenque", html, page)
+            self.assertIn("data-ask-open", html, page)
+        self.assertNotIn("06:00-18:00", html)
+        self.assertContains(self.client.get("/contenido/contacto/"), "escribe antes de llamar")
 
     def test_assistant_answers(self):
         node = shutil.which("node")

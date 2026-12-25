@@ -229,6 +229,23 @@
         open('form', el);
     });
 
+    // Buttons that send visitors to the assistant instead of WhatsApp
+    document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-ask-open]');
+        if (!el) return;
+        e.preventDefault();
+        open('chat', el);
+    });
+
+    // Answers the question while it is being written. Availability is left out: only the community knows it.
+    function showKnown() {
+        var known = question.value === data.text.bookRequest ? null : findTopic(question.value, data.topics);
+        if (known && (known.id === 'advance' || known.id === 'book')) known = null;
+        $('wa-known').hidden = !known;
+        $('wa-known-text').textContent = known ? known.a : '';
+    }
+    question.addEventListener('input', showKnown);
+
     // Shows only what the chosen package needs, and what has to be paid.
     function packageChanged() {
         var p = data.packages[pack.value];
@@ -242,6 +259,7 @@
         else if (nightsField.value === '0') nightsField.value = '';
         if (p && !question.value) question.value = data.text.bookRequest;
         else if (!p && question.value === data.text.bookRequest) question.value = '';
+        showKnown();
         showQuote();
     }
 

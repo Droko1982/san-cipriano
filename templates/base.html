@@ -176,7 +176,7 @@
             "longitude": "-76.8833"
         },
         "hasMap": "https://www.google.com/maps?q=3.8167,-76.8833",
-        "openingHours": "Mo-Su 06:00-18:00",
+        "openingHours": "Mo-Su 00:00-23:59",
         "priceRange": "$10.000 - $140.000 COP",
         "paymentAccepted": ["Cash", "Bank Transfer"],
         "currenciesAccepted": "COP",
@@ -569,6 +569,8 @@
                             </svg>
                             <a href="{% url 'visitors:inquiry_form' %}" data-wa-open class="hover:text-white transition-colors">{% trans "Escribir por WhatsApp" %}</a>
                         </li>
+                        <li>{% include "includes/_ask_button.html" with class="hover:text-white transition-colors" %}</li>
+                        <li class="text-sm">{% trans "Por favor escribe antes de llamar: un mensaje de texto o una nota de voz es la forma más fácil y rápida de contactarnos." %}</li>
                     </ul>
                 </div>
             </div>

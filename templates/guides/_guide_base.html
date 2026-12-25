@@ -73,10 +73,7 @@ apps/content/guides.py (context var "guide"); each guide fills {% block guide_bo
                 {% include "includes/_whatsapp_icon.html" %}
                 {% trans "Cotizar por WhatsApp" %}
             </a>
-            <a href="{% url 'visitors:inquiry_form' %}"
-               class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white text-lg font-semibold rounded-xl border border-white/30 transition-all">
-                {% trans "Planifica tu Visita" %}
-            </a>
+            {% include "includes/_ask_button.html" with class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white text-lg font-semibold rounded-xl border border-white/30 transition-all" %}
         </div>
     </div>
 </section>

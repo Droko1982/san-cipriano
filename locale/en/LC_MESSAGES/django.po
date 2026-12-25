@@ -4547,3 +4547,72 @@ msgstr "In Zaragoza or at the Córdoba station, on the Cali–Buenaventura road.
 
 msgid "Sí. San Cipriano está en zona rural del municipio de Buenaventura, Valle del Cauca. Se llega desde Córdoba o Zaragoza, sobre la vía Cali–Buenaventura, tomando la brujita."
 msgstr "Yes. San Cipriano is in the rural area of the municipality of Buenaventura, Valle del Cauca. You get there from Córdoba or Zaragoza, on the Cali–Buenaventura road, by brujita."
+
+msgid "También salen brujitas desde Zaragoza, donde también puedes parquear: el viaje tarda casi lo mismo y salen casi con la misma frecuencia."
+msgstr "Brujitas also leave from Zaragoza, where you can park too: the ride takes almost the same time and they leave almost as often."
+
+msgid "En Zaragoza o en la estación de Córdoba, sobre la vía Cali–Buenaventura. El viaje hasta San Cipriano dura entre 15 y 20 minutos desde Córdoba, y casi lo mismo desde Zaragoza. Salen casi con la misma frecuencia."
+msgstr "In Zaragoza or at the Córdoba station, on the Cali–Buenaventura road. The ride to San Cipriano takes 15 to 20 minutes from Córdoba, and almost the same from Zaragoza. They leave almost equally often."
+
+msgid "Entre 15 y 20 minutos desde la estación de Córdoba hasta San Cipriano. Desde Zaragoza tarda casi lo mismo."
+msgstr "15 to 20 minutes from the Córdoba station to San Cipriano. From Zaragoza it takes almost the same."
+
+msgid "Siempre abierto"
+msgstr "Always open"
+
+msgid "Preguntar al asistente"
+msgstr "Ask the assistant"
+
+msgid "San Cipriano siempre está abierto"
+msgstr "San Cipriano is always open"
+
+msgid "Es un palenque, no un parque"
+msgstr "It is a palenque, not a park"
+
+msgid "San Cipriano no es un parque que abre y cierra. Es un palenque: una pequeña comunidad afrodescendiente que vive junto al río. Los palenques son pueblos libres fundados por africanos que escaparon de la esclavitud. Cuando vienes, visitas el lugar donde vive su gente."
+msgstr "San Cipriano is not a park that opens and closes. It is a palenque: a small Afro-descendant community living beside the river. Palenques are free villages founded by Africans who escaped slavery. When you come, you are visiting the place where its people live."
+
+msgid "Brujitas y entrada: servicios independientes"
+msgstr "Brujitas and entrance: independent services"
+
+msgid "Las brujitas y el acceso a la reserva son servicios independientes. No los manejamos ni los reservamos nosotros, y se pagan allá directamente."
+msgstr "The brujitas and access to the reserve are independent services. We do not run or book them, and you pay for them there directly."
+
+msgid "Nuestros paquetes: directo con los locales"
+msgstr "Our packages: directly with locals"
+
+msgid "Hospedaje con comidas y salidas con guía. Los reservas directamente con gente de la comunidad."
+msgstr "Lodging with meals and guided outings. You book them directly with people from the community."
+
+msgid "¿Tienes una duda? El asistente te responde al instante y a cualquier hora: precios, brujitas, parqueadero, cómo llegar y más."
+msgstr "Have a question? The assistant answers instantly, at any time: prices, brujitas, parking, how to get here and more."
+
+msgid "La entrada a la reserva también es un servicio independiente y se paga al llegar."
+msgstr "Entrance to the reserve is also an independent service and is paid on arrival."
+
+msgid "Por favor escribe antes de llamar: un mensaje de texto o una nota de voz es la forma más fácil y rápida de contactarnos."
+msgstr "Please write before calling: a text message or a voice note is the easiest and fastest way to reach us."
+
+msgid "Respondemos de 7am a 8pm."
+msgstr "We reply from 7am to 8pm."
+
+msgid "Esto ya te lo podemos responder:"
+msgstr "We can already answer this:"
+
+msgid "¿San Cipriano está abierto hoy?"
+msgstr "Is San Cipriano open today?"
+
+msgid "Sí. San Cipriano siempre está abierto: es una comunidad donde vive gente, no un parque que cierra. Lo que puede cambiar es el servicio de las brujitas, que son independientes y normalmente van de 6am a 6pm."
+msgstr "Yes. San Cipriano is always open: it is a community where people live, not a park that closes. What can change is the brujita service, which is independent and normally runs from 6am to 6pm."
+
+msgid "¿San Cipriano es un parque?"
+msgstr "Is San Cipriano a park?"
+
+msgid "¿Quién maneja las brujitas y la entrada a la reserva?"
+msgstr "Who runs the brujitas and the entrance to the reserve?"
+
+msgid "Las brujitas y el acceso a la reserva son servicios independientes: no los manejamos ni los reservamos nosotros. Lo que ofrecemos son los paquetes de hospedaje y de guía, directamente con los locales."
+msgstr "The brujitas and access to the reserve are independent services: we do not run or book them. What we offer are the lodging and guide packages, directly with locals."
+
+msgid "¿Puedo llamar por teléfono?"
+msgstr "Can I call by phone?"

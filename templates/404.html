@@ -23,7 +23,8 @@
             {% trans "Parece que esta página se perdió en la selva. Pero no te preocupes: estamos aquí para ayudarte a encontrar el camino a San Cipriano." %}
         </p>
 
-        <!-- WhatsApp CTA - primary contact -->
+        <!-- Assistant first, then WhatsApp -->
+        <div class="mb-4">{% include "includes/_ask_button.html" %}</div>
         <a href="{% url 'visitors:inquiry_form' %}" data-wa-open
            class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-600 text-white text-lg font-semibold rounded-xl shadow-lg transition-all hover:scale-105 mb-4">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
