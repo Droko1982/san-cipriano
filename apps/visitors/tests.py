@@ -48,6 +48,8 @@ EXPECTED_TOPICS = {
     "cuánto es el anticipo": "deposit",
     "tienen cupo para enero": "advance",
     "hay wifi": "pay",
+    "de dónde salen las brujitas": "brujita_where",
+    "se puede parquear en Zaragoza": "parking",
     "puedo pagar con paypal": "deposit",
     "how much is the brujita": "brujita_price",
     "where can I park": "parking",

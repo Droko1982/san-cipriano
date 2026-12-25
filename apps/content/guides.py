@@ -6,7 +6,8 @@ Facts used here (confirmed by the community, Nov 2026):
 - Brujita Córdoba -> San Cipriano: 15-20 min, $12.500 per one-way trip incl. insurance
   ($25.000 round trip), 6am-6pm
 - Brujitas are independent operators; the service may not run some days
-- Parking: private lots in Zaragoza, by the bridge (not run by the community)
+- Brujitas leave from BOTH Zaragoza and Córdoba (owner, 2026-12-25); travel time from Zaragoza unknown
+- Parking: private lots in Zaragoza, by the bridge, and in Córdoba (not run by the community)
 - Reserve entry: $10.000 per person
 - Lodging + 3 meals: $140.000 per person/night when booked via WhatsApp from the site
 - Community guide with equipment (life jacket + float tube): $75.000 per person
@@ -55,7 +56,8 @@ BRUJITA_DAYS_FAQ = (
 PARKING_FAQ = (
     _("¿Dónde dejo el carro para ir a San Cipriano?"),
     _(
-        "El parqueo es en Zaragoza, junto al puente. Son parqueaderos privados que no controlamos: "
+        "Puedes parquear en Zaragoza, junto al puente, o en Córdoba: de ambos salen brujitas a San "
+        "Cipriano. Son parqueaderos privados que no controlamos: "
         "cada uno fija su precio (en promedio $15.000 por día y $15.000 por noche)."
     ),
 )
@@ -89,8 +91,8 @@ GUIDES = {
             (
                 _("¿Se puede llegar en carro hasta San Cipriano?"),
                 _(
-                    "No. El carro se deja en un parqueadero privado en Zaragoza, junto al puente. El último "
-                    "tramo hasta San Cipriano se hace en brujita, sobre los rieles que atraviesan la selva."
+                    "No. El carro se deja en un parqueadero privado en Zaragoza, junto al puente, o en Córdoba. "
+                    "El último tramo hasta San Cipriano se hace en brujita, sobre los rieles que atraviesan la selva."
                 ),
             ),
             (
@@ -320,15 +322,15 @@ GUIDES = {
                 _("¿San Cipriano queda en Buenaventura?"),
                 _(
                     "Sí. San Cipriano está en zona rural del municipio de Buenaventura, Valle del Cauca. "
-                    "Se llega desde el corregimiento de Córdoba, sobre la vía Cali–Buenaventura, tomando "
+                    "Se llega desde Córdoba o Zaragoza, sobre la vía Cali–Buenaventura, tomando "
                     "la brujita."
                 ),
             ),
             (
                 _("¿Dónde se toma la brujita si vengo de Buenaventura?"),
                 _(
-                    "En la estación de brujitas de Córdoba, sobre la vía Cali–Buenaventura. Desde allí el "
-                    "viaje hasta San Cipriano dura entre 15 y 20 minutos."
+                    "En Zaragoza o en la estación de Córdoba, sobre la vía Cali–Buenaventura. Desde "
+                    "Córdoba el viaje hasta San Cipriano dura entre 15 y 20 minutos."
                 ),
             ),
             (

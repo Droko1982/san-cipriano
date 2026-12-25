@@ -172,7 +172,7 @@ class ServicesView(TemplateView):
             {
                 "icon": "🅿️",
                 "name": _("Parqueadero"),
-                "description": _("Parqueaderos privados en Zaragoza, junto al puente. No los manejamos nosotros."),
+                "description": _("Parqueaderos privados en Zaragoza, junto al puente, y en Córdoba. No los manejamos nosotros."),
             },
             {
                 "icon": "🎫",

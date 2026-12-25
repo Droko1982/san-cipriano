@@ -4563,3 +4563,24 @@ msgstr "Para um bate-volta por conta própria não é preciso nos escrever: aqui
 
 msgid "No tengo esa respuesta. Mira los temas de abajo. Por WhatsApp solo atendemos reservas de los paquetes publicados."
 msgstr "Não tenho essa resposta. Veja os temas abaixo. Pelo WhatsApp só atendemos reservas dos pacotes publicados."
+
+msgid "Puedes parquear en Zaragoza, junto al puente, o en Córdoba: de ambos salen brujitas a San Cipriano. Son parqueaderos privados que no controlamos: cada uno fija su precio (en promedio $15.000 por día y $15.000 por noche)."
+msgstr "Você pode estacionar em Zaragoza, ao lado da ponte, ou em Córdoba: das duas saem brujitas para San Cipriano. São estacionamentos privados que não controlamos: cada um define seu preço (em média $15.000 por dia e $15.000 por noite)."
+
+msgid "También salen brujitas desde Zaragoza, donde también puedes parquear."
+msgstr "Também saem brujitas de Zaragoza, onde você também pode estacionar."
+
+msgid "Dejar el carro en un parqueadero privado en Zaragoza, junto al puente, o en Córdoba"
+msgstr "Deixar o carro em um estacionamento privado em Zaragoza, ao lado da ponte, ou em Córdoba"
+
+msgid "Parqueaderos privados en Zaragoza, junto al puente, y en Córdoba. No los manejamos nosotros."
+msgstr "Estacionamentos privados em Zaragoza, ao lado da ponte, e em Córdoba. Não são administrados por nós."
+
+msgid "No. El carro se deja en un parqueadero privado en Zaragoza, junto al puente, o en Córdoba. El último tramo hasta San Cipriano se hace en brujita, sobre los rieles que atraviesan la selva."
+msgstr "Não. O carro fica em um estacionamento privado em Zaragoza, ao lado da ponte, ou em Córdoba. O último trecho até San Cipriano é feito de brujita, sobre os trilhos que atravessam a selva."
+
+msgid "En Zaragoza o en la estación de Córdoba, sobre la vía Cali–Buenaventura. Desde Córdoba el viaje hasta San Cipriano dura entre 15 y 20 minutos."
+msgstr "Em Zaragoza ou na estação de Córdoba, na estrada Cali–Buenaventura. De Córdoba, a viagem até San Cipriano dura de 15 a 20 minutos."
+
+msgid "Sí. San Cipriano está en zona rural del municipio de Buenaventura, Valle del Cauca. Se llega desde Córdoba o Zaragoza, sobre la vía Cali–Buenaventura, tomando la brujita."
+msgstr "Sim. San Cipriano fica na zona rural do município de Buenaventura, Valle del Cauca. Chega-se a partir de Córdoba ou Zaragoza, na estrada Cali–Buenaventura, de brujita."
