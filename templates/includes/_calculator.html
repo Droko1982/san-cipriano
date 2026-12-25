@@ -2,7 +2,7 @@
 {% comment %}
 Trip calculator: the one place with package prices, deposit and what to do next (home, services, prices, help).
 Numbers come from apps/content/packages.py; static/js/calculator.js updates them. Without JavaScript the
-example (2 people, 2 nights, guide) stays visible. Rendered by {% templatetag openblock %} calculator {% templatetag closeblock %}.
+example (1 person, 2 nights, guide) stays visible. Rendered by {% templatetag openblock %} calculator {% templatetag closeblock %}.
 {% endcomment %}
 <div id="calculadora" data-calc class="scroll-mt-24 bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden text-gray-700">
     <div class="grid lg:grid-cols-5">
@@ -22,7 +22,7 @@ example (2 people, 2 nights, guide) stays visible. Rendered by {% templatetag op
                 <p id="calc-people-label" class="font-semibold text-gray-900">{% trans "Personas" %}</p>
                 <div class="flex items-center gap-3" role="group" aria-labelledby="calc-people-label">
                     <button type="button" data-calc-step="people,-1" data-calc-js hidden class="w-11 h-11 rounded-full bg-selva-100 text-selva-900 text-2xl font-bold leading-none" aria-label="{% trans 'Una persona menos' %}">−</button>
-                    <output data-calc-out="people" class="w-8 text-center text-xl font-bold text-gray-900">2</output>
+                    <output data-calc-out="people" class="w-8 text-center text-xl font-bold text-gray-900">1</output>
                     <button type="button" data-calc-step="people,1" data-calc-js hidden class="w-11 h-11 rounded-full bg-selva-100 text-selva-900 text-2xl font-bold leading-none" aria-label="{% trans 'Una persona más' %}">+</button>
                 </div>
             </div>
@@ -71,7 +71,7 @@ example (2 people, 2 nights, guide) stays visible. Rendered by {% templatetag op
                 <li class="bg-white lg:bg-selva-50 rounded-2xl p-4">
                     <p class="font-bold text-gray-900">1. {% trans "Pregunta si hay cupo" %}</p>
                     <p class="mb-3">{% trans "Tu plan ya va escrito en el mensaje." %}</p>
-                    <a href="{% url 'visitors:inquiry_form' %}" data-wa-open data-calc-wa data-wa-plan="stay_guide" data-wa-people="2" data-wa-nights="2"
+                    <a href="{% url 'visitors:inquiry_form' %}" data-wa-open data-calc-wa data-wa-plan="stay_guide" data-wa-people="1" data-wa-nights="2"
                        class="flex items-center justify-center gap-2 px-5 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition-colors">
                         {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %} {% trans "Enviar mi plan por WhatsApp" %}
                     </a>

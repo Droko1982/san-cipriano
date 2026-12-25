@@ -167,7 +167,8 @@ class SiteTests(TestCase):
         for page in ("/", "/visitantes/servicios/", "/precios-san-cipriano/", "/ayuda/"):
             html = self.client.get(page).content.decode()
             self.assertEqual(html.count('id="calculadora"'), 1, page)
-            self.assertIn("$780.000", html, page)
+            self.assertIn("$390.000", html, page)  # starts with 1 person
+            self.assertIn('data-wa-people="1"', html, page)
             self.assertIn('data-copy="3113111669"', html, page)
         node = shutil.which("node")
         if not node:
