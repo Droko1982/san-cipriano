@@ -16,7 +16,7 @@
     var root = document.querySelector('[data-calc]'), source = document.getElementById('assistant-data');
     if (!root || !source) return;
     var data = JSON.parse(source.textContent), t = data.text;
-    var state = { people: 1, nights: 2, guide: true };
+    var state = { people: 1, nights: 1, guide: true };
     var limits = { people: [1, 100], nights: [0, data.maxNights] };
     var guideBox = root.querySelector('[data-calc-guide]'), wa = root.querySelector('[data-calc-wa]');
     var all = function (selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };

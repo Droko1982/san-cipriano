@@ -41,11 +41,11 @@ def quick_answers():
 
 @register.inclusion_tag("includes/_calculator.html", takes_context=True)
 def calculator(context):
-    """Starts with an example: 1 person, 2 nights and the guided outing."""
-    people, nights = 1, 2
+    """Starts with an example: 1 person, 1 night and the guided outing."""
+    people, nights = 1, 1
     q = {k: cop(v) for k, v in trip(people, nights, 1).items()}
     each = f"{people} {_('persona')}"
-    q["stay_detail"] = f"{cop(NIGHT['price'])} × {nights} {_('noches')} × {each}"
+    q["stay_detail"] = f"{cop(NIGHT['price'])} × {nights} {_('noche')} × {each}"
     q["guide_detail"] = f"{cop(GUIDE['price'])} × {each}"
     q["local_detail"] = f"{cop(LOCAL_COSTS)} × {each}"
     return {
