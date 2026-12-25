@@ -1,11 +1,15 @@
 """Site assistant + mandatory-details WhatsApp form (rendered once, in base.html)."""
 
 from django import template
+from django.templatetags.static import static
 from django.utils import translation
 from django.utils.translation import gettext as _
 
 from apps.content.assistant import DAY_TRIP_ANSWER, get_topics
-from apps.content.packages import GUIDE, MAX_NIGHTS, NEQUI_NUMBER, NIGHT, PACKAGES, PAYPAL_EMAIL, PAYPAL_FEE, deposit_rows
+from apps.content.guides import HOME_ANSWERS
+from apps.content.packages import (
+    GUIDE, LOCAL_COSTS, MAX_NIGHTS, NEQUI_NUMBER, NIGHT, PACKAGES, PAYPAL_EMAIL, PAYPAL_FEE, cop, deposit_rows, trip,
+)
 from apps.visitors.questions import GENERIC_WORDS, MIN_WORDS
 
 register = template.Library()
@@ -23,6 +27,40 @@ def _packages():
 @register.inclusion_tag("includes/_deposit_table.html", takes_context=True)
 def deposit_table(context):
     return {**context.flatten(), "rows": deposit_rows()}
+
+
+@register.simple_tag
+def home_answers():
+    return HOME_ANSWERS[:3]
+
+
+@register.inclusion_tag("includes/_quick_answers.html")
+def quick_answers():
+    return {"rows": HOME_ANSWERS}
+
+
+@register.inclusion_tag("includes/_calculator.html", takes_context=True)
+def calculator(context):
+    """Starts with an example: 2 people, 2 nights and the guided outing."""
+    people, nights = 2, 2
+    q = {k: cop(v) for k, v in trip(people, nights, 1).items()}
+    each = f"{people} {_('personas')}"
+    q["stay_detail"] = f"{cop(NIGHT['price'])} × {nights} {_('noches')} × {each}"
+    q["guide_detail"] = f"{cop(GUIDE['price'])} × {each}"
+    q["local_detail"] = f"{cop(LOCAL_COSTS)} × {each}"
+    return {
+        **context.flatten(),
+        "q": q,
+        "nequi_digits": NEQUI_NUMBER.replace(" ", ""),
+        "calculator_js": static("js/calculator.js"),
+        "examples": [
+            (0, 0, _("Pasadía")),
+            (0, 1, _("Pasadía con guía")),
+            (1, 0, _("1 noche")),
+            (2, 1, _("2 noches con guía")),
+            (3, 0, _("3 noches")),
+        ],
+    }
 
 
 @register.inclusion_tag("includes/_assistant.html", takes_context=True)
@@ -44,6 +82,7 @@ def assistant(context):
             "night": NIGHT,
             "guide": GUIDE,
             "maxNights": MAX_NIGHTS,
+            "local": LOCAL_COSTS,
             # "es" goes in the message to the community, "name" is what the visitor sees.
             "packages": _packages(),
             "text": {
@@ -52,6 +91,11 @@ def assistant(context):
                     "Por WhatsApp solo atendemos reservas de los paquetes publicados."
                 ),
                 "more": _("Ver más"),
+                "copied": _("Copiado"),
+                "person1": _("persona"),
+                "personN": _("personas"),
+                "night1": _("noche"),
+                "nightN": _("noches"),
                 "bookRequest": _("Quiero reservar este paquete. ¿Tienen cupo para estas fechas?"),
                 "bookThis": _("Reservar este plan"),
                 "total": _("Precio total"),

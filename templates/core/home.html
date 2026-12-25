@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n pictures %}
+{% load static i18n pictures assistant %}
 
 {% block title %}{% trans "Ríos Cristalinos, Cascadas y Naturaleza" %}{% endblock %}
 
@@ -8,622 +8,131 @@
 {% block og_description %}{% trans "San Cipriano: Reserva natural con ríos de agua cristalina, cascadas y las famosas brujitas. El mejor destino de ecoturismo en Colombia. Turismo comunitario en el Pacífico colombiano, cerca de Cali y Buenaventura." %}{% endblock %}
 
 {% block extra_head %}
-<!-- FAQPage: same Q&A as the visible "Guía rápida" section below -->
+<!-- FAQPage: same Q&A as the visible short answers below -->
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}#faq",
     "mainEntity": [
-        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Cómo llegar a San Cipriano desde Cali?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "San Cipriano queda en el municipio de Buenaventura, Valle del Cauca, a unas 2,5 horas de Cali por la vía Cali–Buenaventura. Antes de llegar a Buenaventura se toma el desvío al corregimiento de Córdoba y desde allí se sube a la brujita, el famoso transporte sobre rieles impulsado por motocicleta que en 15-20 minutos te lleva por la selva hasta la reserva. Es una experiencia única en Colombia y parte esencial de la aventura." %} {% trans "También salen brujitas desde Zaragoza, donde también puedes parquear: el viaje tarda casi lo mismo y salen casi con la misma frecuencia." %}{% endfilter %}"}},
-        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Cuánto cuesta visitar San Cipriano?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "Hay planes para todos los presupuestos: la entrada a la reserva cuesta $10.000 COP y la brujita $12.500 COP por trayecto con seguro incluido. El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche reservando por WhatsApp desde esta página, y el guía con equipo (chaleco salvavidas y flotador), $75.000 COP por persona. Reservando directamente con la comunidad obtienes los precios oficiales, sin intermediarios." %}{% endfilter %}"}},
-        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Qué hacer en San Cipriano?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "Nadar en ríos de agua cristalina y charcos naturales, bajar el río en flotador (tubing), caminar senderos ecológicos hasta cascadas escondidas, avistar más de 200 especies de aves, descubrir ranas de colores del Chocó biogeográfico y disfrutar la gastronomía del Pacífico preparada por la comunidad. Todo acompañado por guías locales que conocen la selva como nadie." %}{% endfilter %}"}}
+        {% home_answers as answers %}{% for question, answer, link, image in answers %}{"@type": "Question", "name": "{{ question|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ answer|escapejs }}"}}{% if not forloop.last %},
+        {% endif %}{% endfor %}
     ]
 }
 </script>
 <!-- Preload hero image for faster LCP -->
-{% hero_preload 'images/gallery/rio-selva.jpg' %}
+{% hero_preload 'images/gallery/rio-selva.jpg' '(orientation: portrait) 100vh, 100vw' %}
+<style>
+.hero-slide { opacity: 0; transition: opacity 1.6s ease; }
+.hero-slide.is-on { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .hero-slide.is-on { animation: hero-zoom 9s ease-out both; }
+    .is-paused .hero-slide { animation-play-state: paused; }
+}
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+</style>
 {% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-    <!-- Background Image - Real San Cipriano Photo -->
-    <div class="absolute inset-0 bg-gradient-to-br from-selva-900 via-selva-800 to-rio-900">
-        <img src="{% static 'images/gallery/rio-selva.jpg' %}" alt="" sizes="100vw" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover opacity-60">
-        <div class="absolute inset-0 hero-gradient"></div>
+<!-- Hero: real photos in transition. Only the first one loads with the page. -->
+<section id="hero" class="relative flex items-end overflow-hidden bg-selva-900 text-white" style="min-height:min(86vh,46rem)">
+    <div id="hero-slides" class="absolute inset-0">
+        <img src="{% static 'images/gallery/rio-selva.jpg' %}" alt="" sizes="(orientation: portrait) 100vh, 100vw" fetchpriority="high" data-label="{% trans 'Selva Tropical' %}" class="hero-slide is-on absolute inset-0 w-full h-full object-cover" style="filter:brightness(1.35)">
     </div>
+    <template id="hero-more">
+        <img src="{% static 'images/gallery/rio-cristalino.jpg' %}" alt="" sizes="(orientation: portrait) 100vh, 100vw" data-label="{% trans 'Ríos Cristalinos' %}" class="hero-slide absolute inset-0 w-full h-full object-cover" style="object-position:center">
+        <img src="{% static 'images/gallery/cascada.jpg' %}" alt="" sizes="(orientation: portrait) 100vh, 100vw" data-label="{% trans 'Cascadas' %}" class="hero-slide absolute inset-0 w-full h-full object-cover" style="object-position:center 40%">
+        <img src="{% static 'images/gallery/estacion-nueva.jpg' %}" alt="" sizes="(orientation: portrait) 100vh, 100vw" data-label="{% trans 'Las Brujitas' %}" class="hero-slide absolute inset-0 w-full h-full object-cover" style="object-position:center 60%">
+        <img src="{% static 'images/gallery/pozos-naturales.jpg' %}" alt="" sizes="(orientation: portrait) 100vh, 100vw" data-label="{% trans 'Charcos naturales' %}" class="hero-slide absolute inset-0 w-full h-full object-cover" style="object-position:center 40%">
+    </template>
+    <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(4,25,14,.88) 0%,rgba(4,25,14,.5) 45%,rgba(4,25,14,.12) 100%)"></div>
 
-    <!-- Content -->
-    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
-        <div class="mb-6">
-            <span class="inline-block text-6xl mb-4">🌿</span>
-        </div>
-        <h1 class="font-display text-4xl md:text-6xl font-bold mb-6 text-shadow">
-            {% trans "Bienvenidos a San Cipriano" %}
-        </h1>
-        <p class="text-xl md:text-2xl text-selva-100 mb-4 max-w-2xl mx-auto">
-            {{ site_config.welcome_message|default:"Una reserva natural cuidada por su comunidad." }}
-        </p>
-        <p class="text-lg text-selva-200 mb-8">
-            {% trans "Turismo responsable • Conservación ambiental • Economía comunitaria" %}
-        </p>
-
-        <!-- Always open + price anchor -->
-        <div class="mb-6">
-            <a href="#abierto" class="inline-block bg-green-600 hover:bg-green-700 text-white px-4 py-2 mb-3 rounded-full text-sm font-bold transition-colors">✓ {% trans "Siempre abierto" %}</a><br>
-            <a href="#paquetes" class="inline-block bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium border border-white/30 transition-colors">
-                {% trans "Desde" %} <span class="text-lg font-bold">$140.000 COP</span> {% trans "por persona" %}
-            </a>
-            <p class="text-xs text-white/80 mt-2">{% trans "Precios actualizados" %}: <time datetime="{{ prices_updated|date:'Y-m-d' }}">{{ prices_updated|date:"F Y" }}</time></p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="{% url 'visitors:inquiry_form' %}"
-               class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-rio-500 hover:bg-rio-600 text-white text-lg font-semibold rounded-xl shadow-lg transition-all hover:scale-105">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
-                {% trans "Planifica tu Visita" %}
-            </a>
-            <a href="{% url 'content:about' %}"
-               class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-lg font-semibold rounded-xl border border-white/30 transition-all">
-                {% trans "Conoce San Cipriano" %}
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-            </a>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 pt-24 pb-24 md:pb-16">
+        <a href="#abierto" class="inline-block bg-green-600 hover:bg-green-700 px-4 py-2 rounded-full text-sm font-bold transition-colors">✓ {% trans "Siempre abierto" %}</a>
+        <h1 class="font-display text-4xl md:text-6xl font-bold mt-4 mb-3 text-shadow">{% trans "Bienvenidos a San Cipriano" %}</h1>
+        <p class="text-lg md:text-2xl max-w-2xl mb-6 text-shadow">{% trans "Ríos cristalinos, selva y un palenque que te recibe, a 2,5 horas de Cali." %}</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#calculadora" class="inline-flex items-center justify-center px-7 py-4 bg-white hover:bg-selva-100 text-lg font-bold rounded-xl shadow-lg transition-colors" style="color:#14532d;background-color:#fff!important">{% trans "Calcular mi viaje" %}</a>
+            {% include "includes/_ask_button.html" with class="inline-flex items-center justify-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-lg font-semibold rounded-xl border border-white/40 transition-colors" %}
         </div>
     </div>
-
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <svg class="w-8 h-8 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-        </svg>
+    <div id="hero-controls" hidden class="absolute z-10 top-4 right-4 flex items-center gap-2 text-sm">
+        <span id="hero-label" class="text-shadow font-medium"></span>
+        <button type="button" id="hero-pause" class="w-10 h-10 rounded-full bg-black/40 hover:bg-black/60" data-pause="{% trans 'Pausar fotos' %}" data-play="{% trans 'Reanudar fotos' %}" aria-label="{% trans 'Pausar fotos' %}">❚❚</button>
     </div>
+</section>
+
+<!-- Prices, deposit and what to do -->
+<section class="py-10 md:py-16 px-4 bg-gray-50">
+    <div class="max-w-6xl mx-auto">{% calculator %}</div>
 </section>
 
 <!-- Always open, a palenque, and who runs what -->
-<section class="pt-16 px-4 bg-white">
-    <div class="max-w-5xl mx-auto">
-        {% include "includes/_always_open.html" %}
-    </div>
+<section class="py-10 md:py-16 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">{% include "includes/_always_open.html" %}</div>
 </section>
 
-<!-- Quick Info Cards -->
-<section class="py-16 px-4 bg-white">
+<!-- What people ask most: photo + concrete answer -->
+<section class="py-10 md:py-16 px-4 bg-gray-50">
     <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Nature Card -->
-            <div class="bg-selva-50 rounded-2xl overflow-hidden border border-selva-100 hover:shadow-lg transition-shadow">
-                <div class="h-40 overflow-hidden">
-                    <img src="{% static 'images/gallery/cascada.jpg' %}"
-                         alt="{% trans 'Reserva Natural - selva y cascadas' %}"
-                         class="w-full h-full object-cover"
-                         loading="lazy"
-                         width="400"
-                         height="160">
-                </div>
-                <div class="p-6">
-                    <h2 class="font-display text-xl font-bold text-selva-900 mb-2">
-                        {% trans "Reserva Natural" %}
-                    </h2>
-                    <p class="text-gray-600">
-                        {% trans "Un santuario de biodiversidad en el Pacífico colombiano, hogar de cientos de especies de aves, anfibios y flora única." %}
-                    </p>
-                </div>
-            </div>
-
-            <!-- Community Card -->
-            <div class="bg-tierra-50 rounded-2xl overflow-hidden border border-tierra-100 hover:shadow-lg transition-shadow">
-                <div class="h-40 overflow-hidden">
-                    <img src="{% static 'images/gallery/estacion-brujita.jpg' %}"
-                         alt="{% trans 'Turismo Comunitario - comunidad local' %}"
-                         class="w-full h-full object-cover object-bottom"
-                         loading="lazy"
-                         width="400"
-                         height="160">
-                </div>
-                <div class="p-6">
-                    <h2 class="font-display text-xl font-bold text-tierra-900 mb-2">
-                        {% trans "Turismo Comunitario" %}
-                    </h2>
-                    <p class="text-gray-600">
-                        {% trans "Cada visita apoya directamente a las familias locales. El turismo es gestionado por y para la comunidad." %}
-                    </p>
-                </div>
-            </div>
-
-            <!-- River Card - Las Brujitas -->
-            <div class="bg-rio-50 rounded-2xl overflow-hidden border border-rio-100 hover:shadow-lg transition-shadow">
-                <div class="h-40 overflow-hidden">
-                    <img src="{% static 'images/gallery/estacion-nueva.jpg' %}"
-                         alt="{% trans 'Las Brujitas - carros sobre rieles' %}"
-                         class="w-full h-full object-cover"
-                         loading="lazy"
-                         width="400"
-                         height="160">
-                </div>
-                <div class="p-6">
-                    <h2 class="font-display text-xl font-bold text-rio-900 mb-2">
-                        {% trans "Las Brujitas" %}
-                    </h2>
-                    <p class="text-gray-600">
-                        {% trans "Vive la experiencia única de viajar en los tradicionales carros sobre rieles, una aventura que solo encontrarás aquí." %}
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Savings Banner -->
-        <div class="mt-12 bg-gradient-to-r from-selva-600 via-selva-500 to-rio-600 rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden">
-            <!-- Background decoration -->
-            <div class="absolute inset-0 opacity-10">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-white rounded-full -translate-y-1/2 translate-x-1/2"></div>
-                <div class="absolute bottom-0 left-0 w-48 h-48 bg-white rounded-full translate-y-1/2 -translate-x-1/2"></div>
-            </div>
-
-            <div class="relative flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
-                        <span class="text-4xl">💰</span>
-                    </div>
-                    <div class="text-white">
-                        <p class="text-2xl md:text-3xl font-bold">{% trans "¡Reserva con nosotros y ahorra hasta un 25%!" %}</p>
-                        <p class="text-selva-100 text-sm md:text-base mt-1">{% trans "Obtén mejores precios y garantiza tu estadía reservando directamente" %}</p>
-                    </div>
-                </div>
-                <a href="{% url 'visitors:inquiry_form' %}" data-wa-open
-                   class="flex-shrink-0 inline-flex items-center gap-3 px-6 py-4 bg-white hover:bg-gray-50 text-selva-700 font-bold rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
-                    <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    {% trans "Cotizar Ahora" %}
-                </a>
-            </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-5">{% trans "Lo que todos preguntan" %}</h2>
+        {% quick_answers %}
+        <div class="mt-6">{% include "includes/_ask_button.html" %}</div>
+        <h2 class="font-bold text-gray-900 mt-10 mb-3">{% trans "Más guías para planear tu viaje" %}</h2>
+        <div class="flex flex-wrap gap-2 text-sm">
+            <a href="{% url 'guides:from_buenaventura' %}" class="px-4 py-2 rounded-full border border-selva-300 text-selva-700 font-medium">{% trans "San Cipriano desde Buenaventura" %}</a>
+            <a href="{% url 'guides:best_time' %}" class="px-4 py-2 rounded-full border border-selva-300 text-selva-700 font-medium">{% trans "Mejor época para visitar San Cipriano" %}</a>
+            <a href="{% url 'guides:with_kids' %}" class="px-4 py-2 rounded-full border border-selva-300 text-selva-700 font-medium">{% trans "San Cipriano con niños" %}</a>
+            <a href="{% url 'guides:is_safe' %}" class="px-4 py-2 rounded-full border border-selva-300 text-selva-700 font-medium">{% trans "¿Es seguro visitar San Cipriano?" %}</a>
+            <a href="{% url 'content:biodiversity' %}" class="px-4 py-2 rounded-full border border-selva-300 text-selva-700 font-medium">{% trans "Biodiversidad" %}</a>
+            <a href="{% url 'content:about' %}" class="px-4 py-2 rounded-full border border-selva-300 text-selva-700 font-medium">{% trans "Conocer nuestra historia y cultura" %}</a>
+            <a href="{% url 'content:faq' %}" class="px-4 py-2 rounded-full border border-selva-300 text-selva-700 font-medium">{% trans "Preguntas Frecuentes" %}</a>
         </div>
     </div>
 </section>
 
-<!-- Day trip costs -->
-<section class="pt-16 px-4 bg-white">
-    <div class="max-w-5xl mx-auto pb-16">
-        {% include "includes/_day_trip.html" %}
-    </div>
-</section>
-
-<!-- Official packages -->
-<section class="py-16 px-4 bg-gradient-to-br from-selva-50 to-rio-50">
-    <div class="max-w-5xl mx-auto">
-        {% include "includes/_packages.html" %}
-    </div>
-</section>
-
-<!-- Protection Alert Section -->
-<section class="py-16 px-4 bg-amber-50 border-y border-amber-200">
-    <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-            <span class="inline-block text-5xl mb-4">🛡️</span>
-            <h2 class="font-display text-3xl font-bold text-amber-900 mb-2">
-                {% trans "Protección de la Reserva" %}
-            </h2>
-            <p class="text-amber-700">
-                {% trans "San Cipriano es un ecosistema frágil. Tu compromiso es esencial." %}
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-xl p-4 text-center shadow-sm">
-                <span class="text-3xl">🗑️</span>
-                <p class="text-sm font-medium text-gray-700 mt-2">{% trans "Lleva tu basura" %}</p>
-            </div>
-            <div class="bg-white rounded-xl p-4 text-center shadow-sm">
-                <span class="text-3xl">🚫</span>
-                <p class="text-sm font-medium text-gray-700 mt-2">{% trans "No extraer especies" %}</p>
-            </div>
-            <div class="bg-white rounded-xl p-4 text-center shadow-sm">
-                <span class="text-3xl">🍃</span>
-                <p class="text-sm font-medium text-gray-700 mt-2">{% trans "Respeta la naturaleza" %}</p>
-            </div>
-            <div class="bg-white rounded-xl p-4 text-center shadow-sm">
-                <span class="text-3xl">🧭</span>
-                <p class="text-sm font-medium text-gray-700 mt-2">{% trans "Solo con guías" %}</p>
-            </div>
-        </div>
-
-        <div class="mt-8 text-center">
-            <a href="{% url 'core:protection' %}" class="inline-flex items-center gap-2 text-amber-700 hover:text-amber-900 font-medium">
-                {% trans "Ver todas las normas de protección" %}
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Experiences Preview -->
-<section class="py-16 px-4 nature-pattern">
-    <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-            <span class="inline-block text-5xl mb-4">🦜</span>
-            <h2 class="font-display text-3xl font-bold text-selva-900 mb-2">
-                {% trans "Experiencias Naturales" %}
-            </h2>
-            <p class="text-gray-600 max-w-2xl mx-auto">
-                {% trans "Descubre la magia del bosque húmedo tropical, sus ríos cristalinos y la increíble biodiversidad que nos rodea." %}
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Experience Cards with Real Photos -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
-                <div class="h-48 overflow-hidden">
-                    <img src="{% static 'images/gallery/info-avistamiento.jpg' %}" alt="{% trans 'Avistamiento de aves en San Cipriano Colombia - birdwatching Pacífico colombiano +200 especies' %}" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300">
-                </div>
-                <div class="p-5">
-                    <h3 class="font-semibold text-lg text-gray-900 mb-2">{% trans "Avistamiento de Aves" %}</h3>
-                    <p class="text-gray-600 text-sm">{% trans "Más de 200 especies de aves habitan en nuestra reserva. Un paraíso para los observadores." %}</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
-                <div class="h-48 overflow-hidden">
-                    <img src="{% static 'images/gallery/pozos-naturales.jpg' %}" alt="{% trans 'Pozos y charcos naturales de agua cristalina en San Cipriano - piscinas naturales Colombia' %}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-                </div>
-                <div class="p-5">
-                    <h3 class="font-semibold text-lg text-gray-900 mb-2">{% trans "Ríos Cristalinos" %}</h3>
-                    <p class="text-gray-600 text-sm">{% trans "Báñate en aguas puras rodeado de selva. Charcos naturales y cascadas te esperan." %}</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
-                <div class="h-48 overflow-hidden">
-                    <img src="{% static 'images/gallery/rana.jpg' %}" alt="{% trans 'Rana venenosa de colores en San Cipriano - anfibios únicos selva tropical Colombia' %}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-                </div>
-                <div class="p-5">
-                    <h3 class="font-semibold text-lg text-gray-900 mb-2">{% trans "Ranas y Anfibios" %}</h3>
-                    <p class="text-gray-600 text-sm">{% trans "Hogar de ranas venenosas y especies únicas. Un espectáculo de colores en la naturaleza." %}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-10 text-center">
-            <a href="{% url 'content:biodiversity' %}"
-               class="inline-flex items-center gap-2 px-6 py-3 bg-selva-600 hover:bg-selva-700 text-white font-medium rounded-xl transition-colors">
-                {% trans "Explorar Biodiversidad" %}
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Photo Gallery Section with Lightbox -->
-<section class="py-16 px-4 bg-white">
-    <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-            <span class="inline-block text-5xl mb-4">📸</span>
-            <h2 class="font-display text-3xl font-bold text-selva-900 mb-2">
-                {% trans "Galería de San Cipriano" %}
-            </h2>
-            <p class="text-gray-600 max-w-2xl mx-auto">
-                {% trans "Imágenes reales de nuestra reserva natural. Ríos cristalinos, cascadas y la belleza del Pacífico colombiano." %}
-            </p>
-            <p class="text-selva-600 text-sm mt-2">{% trans "Haz clic en las fotos para ampliar" %}</p>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <!-- Large image spanning 2 columns -->
-            <div class="col-span-2 row-span-2">
-                <div class="relative h-full min-h-[300px] rounded-2xl overflow-hidden group cursor-pointer gallery-item"
-                     data-src="{% static 'images/gallery/cascada.jpg' %}"
-                     data-title="{% trans 'Cascadas' %}"
-                     data-desc="{% trans 'Aguas cristalinas en un entorno mágico' %}">
-                    <img src="{% static 'images/gallery/cascada.jpg' %}" alt="{% trans 'Cascada de agua cristalina en San Cipriano Colombia - ecoturismo Pacífico colombiano' %}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                    <div class="absolute bottom-4 left-4 text-white">
-                        <h3 class="font-semibold text-lg">{% trans "Cascadas" %}</h3>
-                        <p class="text-sm text-white/80">{% trans "Aguas cristalinas" %}</p>
-                    </div>
-                    <div class="absolute top-3 right-3 bg-black/30 backdrop-blur-sm rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- River crystal clear -->
-            <div class="col-span-1">
-                <div class="relative h-48 rounded-2xl overflow-hidden group cursor-pointer gallery-item"
-                     data-src="{% static 'images/gallery/rio-cristalino.jpg' %}"
-                     data-title="{% trans 'Ríos Cristalinos' %}"
-                     data-desc="{% trans 'Aguas transparentes del Pacífico colombiano' %}">
-                    <img src="{% static 'images/gallery/rio-cristalino.jpg' %}" alt="{% trans 'Río de agua cristalina en San Cipriano Valle del Cauca - naturaleza Colombia' %}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                    <div class="absolute bottom-3 left-3 text-white">
-                        <p class="text-sm font-medium">{% trans "Ríos" %}</p>
-                    </div>
-                    <div class="absolute top-2 right-2 bg-black/30 backdrop-blur-sm rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Jungle river -->
-            <div class="col-span-1">
-                <div class="relative h-48 rounded-2xl overflow-hidden group cursor-pointer gallery-item"
-                     data-src="{% static 'images/gallery/rio-selva.jpg' %}"
-                     data-title="{% trans 'Selva Tropical' %}"
-                     data-desc="{% trans 'Río serpenteando a través de la selva' %}">
-                    <img src="{% static 'images/gallery/rio-selva.jpg' %}" alt="{% trans 'Río serpenteando en selva tropical del Pacífico colombiano - reserva natural San Cipriano' %}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                    <div class="absolute bottom-3 left-3 text-white">
-                        <p class="text-sm font-medium">{% trans "Selva" %}</p>
-                    </div>
-                    <div class="absolute top-2 right-2 bg-black/30 backdrop-blur-sm rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hotel/Restaurant -->
-            <div class="col-span-1">
-                <div class="relative h-48 rounded-2xl overflow-hidden group cursor-pointer gallery-item"
-                     data-src="{% static 'images/gallery/hotel-restaurante.jpg' %}"
-                     data-title="{% trans 'Hospedaje Comunitario' %}"
-                     data-desc="{% trans 'Alojamiento gestionado por la comunidad local' %}">
-                    <img src="{% static 'images/gallery/hotel-restaurante.jpg' %}" alt="{% trans 'Hospedaje ecológico comunitario en San Cipriano - turismo sostenible Colombia' %}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                    <div class="absolute bottom-3 left-3 text-white">
-                        <p class="text-sm font-medium">{% trans "Hospedaje" %}</p>
-                    </div>
-                    <div class="absolute top-2 right-2 bg-black/30 backdrop-blur-sm rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Brujita -->
-            <div class="col-span-1">
-                <div class="relative h-48 rounded-2xl overflow-hidden group cursor-pointer gallery-item"
-                     data-src="{% static 'images/gallery/brujita-operador.jpg' %}"
-                     data-title="{% trans 'Las Brujitas' %}"
-                     data-desc="{% trans 'Transporte tradicional sobre rieles' %}">
-                    <img src="{% static 'images/gallery/brujita-operador.jpg' %}" alt="{% trans 'Brujita de San Cipriano - transporte único sobre rieles en Colombia' %}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                    <div class="absolute bottom-3 left-3 text-white">
-                        <p class="text-sm font-medium">{% trans "Brujitas" %}</p>
-                    </div>
-                    <div class="absolute top-2 right-2 bg-black/30 backdrop-blur-sm rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Rana -->
-            <div class="col-span-1">
-                <div class="relative h-48 rounded-2xl overflow-hidden group cursor-pointer gallery-item"
-                     data-src="{% static 'images/gallery/rana.jpg' %}"
-                     data-title="{% trans 'Biodiversidad' %}"
-                     data-desc="{% trans 'Ranas y anfibios únicos de la región' %}">
-                    <img src="{% static 'images/gallery/rana.jpg' %}" alt="{% trans 'Rana venenosa tropical en San Cipriano - biodiversidad Colombia Chocó biogeográfico' %}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                    <div class="absolute bottom-3 left-3 text-white">
-                        <p class="text-sm font-medium">{% trans "Fauna" %}</p>
-                    </div>
-                    <div class="absolute top-2 right-2 bg-black/30 backdrop-blur-sm rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Lightbox Modal -->
-<div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <button id="lightbox-close" class="absolute top-4 right-4 text-white/80 hover:text-white p-2 z-10" aria-label="{% trans 'Cerrar galería' %}">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-    </button>
-    <button id="lightbox-prev" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-2 z-10" aria-label="{% trans 'Imagen anterior' %}">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-    </button>
-    <button id="lightbox-next" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-2 z-10" aria-label="{% trans 'Imagen siguiente' %}">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-    </button>
-    <div class="flex flex-col items-center justify-center h-full px-16 py-12">
-        <img id="lightbox-img" alt="" class="max-h-[75vh] max-w-full object-contain rounded-lg shadow-2xl">
-        <div class="text-center mt-4">
-            <p id="lightbox-title" class="text-white text-xl font-semibold"></p>
-            <p id="lightbox-desc" class="text-white/70 text-sm mt-1"></p>
-        </div>
-    </div>
-</div>
-
-<!-- SEO Guide Section: answers the questions people actually search for -->
-<section class="py-16 px-4 bg-selva-50">
-    <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-            <span class="inline-block text-5xl mb-4">🗺️</span>
-            <h2 class="font-display text-3xl font-bold text-selva-900 mb-2">
-                {% trans "Guía rápida para visitar San Cipriano" %}
-            </h2>
-            <p class="text-gray-600 max-w-2xl mx-auto">
-                {% trans "Todo lo que necesitas saber antes de conocer la reserva natural con los ríos más cristalinos de Colombia." %}
-            </p>
-        </div>
-
-        <div class="space-y-8">
-            <article class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-selva-100">
-                <h3 class="font-display text-2xl font-bold text-selva-900 mb-3">
-                    {% trans "¿Cómo llegar a San Cipriano desde Cali?" %}
-                </h3>
-                <p class="text-gray-700 leading-relaxed">
-                    {% trans "San Cipriano queda en el municipio de Buenaventura, Valle del Cauca, a unas 2,5 horas de Cali por la vía Cali–Buenaventura. Antes de llegar a Buenaventura se toma el desvío al corregimiento de Córdoba y desde allí se sube a la brujita, el famoso transporte sobre rieles impulsado por motocicleta que en 15-20 minutos te lleva por la selva hasta la reserva. Es una experiencia única en Colombia y parte esencial de la aventura." %} {% trans "También salen brujitas desde Zaragoza, donde también puedes parquear: el viaje tarda casi lo mismo y salen casi con la misma frecuencia." %}
-                </p>
-                <a href="{% url 'guides:how_to_get' %}" class="inline-flex items-center gap-1 mt-3 text-selva-700 hover:text-selva-900 font-medium text-sm">
-                    {% trans "Ver la guía completa para llegar" %} →
-                </a>
-            </article>
-
-            <article class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-selva-100">
-                <h3 class="font-display text-2xl font-bold text-selva-900 mb-3">
-                    {% trans "¿Cuánto cuesta visitar San Cipriano?" %}
-                </h3>
-                <p class="text-gray-700 leading-relaxed">
-                    {% trans "Hay planes para todos los presupuestos: la entrada a la reserva cuesta $10.000 COP y la brujita $12.500 COP por trayecto con seguro incluido. El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche reservando por WhatsApp desde esta página, y el guía con equipo (chaleco salvavidas y flotador), $75.000 COP por persona. Reservando directamente con la comunidad obtienes los precios oficiales, sin intermediarios." %}
-                </p>
-                <a href="{% url 'guides:prices' %}" class="inline-flex items-center gap-1 mt-3 text-selva-700 hover:text-selva-900 font-medium text-sm">
-                    {% trans "Ver precios y paquetes completos" %} →
-                </a>
-            </article>
-
-            <article class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-selva-100">
-                <h3 class="font-display text-2xl font-bold text-selva-900 mb-3">
-                    {% trans "¿Qué hacer en San Cipriano?" %}
-                </h3>
-                <p class="text-gray-700 leading-relaxed">
-                    {% trans "Nadar en ríos de agua cristalina y charcos naturales, bajar el río en flotador (tubing), caminar senderos ecológicos hasta cascadas escondidas, avistar más de 200 especies de aves, descubrir ranas de colores del Chocó biogeográfico y disfrutar la gastronomía del Pacífico preparada por la comunidad. Todo acompañado por guías locales que conocen la selva como nadie." %}
-                </p>
-                <a href="{% url 'guides:things_to_do' %}" class="inline-flex items-center gap-1 mt-3 text-selva-700 hover:text-selva-900 font-medium text-sm">
-                    {% trans "Ver los 8 planes imperdibles" %} →
-                </a>
-            </article>
-
-            <article class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-selva-100">
-                <h3 class="font-display text-2xl font-bold text-selva-900 mb-3">
-                    {% trans "Una comunidad heredera de los palenques" %}
-                </h3>
-                <p class="text-gray-700 leading-relaxed">
-                    {% trans "San Cipriano es una comunidad afrodescendiente del Pacífico colombiano, heredera de la tradición de los palenques: asentamientos libres fundados en la selva por africanos que escaparon de la esclavitud. Hoy esa misma comunidad protege la reserva natural y gestiona el turismo. Cada visita apoya directamente a las familias locales y a la conservación del bosque húmedo tropical." %}
-                </p>
-                <a href="{% url 'content:about' %}" class="inline-flex items-center gap-1 mt-3 text-selva-700 hover:text-selva-900 font-medium text-sm">
-                    {% trans "Conocer nuestra historia y cultura" %} →
-                </a>
-            </article>
-            <article class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-selva-100">
-                <h3 class="font-display text-2xl font-bold text-selva-900 mb-3">{% trans "Más guías para planear tu viaje" %}</h3>
-                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-                    <li><a href="{% url 'guides:from_buenaventura' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "San Cipriano desde Buenaventura" %}</a></li>
-                    <li><a href="{% url 'guides:what_to_bring' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "Qué llevar a San Cipriano" %}</a></li>
-                    <li><a href="{% url 'guides:is_safe' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "¿Es seguro visitar San Cipriano?" %}</a></li>
-                    <li><a href="{% url 'guides:best_time' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "Mejor época para visitar San Cipriano" %}</a></li>
-                    <li><a href="{% url 'guides:with_kids' %}" class="text-selva-700 hover:text-selva-900 font-medium">→ {% trans "San Cipriano con niños" %}</a></li>
-                </ul>
-            </article>
-        </div>
-    </div>
-</section>
-
-<!-- CTA Section -->
-<section class="py-20 px-4 bg-gradient-to-br from-selva-800 to-rio-900 text-white">
-    <div class="max-w-3xl mx-auto text-center">
-        <span class="inline-block text-5xl mb-6">📋</span>
-        <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
-            {% trans "¿Listo para vivir la experiencia?" %}
-        </h2>
-        <p class="text-selva-200 text-lg mb-8 max-w-xl mx-auto">
-            {% trans "Completa el formulario y la comunidad te enviará toda la información personalizada para tu visita." %}
-        </p>
-        <a href="{% url 'visitors:inquiry_form' %}"
-           class="inline-flex items-center gap-2 px-8 py-4 bg-white text-selva-800 text-lg font-semibold rounded-xl shadow-lg hover:bg-selva-50 transition-all hover:scale-105">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-            </svg>
-            {% trans "Planifica tu Visita" %}
-        </a>
-        <p class="mt-4 text-selva-300 text-sm">
-            {% trans "La comunidad te contactará para coordinar los detalles de tu visita." %}
-        </p>
+<!-- Protection -->
+<section class="py-8 px-4 bg-amber-50 border-y border-amber-200">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h2 class="font-display text-xl font-bold text-amber-900">{% trans "Protección de la Reserva" %}</h2>
+        <ul class="grid grid-cols-2 md:flex gap-x-6 gap-y-2 text-sm font-medium text-gray-700">
+            <li>🗑️ {% trans "Lleva tu basura" %}</li>
+            <li>🚫 {% trans "No extraer especies" %}</li>
+            <li>🍃 {% trans "Respeta la naturaleza" %}</li>
+            <li>🧭 {% trans "Solo con guías" %}</li>
+        </ul>
+        <a href="{% url 'core:protection' %}" class="font-semibold underline text-amber-700">{% trans "Ver todas las normas de protección" %}</a>
     </div>
 </section>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-// Lightbox functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxTitle = document.getElementById('lightbox-title');
-    const lightboxDesc = document.getElementById('lightbox-desc');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    let currentIndex = 0;
-
-    // Open lightbox
-    galleryItems.forEach((item, index) => {
-        item.addEventListener('click', () => {
-            currentIndex = index;
-            openLightbox(item);
-        });
+// Hero photos: the others load after the page, then fade every 6 seconds
+window.addEventListener('load', function () {
+    var box = document.getElementById('hero-slides'), more = document.getElementById('hero-more');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+    box.appendChild(more.content.cloneNode(true));
+    var slides = box.querySelectorAll('.hero-slide'), label = document.getElementById('hero-label');
+    var button = document.getElementById('hero-pause'), current = 0, timer = null;
+    function show(n) {
+        var next = slides[n];
+        if (!next.complete || !next.naturalWidth) return;  // still loading: keep the current photo
+        slides[current].classList.remove('is-on');
+        next.classList.add('is-on');
+        current = n;
+        label.textContent = next.dataset.label;
+    }
+    function play() { timer = setInterval(function () { if (!document.hidden) show((current + 1) % slides.length); }, 6000); }
+    button.addEventListener('click', function () {
+        if (timer) { clearInterval(timer); timer = null; } else { show((current + 1) % slides.length); play(); }
+        button.textContent = timer ? '\u275A\u275A' : '\u25B6';
+        button.setAttribute('aria-label', timer ? button.dataset.pause : button.dataset.play);
+        box.classList.toggle('is-paused', !timer);
     });
-
-    function openLightbox(item) {
-        lightboxImg.src = item.dataset.src;
-        lightboxImg.alt = item.dataset.title;
-        lightboxTitle.textContent = item.dataset.title;
-        lightboxDesc.textContent = item.dataset.desc;
-        lightbox.classList.remove('hidden');
-        lightbox.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-        lightbox.classList.add('hidden');
-        lightbox.classList.remove('flex');
-        document.body.style.overflow = '';
-    }
-
-    function showNext() {
-        currentIndex = (currentIndex + 1) % galleryItems.length;
-        openLightbox(galleryItems[currentIndex]);
-    }
-
-    function showPrev() {
-        currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
-        openLightbox(galleryItems[currentIndex]);
-    }
-
-    // Close button
-    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-
-    // Navigation buttons
-    document.getElementById('lightbox-next').addEventListener('click', showNext);
-    document.getElementById('lightbox-prev').addEventListener('click', showPrev);
-
-    // Close on backdrop click
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-    });
-
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
-        if (lightbox.classList.contains('hidden')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowRight') showNext();
-        if (e.key === 'ArrowLeft') showPrev();
-    });
+    label.textContent = slides[0].dataset.label;
+    document.getElementById('hero-controls').hidden = false;
+    play();
 });
 </script>
 {% endblock %}

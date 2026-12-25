@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n assistant %}
 
 {% block title %}{% trans "Servicios, Precios y Paquetes Turísticos" %}{% endblock %}
 
@@ -30,7 +30,7 @@
 
 {% block content %}
 <!-- Header with Background Image -->
-<section class="relative bg-gradient-to-br from-tierra-600 to-tierra-800 text-white py-20 px-4 overflow-hidden">
+<section class="relative bg-gradient-to-br from-tierra-600 to-tierra-800 text-white py-12 px-4 overflow-hidden">
     <div class="absolute inset-0 opacity-40">
         <img src="{% static 'images/gallery/hotel-restaurante.jpg' %}" alt="" class="w-full h-full object-cover">
     </div>
@@ -41,177 +41,44 @@
             {% trans "Servicios y Precios" %}
         </h1>
         <p class="text-tierra-100 text-lg max-w-2xl mx-auto">
-            {% trans "Servicios gestionados directamente por la comunidad de San Cipriano. Precios promedio por persona." %}
+            {% trans "Elige tu plan y mira cuánto cuesta, cuánto consignas y qué pagas al llegar." %}
         </p>
     </div>
 </section>
 
-<!-- Important Notice Banner -->
-<section class="py-6 px-4 bg-gradient-to-r from-amber-500 to-orange-500">
-    <div class="max-w-4xl mx-auto text-center">
-        <div class="flex flex-col md:flex-row items-center justify-center gap-4">
-            <span class="text-4xl">⚠️</span>
-            <div class="text-white">
-                <p class="font-bold text-lg md:text-xl">{% trans "¡Estos son precios promedio de referencia!" %}</p>
-                <p class="text-amber-100 text-sm md:text-base">{% trans "Los precios pueden variar según temporada y disponibilidad. Reserva con nosotros para garantizar tu estadía y evitar sobrecostos." %}</p>
-            </div>
-        </div>
-    </div>
+<!-- Packages: calculator -->
+<section class="py-10 md:py-16 px-4 bg-gray-50">
+    <div class="max-w-6xl mx-auto">{% calculator %}</div>
 </section>
 
-<!-- Services Grid with Prices -->
-<section class="py-16 px-4">
+<!-- Independent services -->
+<section class="py-10 md:py-16 px-4">
     <div class="max-w-6xl mx-auto">
-        <!-- Average Prices Notice -->
-        <div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
-            <div class="flex items-start gap-3">
-                <span class="text-2xl">💡</span>
-                <div>
-                    <p class="font-semibold text-blue-900">{% trans "Precios promedio individuales" %}</p>
-                    <p class="text-blue-700 text-sm">{% trans "Estos precios son referenciales si contratas cada servicio por separado. Con nuestros paquetes obtienes mejores precios y garantizas disponibilidad." %}</p>
-                </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900">{% trans "Lo que pagas aparte" %}</h2>
+        <p class="text-gray-600 mb-5">{% trans "Son servicios independientes: no los manejamos ni los reservamos nosotros." %}</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-200">
+                <img src="{% static 'images/gallery/entrada-bienvenidos.jpg' %}" alt="" sizes="(min-width: 768px) 25vw, 50vw" class="w-full h-28 object-cover">
+                <div class="p-4"><h3 class="font-bold text-gray-900">{% trans "Entrada Reserva" %}</h3><p class="text-lg font-bold text-selva-700">$10.000</p><p class="text-sm text-gray-600">{% trans "Por persona" %}</p></div>
             </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- Hospedaje -->
-            <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
-                <div class="h-32 relative overflow-hidden">
-                    <img src="{% static 'images/gallery/hotel-restaurante.jpg' %}" alt="{% trans 'Hospedaje comunitario' %}" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-selva-900/60 to-transparent flex items-end p-3">
-                        <span class="text-4xl">🏠</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <h2 class="font-display text-xl font-bold text-gray-900">{% trans "Hospedaje" %}</h2>
-                        <span class="bg-selva-100 text-selva-700 px-3 py-1 rounded-full text-sm font-semibold">$80.000 - $120.000</span>
-                    </div>
-                    <p class="text-gray-600 text-sm">{% trans "Hoteles y alojamientos comunitarios en armonía con la naturaleza. Incluye habitación privada o compartida con ventilador." %}</p>
-                    <p class="text-xs text-gray-500 mt-2">{% trans "Por persona/noche" %}</p>
-                </div>
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-200">
+                <img src="{% static 'images/gallery/brujita-operador.jpg' %}" alt="" sizes="(min-width: 768px) 25vw, 50vw" class="w-full h-28 object-cover">
+                <div class="p-4"><h3 class="font-bold text-gray-900">{% trans "Brujitas" %}</h3><p class="text-lg font-bold text-selva-700">$25.000</p><p class="text-sm text-gray-600">{% trans "Ida y vuelta por persona, con seguro" %}</p></div>
             </div>
-
-            <!-- Alimentacion -->
-            <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
-                <div class="h-32 relative overflow-hidden">
-                    <img src="{% static 'images/gallery/alimentacion.jpg' %}" alt="{% trans 'Gastronomía local' %}" class="w-full h-full object-cover" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-tierra-900/60 to-transparent flex items-end p-3">
-                        <span class="text-4xl">🍽️</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <h2 class="font-display text-xl font-bold text-gray-900">{% trans "Alimentación" %}</h2>
-                        <span class="bg-tierra-100 text-tierra-700 px-3 py-1 rounded-full text-sm font-semibold">$25.000 - $45.000</span>
-                    </div>
-                    <p class="text-gray-600 text-sm">{% trans "Gastronomía local preparada por la comunidad. Desayuno, almuerzo y cena con productos frescos del Pacífico." %}</p>
-                    <p class="text-xs text-gray-500 mt-2">{% trans "Por comida" %}</p>
-                </div>
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-200">
+                <img src="{% static 'images/gallery/parqueadero.jpg' %}" alt="" sizes="(min-width: 768px) 25vw, 50vw" class="w-full h-28 object-cover">
+                <div class="p-4"><h3 class="font-bold text-gray-900">{% trans "Parqueadero" %}</h3><p class="text-lg font-bold text-selva-700">$15.000</p><p class="text-sm text-gray-600">{% trans "Promedio por día o por noche" %}</p></div>
             </div>
-
-            <!-- Transporte Brujitas -->
-            <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
-                <div class="h-32 relative overflow-hidden">
-                    <video data-autoplay-visible muted loop playsinline preload="none" poster="{% static 'images/gallery/opt/brujita-operador-480.webp' %}" class="w-full h-full object-cover">
-                        <source src="{% static 'videos/brujitas.mp4' %}" type="video/mp4">
-                    </video>
-                    <div class="absolute inset-0 bg-gradient-to-t from-rio-900/60 to-transparent flex items-end p-3">
-                        <span class="text-4xl">🚃</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <h2 class="font-display text-xl font-bold text-gray-900">{% trans "Brujitas" %}</h2>
-                        <span class="bg-rio-100 text-rio-700 px-3 py-1 rounded-full text-sm font-semibold">$12.500</span>
-                    </div>
-                    <p class="text-gray-600 text-sm">{% trans "La experiencia única de viajar en los famosos carros sobre rieles. Recorrido de 3km atravesando la selva." %}</p>
-                    <p class="text-xs text-rio-600 mt-2">
-                        🛡️ {% trans "Incluye seguro de" %} <a href="https://colasistencia.net" target="_blank" rel="noopener" class="underline hover:text-rio-800">Colasistencia</a> {% trans "($4.000)" %}
-                    </p>
-                    <p class="text-xs text-gray-500 mt-1">{% trans "Por trayecto, por persona (ida y vuelta: $25.000)" %}</p>
-                </div>
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-200">
+                <img src="{% static 'images/gallery/alimentacion.jpg' %}" alt="" sizes="(min-width: 768px) 25vw, 50vw" class="w-full h-28 object-cover">
+                <div class="p-4"><h3 class="font-bold text-gray-900">{% trans "Alimentación" %}</h3><p class="text-lg font-bold text-selva-700">$25.000 - $45.000</p><p class="text-sm text-gray-600">{% trans "Por comida, si vienes sin paquete" %}</p></div>
             </div>
-
-            <!-- Parqueadero -->
-            <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
-                <div class="h-32 relative overflow-hidden">
-                    <img src="{% static 'images/gallery/parqueadero.jpg' %}" alt="{% trans 'Parqueadero' %}" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent flex items-end p-3">
-                        <span class="text-4xl">🅿️</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <h2 class="font-display text-xl font-bold text-gray-900">{% trans "Parqueadero" %}</h2>
-                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold">$15.000</span>
-                    </div>
-                    <p class="text-gray-600 text-sm">{% trans "Puedes parquear en Zaragoza, junto al puente, o en Córdoba: de ambos salen brujitas a San Cipriano. Son parqueaderos privados que no controlamos: cada uno fija su precio (en promedio $15.000 por día y $15.000 por noche)." %}</p>
-                    <p class="text-xs text-gray-500 mt-2">{% trans "Promedio por día o por noche" %}</p>
-                </div>
-            </div>
-
-            <!-- Entrada Reserva -->
-            <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
-                <div class="h-32 relative overflow-hidden">
-                    <img src="{% static 'images/gallery/entrada-bienvenidos.jpg' %}" alt="{% trans 'Entrada a la reserva' %}" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-selva-900/60 to-transparent flex items-end p-3">
-                        <span class="text-4xl">🎫</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <h2 class="font-display text-xl font-bold text-gray-900">{% trans "Entrada Reserva" %}</h2>
-                        <span class="bg-selva-100 text-selva-700 px-3 py-1 rounded-full text-sm font-semibold">$10.000</span>
-                    </div>
-                    <p class="text-gray-600 text-sm">{% trans "Acceso a los senderos, ríos cristalinos y espacios naturales de la reserva. Incluye uso de charcos y zonas de descanso." %}</p>
-                    <p class="text-xs text-gray-500 mt-2">{% trans "Por persona" %}</p>
-                </div>
-            </div>
-
-            <!-- Paquete Turístico -->
-            <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
-                <div class="h-32 relative overflow-hidden">
-                    <img src="{% static 'images/gallery/info-avistamiento.jpg' %}" alt="{% trans 'Guía con equipo' %}" class="w-full h-full object-cover object-top">
-                    <div class="absolute inset-0 bg-gradient-to-t from-amber-900/60 to-transparent flex items-end p-3">
-                        <span class="text-4xl">🧭</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <h2 class="font-display text-xl font-bold text-gray-900">{% trans "Guía con equipo" %}</h2>
-                        <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold">$75.000</span>
-                    </div>
-                    <p class="text-gray-600 text-sm">{% trans "Recorrido con guía de la comunidad. Incluye chaleco salvavidas y flotador." %}</p>
-                    <p class="text-xs text-gray-500 mt-2">{% trans "Por persona" %}</p>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="mb-12">{% include "includes/_day_trip.html" %}</div>
-
-        <!-- Packages Section (shared) -->
-        <div class="mt-12">
-            {% include "includes/_packages.html" %}
-        </div>
-
-        <!-- CTA -->
-        <div class="mt-8 text-center">
-            <a href="{% url 'visitors:inquiry_form' %}"
-               class="inline-flex items-center gap-2 px-8 py-4 bg-selva-600 hover:bg-selva-700 text-white text-lg font-semibold rounded-xl transition-colors">
-                {% trans "Reservar Ahora" %}
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-            </a>
         </div>
     </div>
 </section>
 
 <!-- Location Section -->
-<section class="py-16 px-4 bg-rio-50">
+<section class="py-10 md:py-16 px-4 bg-rio-50">
     <div class="max-w-4xl mx-auto">
         <div class="text-center mb-8">
             <span class="inline-block text-5xl mb-4">📍</span>
@@ -267,7 +134,7 @@
 </section>
 
 <!-- What to Bring -->
-<section class="py-16 px-4">
+<section class="py-10 md:py-16 px-4">
     <div class="max-w-4xl mx-auto">
         <div class="text-center mb-8">
             <span class="inline-block text-5xl mb-4">🎒</span>
@@ -314,7 +181,7 @@
 </section>
 
 <!-- WhatsApp Contact - Prominent CTA -->
-<section class="py-16 px-4 bg-gradient-to-br from-green-600 to-green-700">
+<section class="py-10 md:py-16 px-4 bg-gradient-to-br from-green-600 to-green-700">
     <div class="max-w-3xl mx-auto text-center">
         <span class="inline-block text-6xl mb-4">💬</span>
         <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-3">

@@ -13,7 +13,7 @@ from django.conf import settings
 from django.test import TestCase
 
 from apps.content.assistant import get_topics
-from apps.content.packages import NEQUI_NUMBER, quote
+from apps.content.packages import NEQUI_NUMBER, quote, trip
 from apps.core.templatetags.assistant import assistant
 
 from .forms import VisitorInquiryForm
@@ -157,6 +157,29 @@ class SiteTests(TestCase):
             self.assertIn("data-ask-open", html, page)
         self.assertNotIn("06:00-18:00", html)
         self.assertContains(self.client.get("/contenido/contacto/"), "escribe antes de llamar")
+
+    def test_calculator(self):
+        two = trip(2, 2, 1)
+        self.assertEqual(two["deposit"], 90000)  # owner's example: 45.000 per person
+        self.assertEqual(two["balance"], 620000)
+        self.assertEqual(two["trip"], two["deposit"] + two["balance"] + two["local"])
+        self.assertEqual(trip(1, 0, 0)["trip"], 35000)
+        for page in ("/", "/visitantes/servicios/", "/precios-san-cipriano/", "/ayuda/"):
+            html = self.client.get(page).content.decode()
+            self.assertEqual(html.count('id="calculadora"'), 1, page)
+            self.assertIn("$780.000", html, page)
+            self.assertIn('data-copy="3113111669"', html, page)
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        cases = [(1, 0, 0), (1, 0, 1), (2, 2, 1), (4, 1, 0), (100, 15, 1)]
+        script = Path(settings.BASE_DIR) / "static" / "js" / "calculator.js"
+        code = (
+            f"const c=require({json.dumps(str(script))});const d={json.dumps(assistant({})['assistant_data'], default=str)};"
+            f"console.log(JSON.stringify({json.dumps(cases)}.map(x=>c.trip(x[0],x[1],x[2],d))))"
+        )
+        out = json.loads(subprocess.run([node, "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(out, [trip(*case) for case in cases])
 
     def test_assistant_answers(self):
         node = shutil.which("node")

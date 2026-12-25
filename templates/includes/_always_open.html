@@ -1,23 +1,19 @@
 {% load i18n %}
 {% comment %}Always open, a palenque and not a park, and who runs what. Used on home, FAQ and help.{% endcomment %}
-<div id="abierto" class="scroll-mt-24 bg-white rounded-2xl p-6 md:p-8 border-2 border-selva-300 shadow-lg">
-    <h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-5">🌿 {% trans "San Cipriano siempre está abierto" %}</h2>
-    <div class="grid md:grid-cols-3 gap-4 text-gray-700">
-        <div class="bg-selva-50 rounded-xl p-4">
-            <h3 class="font-bold text-gray-900 mb-2">🏡 {% trans "Es un palenque, no un parque" %}</h3>
-            <p>{% trans "San Cipriano no es un parque que abre y cierra. Es un palenque: una pequeña comunidad afrodescendiente que vive junto al río. Los palenques son pueblos libres fundados por africanos que escaparon de la esclavitud. Cuando vienes, visitas el lugar donde vive su gente." %}</p>
+<div id="abierto" class="scroll-mt-24 text-gray-700">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-5">{% trans "San Cipriano siempre está abierto" %}</h2>
+    <div class="grid md:grid-cols-3 gap-5 md:gap-8">
+        <div class="border-l-4 border-selva-600 pl-4">
+            <h3 class="font-bold text-gray-900">{% trans "Es un palenque, no un parque" %}</h3>
+            <p>{% trans "Una pequeña comunidad afrodescendiente que vive junto al río. Los palenques son pueblos libres fundados por africanos que escaparon de la esclavitud." %}</p>
         </div>
-        <div class="bg-amber-50 rounded-xl p-4">
-            <h3 class="font-bold text-gray-900 mb-2">🚃 {% trans "Brujitas y entrada: servicios independientes" %}</h3>
-            <p>{% trans "Las brujitas y el acceso a la reserva son servicios independientes. No los manejamos ni los reservamos nosotros, y se pagan allá directamente." %}</p>
+        <div class="border-l-4 border-amber-500 pl-4">
+            <h3 class="font-bold text-gray-900">{% trans "Brujitas y entrada: independientes" %}</h3>
+            <p>{% trans "No los manejamos ni los reservamos nosotros. Se pagan allá." %}</p>
         </div>
-        <div class="bg-selva-50 rounded-xl p-4">
-            <h3 class="font-bold text-gray-900 mb-2">🤝 {% trans "Nuestros paquetes: directo con los locales" %}</h3>
-            <p>{% trans "Hospedaje con comidas y salidas con guía. Los reservas directamente con gente de la comunidad." %}</p>
+        <div class="border-l-4 border-rio-500 pl-4">
+            <h3 class="font-bold text-gray-900">{% trans "Paquetes: directo con los locales" %}</h3>
+            <p>{% trans "Hospedaje, comidas y guía, con gente de la comunidad." %}</p>
         </div>
-    </div>
-    <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-gray-700">{% trans "¿Tienes una duda? El asistente te responde al instante y a cualquier hora: precios, brujitas, parqueadero, cómo llegar y más." %}</p>
-        <div class="flex-shrink-0">{% include "includes/_ask_button.html" %}</div>
     </div>
 </div>

@@ -225,6 +225,10 @@
         var wanted = el.getAttribute('data-wa-plan');
         if (wanted) pack.value = wanted;
         packageChanged();
+        // From the calculator: people and nights are already chosen
+        if (el.getAttribute('data-wa-people')) $('wa-people').value = el.getAttribute('data-wa-people');
+        if (el.getAttribute('data-wa-nights')) nightsField.value = el.getAttribute('data-wa-nights');
+        showQuote();
         if (!question.value && lastAsked) question.value = lastAsked;
         open('form', el);
     });
