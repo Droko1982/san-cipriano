@@ -32,6 +32,10 @@ TOPICS = [
      "horario|a que hora|hasta que hora|todos los dias|funciona|opera|abierto|abren|cierran|schedule|"
      "every day|opening|what time|operat|running|horaire|tous les jours|heure|uhr|jeden tag|taglich|"
      "fahrplan|orari|ogni giorno|tutti i giorni|todos os dias|que horas"),
+    ("brujita_where", ("from_buenaventura", "¿Dónde se toma la brujita si vengo de Buenaventura?"),
+     "guides:brujitas",
+     "donde se toma|donde tomo|donde sale|donde salen|de donde sale|de donde salen|donde cojo|cordoba|where do|"
+     "leave from|ou prendre|d ou part|wo fahrt|wo fahren|da dove part|onde pego|onde sai|de onde sai"),
     ("brujita_time", ("brujitas", "¿Cuánto dura el viaje en brujita?"), "guides:brujitas",
      "cuanto dura|duracion|how long|duration|combien de temps|duree|wie lange|dauer|quanto dura|duracao"),
     ("entrance", ("prices", "¿Cuánto cuesta la entrada a San Cipriano?"), "guides:prices",
