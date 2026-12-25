@@ -10,7 +10,7 @@ from django.urls import reverse
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
-from .guides import GUIDES, PARKING_FAQ
+from .guides import CALL_FAQ, GUIDES, OPEN_FAQ, PALENQUE_FAQ, PARKING_FAQ, WHO_RUNS_FAQ
 
 DAY_TRIP_QUESTION = _("¿Cuánto cuesta ir de pasadía?")
 DAY_TRIP_ANSWER = _(
@@ -23,14 +23,31 @@ DAY_TRIP_ANSWER = _(
 # FAQ reference = (guide key, exact Spanish question). Keywords: lowercase, no accents,
 # matched from the start of a word ("nin" matches "nino" and "ninos").
 TOPICS = [
+    ("open", OPEN_FAQ, "guides:help",
+     "abierto|abierta|abren|abre|abrir|cierra|cierran|cerrado|cerrada|a que hora abre|a que hora cierra|"
+     "horario del parque|horario de atencion|festivo|navidad|diciembre 25|25 de diciembre|ano nuevo|semana santa|"
+     "hay servicio|estan atendiendo|open|opening|closed|closing|what time do you open|what time does it close|christmas|holiday|"
+     "ouvert|ferme|fermeture|noel|geoffnet|offen|geschlossen|offnungszeit|weihnacht|aperto|aperti|chiuso|chiude|"
+     "natale|aberto|fechado|fecha as|natal"),
+    ("palenque", PALENQUE_FAQ, "content:about",
+     "palenque|es un parque|parque natural|parque nacional|que es san cipriano|quienes viven|quien vive|comunidad|historia|"
+     "is it a park|national park|what is san cipriano|community|history|un parc|parc national|histoire|communaute|"
+     "ein park|nationalpark|geschichte|gemeinde|un parco|parco nazionale|storia|comunita|um parque|comunidade"),
+    ("who_runs", WHO_RUNS_FAQ, "guides:help",
+     "quien maneja|quien opera|quienes manejan|independiente|son de ustedes|manejan ustedes|ustedes manejan|reservar brujita|"
+     "reservar la brujita|reservar las brujitas|who runs|independent|qui gere|independant|wer betreibt|unabhangig|"
+     "chi gestisce|indipendent|quem administra|independente"),
+    ("call", CALL_FAQ, "guides:help",
+     "llamar|llamada|llamarlos|llamo|telefono|celular de|numero de contacto|nota de voz|audio|can i call|call you|phone|voice message|"
+     "appeler|telephone|anrufen|telefon|sprachnachricht|chiamare|telefono|ligar|telefone"),
     ("day_trip", (DAY_TRIP_QUESTION, DAY_TRIP_ANSWER), "guides:prices",
      "pasadia|pasar el dia|por el dia|un dia|solo el dia|ida y vuelta el mismo dia|day trip|"
      "for the day|one day|journee|tagesausflug|giornata|bate-volta|bate volta|um dia"),
     ("brujita_price", ("brujitas", "¿Cuánto cuesta la brujita en San Cipriano?"), "guides:brujitas",
      "brujita|bruja|motobalinera|transporte|transport|trayecto|pasaje|ticket|fahrt|trasporto"),
     ("brujita_hours", ("brujitas", "¿Las brujitas funcionan todos los días?"), "guides:brujitas",
-     "horario|a que hora|hasta que hora|todos los dias|funciona|opera|abierto|abren|cierran|schedule|"
-     "every day|opening|what time|operat|running|horaire|tous les jours|heure|uhr|jeden tag|taglich|"
+     "horario|a que hora|hasta que hora|todos los dias|funciona|opera|schedule|"
+     "every day|what time|operat|running|horaire|tous les jours|heure|uhr|jeden tag|taglich|"
      "fahrplan|orari|ogni giorno|tutti i giorni|todos os dias|que horas"),
     ("brujita_where", ("from_buenaventura", "¿Dónde se toma la brujita si vengo de Buenaventura?"),
      "guides:brujitas",
@@ -109,7 +126,7 @@ TOPICS = [
 ]
 
 # Shown as buttons when the assistant opens.
-QUICK_TOPICS = ["day_trip", "brujita_price", "brujita_hours", "entrance", "stay", "guide", "deposit", "book", "parking"]
+QUICK_TOPICS = ["open", "day_trip", "brujita_price", "brujita_hours", "entrance", "stay", "guide", "deposit", "book", "parking"]
 
 
 def _guide_faq(guide_key, spanish_question):

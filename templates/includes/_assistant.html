@@ -103,11 +103,17 @@ goes to the inquiry form, which requires the same details on the server.
             <textarea id="wa-question" rows="2" maxlength="600" required aria-describedby="wa-question-err"
                       class="w-full px-3 py-2 text-base bg-white text-gray-900 border border-gray-300 rounded-xl"></textarea>
             <p id="wa-question-err" role="alert" class="text-red-600"></p>
+            <!-- The answer to what they are about to ask, so they may not need to send it -->
+            <div id="wa-known" hidden aria-live="polite" class="mt-2 bg-selva-50 text-gray-900 rounded-xl p-3">
+                <p class="font-semibold">✓ {% trans "Esto ya te lo podemos responder:" %}</p>
+                <p id="wa-known-text"></p>
+            </div>
         </div>
         <div id="wa-quote" hidden class="bg-amber-50 text-gray-900 rounded-xl p-3 space-y-1">
             <p id="wa-quote-text" aria-live="polite" class="font-semibold" style="white-space:pre-line"></p>
             {% include "includes/_payment.html" %}
         </div>
+        <p class="text-gray-700">{% trans "Por favor escribe antes de llamar: un mensaje de texto o una nota de voz es la forma más fácil y rápida de contactarnos." %}</p>
         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl">
             {% include "includes/_whatsapp_icon.html" with class="w-5 h-5" %} {% trans "Abrir WhatsApp con mi mensaje" %}
         </button>

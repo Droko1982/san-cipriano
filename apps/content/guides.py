@@ -6,7 +6,7 @@ Facts used here (confirmed by the community, Nov 2026):
 - Brujita Córdoba -> San Cipriano: 15-20 min, $12.500 per one-way trip incl. insurance
   ($25.000 round trip), 6am-6pm
 - Brujitas are independent operators; the service may not run some days
-- Brujitas leave from BOTH Zaragoza and Córdoba (owner, 2026-12-25); travel time from Zaragoza unknown
+- Brujitas leave from BOTH Zaragoza and Córdoba (owner, 2026-12-25); similar travel time and frequency
 - Parking: private lots in Zaragoza, by the bridge, and in Córdoba (not run by the community)
 - Reserve entry: $10.000 per person
 - Lodging + 3 meals: $140.000 per person/night when booked via WhatsApp from the site
@@ -51,6 +51,37 @@ BRUJITA_DAYS_FAQ = (
     _(
         "Las brujitas son de operadores independientes. Su horario habitual es de 6am a 6pm, pero "
         "el servicio puede cambiar o no prestarse algún día, y no depende de nosotros."
+    ),
+)
+OPEN_FAQ = (
+    _("¿San Cipriano está abierto hoy?"),
+    _(
+        "Sí. San Cipriano siempre está abierto: es una comunidad donde vive gente, no un parque que "
+        "cierra. Lo que puede cambiar es el servicio de las brujitas, que son independientes y "
+        "normalmente van de 6am a 6pm."
+    ),
+)
+PALENQUE_FAQ = (
+    _("¿San Cipriano es un parque?"),
+    _(
+        "San Cipriano no es un parque que abre y cierra. Es un palenque: una pequeña comunidad "
+        "afrodescendiente que vive junto al río. Los palenques son pueblos libres fundados por "
+        "africanos que escaparon de la esclavitud. Cuando vienes, visitas el lugar donde vive su gente."
+    ),
+)
+WHO_RUNS_FAQ = (
+    _("¿Quién maneja las brujitas y la entrada a la reserva?"),
+    _(
+        "Las brujitas y el acceso a la reserva son servicios independientes: no los manejamos ni los "
+        "reservamos nosotros. Lo que ofrecemos son los paquetes de hospedaje y de guía, directamente "
+        "con los locales."
+    ),
+)
+CALL_FAQ = (
+    _("¿Puedo llamar por teléfono?"),
+    _(
+        "Por favor escribe antes de llamar: un mensaje de texto o una nota de voz es la forma más "
+        "fácil y rápida de contactarnos."
     ),
 )
 PARKING_FAQ = (
@@ -180,7 +211,7 @@ GUIDES = {
             BRUJITA_DAYS_FAQ,
             (
                 _("¿Cuánto dura el viaje en brujita?"),
-                _("Entre 15 y 20 minutos desde la estación de Córdoba hasta San Cipriano."),
+                _("Entre 15 y 20 minutos desde la estación de Córdoba hasta San Cipriano. Desde Zaragoza tarda casi lo mismo."),
             ),
             (
                 _("¿Es seguro montar en brujita?"),
@@ -252,6 +283,10 @@ GUIDES = {
         "card_title": _("Ayuda y reservas"),
         "card_desc": _("Precios oficiales, cómo reservar y contacto directo."),
         "faqs": [
+            OPEN_FAQ,
+            PALENQUE_FAQ,
+            WHO_RUNS_FAQ,
+            CALL_FAQ,
             (
                 _("¿Cómo reservo mi visita a San Cipriano?"),
                 _(
@@ -329,8 +364,9 @@ GUIDES = {
             (
                 _("¿Dónde se toma la brujita si vengo de Buenaventura?"),
                 _(
-                    "En Zaragoza o en la estación de Córdoba, sobre la vía Cali–Buenaventura. Desde "
-                    "Córdoba el viaje hasta San Cipriano dura entre 15 y 20 minutos."
+                    "En Zaragoza o en la estación de Córdoba, sobre la vía Cali–Buenaventura. El "
+                    "viaje hasta San Cipriano dura entre 15 y 20 minutos desde Córdoba, y casi lo mismo desde "
+                    "Zaragoza. Salen casi con la misma frecuencia."
                 ),
             ),
             (

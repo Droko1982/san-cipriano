@@ -42,7 +42,7 @@
                     </div>
                 </div>
                 <p class="text-gray-600">
-                    {% trans "La forma más rápida de contactarnos. Respondemos en horario de 7am a 8pm." %}
+                    {% trans "Por favor escribe antes de llamar: un mensaje de texto o una nota de voz es la forma más fácil y rápida de contactarnos." %} {% trans "Respondemos de 7am a 8pm." %}
                 </p>
             </a>
 
@@ -50,20 +50,14 @@
 
         <!-- Form CTA -->
         <div class="mt-12 bg-selva-50 rounded-2xl p-8 border border-selva-200 text-center">
-            <span class="text-4xl mb-4 block">📋</span>
+            <span class="text-4xl mb-4 block">💬</span>
             <h3 class="font-display text-2xl font-bold text-selva-900 mb-3">
-                {% trans "¿Prefieres que te contactemos?" %}
+                {% trans "¿Tienes preguntas?" %}
             </h3>
             <p class="text-selva-700 mb-6 max-w-lg mx-auto">
-                {% trans "Completa el formulario con tus datos y necesidades. La comunidad te contactará con información personalizada sobre tu visita." %}
+                {% trans "¿Tienes una duda? El asistente te responde al instante y a cualquier hora: precios, brujitas, parqueadero, cómo llegar y más." %}
             </p>
-            <a href="{% url 'visitors:inquiry_form' %}"
-               class="inline-flex items-center gap-2 px-8 py-4 bg-selva-600 hover:bg-selva-700 text-white text-lg font-semibold rounded-xl transition-colors">
-                {% trans "Completar Formulario" %}
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-            </a>
+            {% include "includes/_ask_button.html" %}
         </div>
     </div>
 </section>
@@ -80,7 +74,6 @@
                 <ul class="text-amber-800 space-y-2">
                     <li>• {% trans "La reserva se confirma solo después de contacto directo con la comunidad." %}</li>
                     <li>• {% trans "Para reservar consignas por Nequi $20.000 por persona por cada noche, más $5.000 por persona si quieres la salida con guía. El resto lo pagas al llegar a la reserva." %} Nequi: <strong class="whitespace-nowrap">{{ nequi_number }}</strong></li>
-                    <li>• {% trans "Los precios y disponibilidad se informan de manera personalizada." %}</li>
                 </ul>
             </div>
         </div>

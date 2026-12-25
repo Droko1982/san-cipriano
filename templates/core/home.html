@@ -15,7 +15,7 @@
     "@type": "FAQPage",
     "@id": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}#faq",
     "mainEntity": [
-        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Cómo llegar a San Cipriano desde Cali?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "San Cipriano queda en el municipio de Buenaventura, Valle del Cauca, a unas 2,5 horas de Cali por la vía Cali–Buenaventura. Antes de llegar a Buenaventura se toma el desvío al corregimiento de Córdoba y desde allí se sube a la brujita, el famoso transporte sobre rieles impulsado por motocicleta que en 15-20 minutos te lleva por la selva hasta la reserva. Es una experiencia única en Colombia y parte esencial de la aventura." %} {% trans "También salen brujitas desde Zaragoza, donde también puedes parquear." %}{% endfilter %}"}},
+        {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Cómo llegar a San Cipriano desde Cali?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "San Cipriano queda en el municipio de Buenaventura, Valle del Cauca, a unas 2,5 horas de Cali por la vía Cali–Buenaventura. Antes de llegar a Buenaventura se toma el desvío al corregimiento de Córdoba y desde allí se sube a la brujita, el famoso transporte sobre rieles impulsado por motocicleta que en 15-20 minutos te lleva por la selva hasta la reserva. Es una experiencia única en Colombia y parte esencial de la aventura." %} {% trans "También salen brujitas desde Zaragoza, donde también puedes parquear: el viaje tarda casi lo mismo y salen casi con la misma frecuencia." %}{% endfilter %}"}},
         {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Cuánto cuesta visitar San Cipriano?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "Hay planes para todos los presupuestos: la entrada a la reserva cuesta $10.000 COP y la brujita $12.500 COP por trayecto con seguro incluido. El plan de hospedaje con 3 comidas cuesta $140.000 COP por persona por noche reservando por WhatsApp desde esta página, y el guía con equipo (chaleco salvavidas y flotador), $75.000 COP por persona. Reservando directamente con la comunidad obtienes los precios oficiales, sin intermediarios." %}{% endfilter %}"}},
         {"@type": "Question", "name": "{% filter escapejs %}{% trans "¿Qué hacer en San Cipriano?" %}{% endfilter %}", "acceptedAnswer": {"@type": "Answer", "text": "{% filter escapejs %}{% trans "Nadar en ríos de agua cristalina y charcos naturales, bajar el río en flotador (tubing), caminar senderos ecológicos hasta cascadas escondidas, avistar más de 200 especies de aves, descubrir ranas de colores del Chocó biogeográfico y disfrutar la gastronomía del Pacífico preparada por la comunidad. Todo acompañado por guías locales que conocen la selva como nadie." %}{% endfilter %}"}}
     ]
@@ -49,8 +49,9 @@
             {% trans "Turismo responsable • Conservación ambiental • Economía comunitaria" %}
         </p>
 
-        <!-- Price anchor -->
+        <!-- Always open + price anchor -->
         <div class="mb-6">
+            <a href="#abierto" class="inline-block bg-green-600 hover:bg-green-700 text-white px-4 py-2 mb-3 rounded-full text-sm font-bold transition-colors">✓ {% trans "Siempre abierto" %}</a><br>
             <a href="#paquetes" class="inline-block bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium border border-white/30 transition-colors">
                 {% trans "Desde" %} <span class="text-lg font-bold">$140.000 COP</span> {% trans "por persona" %}
             </a>
@@ -80,6 +81,13 @@
         <svg class="w-8 h-8 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
         </svg>
+    </div>
+</section>
+
+<!-- Always open, a palenque, and who runs what -->
+<section class="pt-16 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+        {% include "includes/_always_open.html" %}
     </div>
 </section>
 
@@ -472,7 +480,7 @@
                     {% trans "¿Cómo llegar a San Cipriano desde Cali?" %}
                 </h3>
                 <p class="text-gray-700 leading-relaxed">
-                    {% trans "San Cipriano queda en el municipio de Buenaventura, Valle del Cauca, a unas 2,5 horas de Cali por la vía Cali–Buenaventura. Antes de llegar a Buenaventura se toma el desvío al corregimiento de Córdoba y desde allí se sube a la brujita, el famoso transporte sobre rieles impulsado por motocicleta que en 15-20 minutos te lleva por la selva hasta la reserva. Es una experiencia única en Colombia y parte esencial de la aventura." %} {% trans "También salen brujitas desde Zaragoza, donde también puedes parquear." %}
+                    {% trans "San Cipriano queda en el municipio de Buenaventura, Valle del Cauca, a unas 2,5 horas de Cali por la vía Cali–Buenaventura. Antes de llegar a Buenaventura se toma el desvío al corregimiento de Córdoba y desde allí se sube a la brujita, el famoso transporte sobre rieles impulsado por motocicleta que en 15-20 minutos te lleva por la selva hasta la reserva. Es una experiencia única en Colombia y parte esencial de la aventura." %} {% trans "También salen brujitas desde Zaragoza, donde también puedes parquear: el viaje tarda casi lo mismo y salen casi con la misma frecuencia." %}
                 </p>
                 <a href="{% url 'guides:how_to_get' %}" class="inline-flex items-center gap-1 mt-3 text-selva-700 hover:text-selva-900 font-medium text-sm">
                     {% trans "Ver la guía completa para llegar" %} →
